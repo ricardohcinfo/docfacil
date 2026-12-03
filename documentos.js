@@ -9,6 +9,10 @@
 //  arquivo, para que a família sempre pegue a versão mais atual.
 //  Última conferência dos links oficiais: 03/12/2026.
 //
+//  "explica" = explicação em linguagem simples, mostrada no botão
+//  "Entenda este documento". Tem 3 partes (todas opcionais):
+//    serve: para que serve | quem: quem pode pedir | como: como fazer
+//
 //  Como pegar o link do Drive: botão direito no arquivo > Compartilhar >
 //  "Qualquer pessoa com o link" (Leitor) > Copiar link.
 // =====================================================================
@@ -32,7 +36,7 @@ const CATEGORIAS = [
   { id: "guias", nome: "Guias Rápidos", icone: "🧭",
     descricao: "Explicações curtas para começar." },
   { id: "parceiros", nome: "Materiais dos Parceiros", icone: "🤝",
-    descricao: "Conteúdos do CIAN e do Instituto Sophia Verselle." }
+    descricao: "Conteúdos do CIAM e do Instituto Sophia Verselle." }
 ];
 
 const DOCUMENTOS = [
@@ -40,130 +44,290 @@ const DOCUMENTOS = [
   { categoria: "identificacao", oficial: true,
     titulo: "Atestado médico para incluir CID na identidade (SP)",
     descricao: "Formulário oficial do Instituto de Identificação (Poupatempo). O médico preenche até 4 CIDs; as deficiências física, auditiva, intelectual e visual geram símbolo no documento. Leve no atendimento da CIN.",
+    explica: {
+      serve: "Permite colocar na carteira de identidade o código da condição de saúde (CID). Assim, em uma fila, consulta ou emergência, a pessoa mostra só a identidade e não precisa carregar o laudo.",
+      quem: "Qualquer pessoa com deficiência, autismo ou outra condição de saúde que queira essa informação na identidade. Para crianças, quem pede é o responsável.",
+      como: "Baixe o formulário e leve ao médico, que preenche e assina. Depois agende a CIN no Poupatempo e entregue o atestado no dia do atendimento."
+    },
     formato: "PDF", link: "https://www.poupatempo.sp.gov.br/imagens/iirgd/Formulario_CID_IIRGD.pdf", drive: "https://drive.google.com/file/d/192CdeHVqdw_zUpXVBSBzQkuibOyxCY1u/view" },
   { categoria: "identificacao", oficial: true,
     titulo: "Agendar a Carteira de Identidade Nacional (CIN)",
     descricao: "A 1ª via é gratuita no Poupatempo, com agendamento. Para incluir símbolo/CID, leve o atestado acima preenchido pelo médico.",
+    explica: {
+      serve: "A CIN é a nova carteira de identidade, que substitui o RG antigo e usa o número do CPF. É nela que entram o CID e os símbolos de deficiência.",
+      quem: "Qualquer pessoa, de qualquer idade, inclusive bebês.",
+      como: "Agende pelo site ou aplicativo do Poupatempo. Leve certidão de nascimento ou casamento e, se quiser incluir o CID, o atestado médico preenchido. Crianças vão acompanhadas do responsável."
+    },
     formato: "Site", link: "https://www.poupatempo.sp.gov.br" },
   { categoria: "identificacao", oficial: true,
     titulo: "CipTEA estadual - Carteira da Pessoa Autista",
     descricao: "Governo de SP. Pedido online com cadastro, laudo médico e foto, ou presencial no Poupatempo e nos postos PcD do Metrô (Tatuapé, Palmeiras-Barra Funda, Santa Cruz). Também emite o selo veicular.",
+    explica: {
+      serve: "Identifica a pessoa com Transtorno do Espectro Autista (TEA) e ajuda a garantir atendimento prioritário em serviços públicos e privados, como prevê a Lei Romeo Mion (Lei 13.977/2020).",
+      quem: "Pessoas com diagnóstico de TEA, de qualquer idade, que morem no Estado de São Paulo. Para crianças e adolescentes, o responsável faz o pedido.",
+      como: "Faça o cadastro no site, envie o laudo médico com CID e uma foto, ou vá a um posto do Poupatempo ou do Metrô. No mesmo sistema dá para pedir o selo para o carro."
+    },
     formato: "Site", link: "https://ciptea.sp.gov.br/" },
   { categoria: "identificacao", oficial: true,
     titulo: "CIPTEA municipal - Cidade de São Paulo",
     descricao: "Pedido pelo SP156. Anexar identidade emitida em SP, foto 3x4, comprovante de endereço e laudo com CID e CRM (não precisa ser recente). Digital, gratuita, validade de 5 anos.",
+    explica: {
+      serve: "É a carteira do autista emitida pela Prefeitura de São Paulo. Tem a mesma finalidade da estadual: identificar a pessoa com TEA e facilitar o atendimento prioritário.",
+      quem: "Pessoas com TEA que morem na capital paulista.",
+      como: "Entre no SP156, escolha o serviço e anexe os documentos da lista. A carteira é digital e gratuita. Pode ter a estadual e a municipal ao mesmo tempo."
+    },
     formato: "Site", link: "http://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?servico=4176" },
 
   // ---------------- Transporte ----------------
   { categoria: "transporte", oficial: true,
     titulo: "Bilhete Único Especial PcD (SPTrans) - capital",
     descricao: "Gratuidade em ônibus municipais, Metrô e CPTM. 1) Cadastro no site da SPTrans e geração do relatório médico; 2) médico preenche e assina; 3) entrega em posto SPTrans com documento com foto e comprovante de endereço.",
+    explica: {
+      serve: "Dá passagem gratuita nos ônibus da cidade de São Paulo, no Metrô e na CPTM. Quando o médico indica a necessidade, o acompanhante também pode ter direito.",
+      quem: "Pessoas com deficiência ou doenças que estão na lista de CIDs aceitos pela SPTrans, incluindo autismo. Antes de ir ao médico, confira o CID no card \"Consultar se o CID dá direito\".",
+      como: "Faça o cadastro no site da SPTrans e imprima o relatório médico. O médico preenche e assina. Depois entregue em um posto da SPTrans com documento com foto e comprovante de endereço."
+    },
     formato: "Site", link: "http://www.sptrans.com.br/deficiente/" },
   { categoria: "transporte", oficial: true,
     titulo: "Consultar se o CID dá direito ao Bilhete Especial",
     descricao: "Busca de CID da SPTrans, para conferir antes de ir ao médico.",
+    explica: {
+      serve: "Mostra se o código da doença ou deficiência (CID) está na lista aceita para o Bilhete Único Especial. Assim você evita ir ao médico ou ao posto à toa.",
+      quem: "Qualquer pessoa pode consultar.",
+      como: "Digite o CID que está no laudo (por exemplo, F84) e veja o resultado. Se o CID não aparecer, converse com o médico ou procure orientação antes de fazer o pedido."
+    },
     formato: "Site", link: "http://www.sptrans.com.br/busca-cid" },
   { categoria: "transporte", oficial: true,
     titulo: "Atende+ - Ficha de Avaliação Médica (porta a porta)",
     descricao: "Transporte porta a porta da SPTrans para TEA, surdocegueira e deficiência física com mobilidade reduzida severa. O médico preenche a ficha; entregar em posto SPTrans ou Subprefeitura.",
+    explica: {
+      serve: "O Atende+ é um transporte gratuito da Prefeitura que busca a pessoa em casa e leva até a escola, a terapia ou outro compromisso, em veículo adaptado.",
+      quem: "Moradores da capital com autismo, surdocegueira ou deficiência física com mobilidade muito reduzida, que não conseguem usar o ônibus comum.",
+      como: "Baixe a ficha, leve ao médico para preencher e assinar e entregue em um posto da SPTrans ou numa Subprefeitura. A SPTrans avalia o pedido e a disponibilidade de vaga."
+    },
     formato: "PDF", link: "http://www.sptrans.com.br/media/1391/fam.pdf", drive: "https://drive.google.com/file/d/12H7UIrFoursEXHkIz79OELJeXSXwYOut/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Cartão BOM / Cartão Especial EMTU (intermunicipal)",
     descricao: "Gratuidade nos ônibus intermunicipais da EMTU para PcD com deficiência que compromete a capacidade de trabalho e menores de 16 anos com deficiência. Exige avaliação (e-laudo) em unidade do SUS credenciada.",
+    explica: {
+      serve: "Dá passagem gratuita nos ônibus que ligam uma cidade a outra na Grande São Paulo (ônibus da EMTU).",
+      quem: "Pessoas com deficiência que afeta a capacidade de trabalhar e crianças e adolescentes com deficiência menores de 16 anos.",
+      como: "A pessoa passa por avaliação numa unidade de saúde do SUS credenciada, que emite o laudo eletrônico. Depois o pedido segue pelo sistema da EMTU. Confira no site os passos atualizados da sua cidade."
+    },
     formato: "Site", link: "https://www.emtu.sp.gov.br/webcapes" },
   { categoria: "transporte", oficial: true,
     titulo: "Passe Livre Interestadual (ANTT) - requerimento",
     descricao: "Viagens gratuitas entre estados (ônibus, trem, barco) para PcD com renda familiar baixa. Pedido online ou presencial com requerimento, atestado médico padrão, foto 3x4 e documento.",
+    explica: {
+      serve: "Garante viagens gratuitas de ônibus, trem ou barco entre estados, por exemplo de São Paulo para Minas Gerais (Lei 8.899/1994).",
+      quem: "Pessoas com deficiência de família com renda baixa (até 1 salário mínimo por pessoa). Em alguns casos, o acompanhante também viaja de graça.",
+      como: "Preencha este requerimento e junte o atestado médico padrão, foto 3x4 e documento com foto. Hoje também dá para pedir pela internet (veja o card \"Passe Livre Interestadual Digital\")."
+    },
     formato: "PDF", link: "https://www.gov.br/antt/pt-br/assuntos/passageiros/passageiros-rodoviarios/passe-livre/passageiro/RequerimentoBeneficiriodoPasseLivre.pdf", drive: "https://drive.google.com/file/d/1NAfYjQH9gkEPP1cyuskaCjI68Ctfe7YD/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Passe Livre Interestadual - atestado médico padrão",
     descricao: "Atestado da equipe multiprofissional do SUS (Ministério da Saúde). Exige assinatura de dois profissionais, sendo um médico, e relatório no verso.",
+    explica: {
+      serve: "É o atestado oficial que comprova a deficiência no pedido do Passe Livre Interestadual. Sem ele o pedido em papel não é aceito.",
+      quem: "Quem vai pedir o Passe Livre pelo requerimento em papel.",
+      como: "Leve o formulário a uma unidade do SUS. Ele precisa da assinatura de dois profissionais de saúde, sendo um deles médico, e do relatório no verso preenchido."
+    },
     formato: "PDF", link: "https://www.gov.br/antt/pt-br/assuntos/passageiros/passageiros-rodoviarios/passe-livre/passageiro/ATESTADOMDICOPASSELIVREV2.pdf", drive: "https://drive.google.com/file/d/1apahJPuT6Rg0H-ER1pYGhT0pvH_l7dwq/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Passe Livre Interestadual Digital (gov.br)",
     descricao: "Pedido pela internet com conta gov.br. Exige CadÚnico e renda por pessoa de até 1 salário mínimo; o médico registra o atesto direto no sistema.",
+    explica: {
+      serve: "É o mesmo Passe Livre Interestadual, mas pedido pela internet, sem papel.",
+      quem: "Pessoas com deficiência inscritas no CadÚnico, com renda de até 1 salário mínimo por pessoa da família.",
+      como: "Entre com a conta gov.br, faça o pedido e avise o médico do SUS, que registra o atestado direto no sistema. Se a família ainda não tem CadÚnico, procure o CRAS da sua cidade."
+    },
     formato: "Site", link: "https://www.gov.br/pt-br/servicos/obter-passe-livre-interestadual-digital" },
   { categoria: "transporte", oficial: true,
     titulo: "Passe Livre Interestadual - manual de solicitação",
     descricao: "Passo a passo oficial da ANTT com a lista de documentos.",
+    explica: {
+      serve: "Explica, passo a passo, como pedir o Passe Livre e quais documentos separar.",
+      quem: "Quem vai pedir o Passe Livre Interestadual, pela internet ou em papel.",
+      como: "Leia antes de começar o pedido e use como lista para conferir os documentos."
+    },
     formato: "PDF", link: "https://www.gov.br/antt/pt-br/assuntos/passageiros/passageiros-rodoviarios/passe-livre/passageiro/MANUALDESOLICITAODOPASSELIVREINTERESTADUAL_v1.pdf", drive: "https://drive.google.com/file/d/1zlYFELnaYYmFSF0bn78KSziTXkVB_PVC/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Isenção de rodízio (capital) - requerimento",
     descricao: "Para veículos que transportam pessoa com deficiência intelectual, mental, visual, física com mobilidade comprometida ou auditiva. Preencher com letra de forma e entregar no DSV.",
+    explica: {
+      serve: "Libera o carro do rodízio municipal de São Paulo, para que a família possa levar a pessoa com deficiência a escola, terapias e consultas em qualquer dia.",
+      quem: "Donos de carro que transportam pessoa com deficiência (a pessoa não precisa ser quem dirige).",
+      como: "Baixe o requerimento, preencha com letra de forma, junte os documentos pedidos e entregue no Departamento de Operação do Sistema Viário (DSV) da Prefeitura."
+    },
     formato: "PDF", link: "https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/chamadas/requerimento_1548761211.pdf", drive: "https://drive.google.com/file/d/1bEH4mOghTV_nSBPorVjOBKjj2iQeWjwv/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Cartão Defis (vaga de estacionamento PcD) - capital",
     descricao: "Pedido online pelo SP156. Válido em todo o país.",
+    explica: {
+      serve: "Permite estacionar nas vagas reservadas para pessoas com deficiência, em ruas e estacionamentos.",
+      quem: "Pessoas com deficiência ou mobilidade reduzida que moram na capital. O cartão é da pessoa, não do carro: vale em qualquer veículo em que ela esteja.",
+      como: "Faça o pedido pelo SP156 e anexe os documentos pedidos. Deixe o cartão visível no painel sempre que usar a vaga."
+    },
     formato: "Site", link: "https://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?servico=3314" },
   { categoria: "transporte", oficial: true,
     titulo: "Bilhete Especial negado? Reclamação no TJSP (CEJUSC)",
     descricao: "Formulário de conciliação pré-processual do Tribunal de Justiça para quando a SPTrans nega o Bilhete Único Especial.",
+    explica: {
+      serve: "Abre uma tentativa de acordo com a SPTrans no Tribunal de Justiça, sem precisar entrar com processo e sem custo.",
+      quem: "Quem pediu o Bilhete Único Especial e teve o pedido negado.",
+      como: "Preencha o formulário, junte a negativa da SPTrans, o laudo e seus documentos e envie ao CEJUSC conforme as instruções do próprio formulário. Você será chamado para uma conversa de conciliação."
+    },
     formato: "PDF", link: "https://www.tjsp.jus.br/Download/Conciliacao/Formularios/Fazenda-Pre-Processual-SPTrans-NegativaConcessaoBilhete-PessoaDeficiencia.pdf", drive: "https://drive.google.com/file/d/1Pv6qnvrl18raYiu045qbv8mgQUTLa7Xd/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Bilhete Único bloqueado? Reclamação no TJSP (CEJUSC)",
     descricao: "Formulário de conciliação para bilhete PcD (ou outro) bloqueado pela SPTrans.",
+    explica: {
+      serve: "Tenta resolver com a SPTrans, por meio de acordo no Tribunal de Justiça, um bilhete bloqueado sem motivo claro.",
+      quem: "Quem teve o Bilhete Único (inclusive o Especial) bloqueado e não resolveu no posto da SPTrans.",
+      como: "Preencha o formulário, junte o número do bilhete, documentos e o que tiver da SPTrans (protocolos, mensagens) e envie ao CEJUSC conforme as instruções."
+    },
     formato: "PDF", link: "https://www.tjsp.jus.br/Download/Conciliacao/Formularios/Fazenda-Pre-Processual-SPTrans-Bloqueio.pdf", drive: "https://drive.google.com/file/d/1iarZ3yAUHZntJHPQYmQpBpv9BCqWESi8/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Guarulhos - Bilhete Único Especial (decreto com laudo e CIDs)",
     descricao: "Decreto 33.369/2016. O Anexo Único traz o modelo de laudo e a lista de CIDs aceitos. Exige morar em Guarulhos; a 1ª via é gratuita.",
+    explica: {
+      serve: "Dá passagem gratuita nos ônibus municipais de Guarulhos. O documento é a regra oficial e traz, no final, o modelo de laudo que o médico deve preencher.",
+      quem: "Moradores de Guarulhos com deficiência ou com um dos CIDs da lista do decreto.",
+      como: "Confira se o CID está na lista, leve o modelo de laudo (Anexo Único) ao médico e depois procure o atendimento do Bilhete Especial em Guarulhos com documentos e comprovante de endereço."
+    },
     formato: "PDF", link: "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/decretos_2016/33369decr.pdf", drive: "https://drive.google.com/file/d/1Qs4BTIVdtWY1CjVS-MtP00CxwC_SpB5T/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Guarulhos - atestado médico para vaga de estacionamento",
     descricao: "Formulário da Prefeitura de Guarulhos para o cartão de vaga especial (deficiência física/mobilidade reduzida).",
+    explica: {
+      serve: "É o atestado que o médico preenche para a pessoa conseguir o cartão de vaga especial de estacionamento em Guarulhos.",
+      quem: "Moradores de Guarulhos com deficiência física ou mobilidade reduzida.",
+      como: "Baixe, leve ao médico para preencher e assinar e entregue na Prefeitura de Guarulhos junto com os documentos pedidos."
+    },
     formato: "PDF", link: "https://www.guarulhos.sp.gov.br/sites/default/files/file/arquivos/formulario_defis.pdf", drive: "https://drive.google.com/file/d/1buulJQDwIpB_S7YRvIteoV1J4sxvhpRN/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Suzano - gratuidade PcD no ônibus municipal (lei)",
     descricao: "Lei 5.388/2022: laudo de posto credenciado pela Saúde municipal e regras do acompanhante.",
+    explica: {
+      serve: "É a lei que garante passagem gratuita nos ônibus municipais de Suzano para pessoas com deficiência. Explica o laudo exigido e quando o acompanhante também não paga.",
+      quem: "Moradores de Suzano com deficiência.",
+      como: "Leia a lei para saber o que levar. O laudo precisa ser feito em posto credenciado pela Saúde de Suzano. Depois procure o atendimento do transporte municipal."
+    },
     formato: "PDF", link: "https://suzano.sp.gov.br/wp-content/uploads/2022/11/5388-22-Gratuidade-para-pessoas-com-deficiência.pdf", drive: "https://drive.google.com/file/d/1PxjCCt5slH8RK0dksR3MsXr96W9xJDBK/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Ferraz de Vasconcelos - gratuidade PcD (decreto)",
     descricao: "Decreto 6.698/2023: documentos, laudo com validade de 6 meses e etapas para o Cartão Eletrônico Especial.",
+    explica: {
+      serve: "Explica como conseguir o Cartão Eletrônico Especial, que dá passagem gratuita nos ônibus municipais de Ferraz de Vasconcelos.",
+      quem: "Moradores de Ferraz de Vasconcelos com deficiência.",
+      como: "Separe os documentos listados no decreto e faça o laudo. Atenção: o laudo vale só 6 meses. Depois siga as etapas indicadas para pedir o cartão."
+    },
     formato: "PDF", link: "https://ferrazdevasconcelos.sp.gov.br/web/wp-content/uploads/2023/04/Decreto-6698-2023-Regulamenta-a-Lei-n%C2%B0-3.500-de-30-de-dezembro-de-2022-que-dispoe-sobre-a-gratuidade-no-servico-publico-municipal-de-transporte-p-pessoas-com-deficiencia.pdf", drive: "https://drive.google.com/file/d/1xxZeOeCvXOqt72aE3FDiqQGn_NI7f0uZ/view" },
   { categoria: "transporte", oficial: true,
     titulo: "EMTU - regra da isenção metropolitana (Resolução Conjunta SS/STM)",
     descricao: "Norma estadual que define quem tem direito ao cartão especial intermunicipal e como funciona o laudo.",
+    explica: {
+      serve: "É a regra oficial do Estado que define quem tem direito à gratuidade nos ônibus intermunicipais da EMTU e como o laudo deve ser feito.",
+      quem: "Útil para famílias, profissionais e instituições que precisam conferir a regra, principalmente quando o pedido é negado.",
+      como: "Use como consulta. Para fazer o pedido, veja o card \"Cartão BOM / Cartão Especial EMTU\"."
+    },
     formato: "PDF", link: "https://ses.sp.bvs.br/wp-content/uploads/2020/11/E_RS-CJ-SS-STM-1_271120.pdf", drive: "https://drive.google.com/file/d/1S5A3G2wm3TYTo1IBsb8gCt84XPBGrpTN/view" },
 
   // ---------------- Direitos e Benefícios ----------------
   { categoria: "direitos", oficial: true, titulo: "BPC/LOAS - passo a passo no Meu INSS",
     descricao: "Guia oficial do INSS com telas, para pedir o Benefício Assistencial à Pessoa com Deficiência pela internet.",
+    explica: {
+      serve: "Mostra, com as telas do aplicativo, como pedir o BPC pelo Meu INSS sem sair de casa.",
+      quem: "Famílias que vão pedir o BPC para uma pessoa com deficiência.",
+      como: "Tenha em mãos a conta gov.br, o CadÚnico atualizado e os laudos. Siga o guia tela por tela e anote o número do protocolo no final."
+    },
     formato: "PDF", link: "https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/passo-a-passo_b87_v3.pdf", drive: "https://drive.google.com/file/d/1K8QCaZG23RpfCn_xkPFzNjCnNInh6nTK/view" },
   { categoria: "direitos", oficial: true, titulo: "Cartilha do BPC (INSS)",
     descricao: "Quem tem direito, renda, CadÚnico e avaliação da deficiência.",
+    explica: {
+      serve: "O BPC é um benefício de 1 salário mínimo por mês, pago pelo INSS à pessoa com deficiência de família com renda baixa. Não é aposentadoria e não exige ter contribuído com o INSS. A cartilha explica as regras.",
+      quem: "Pessoas com deficiência de qualquer idade, inclusive crianças, de família com renda baixa (em regra, até 1/4 do salário mínimo por pessoa) e inscritas no CadÚnico.",
+      como: "Leia a cartilha para entender a regra da renda e como funciona a avaliação. Depois faça o pedido pelo Meu INSS, pelo telefone 135 ou em uma agência."
+    },
     formato: "PDF", link: "https://www.gov.br/inss/pt-br/media/cartilha-bpc_atualizado-novembro-2024.pdf", drive: "https://drive.google.com/file/d/1dZgYtohbKSsTXUf3zqPCvIO5Z7S6Cm4m/view" },
   { categoria: "direitos", oficial: true, titulo: "Pedir o BPC (gov.br)",
     descricao: "Página oficial do serviço para iniciar o pedido.",
+    explica: {
+      serve: "É a página oficial do governo onde o pedido do BPC começa.",
+      quem: "Quem já conferiu as regras na cartilha e vai fazer o pedido.",
+      como: "Entre com a conta gov.br e siga as etapas. Depois do pedido, o INSS marca a avaliação médica e a avaliação social. Acompanhe pelo Meu INSS."
+    },
     formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia" },
 
   // ---------------- Escola e Inclusão ----------------
   { categoria: "escola", titulo: "Pedido de acompanhante/mediador escolar",
     descricao: "Modelo de requerimento à escola (Lei 12.764/2012 e Lei 13.146/2015).",
+    explica: {
+      serve: "Pedido por escrito para a escola oferecer um profissional de apoio (acompanhante ou mediador) para o aluno em sala de aula. A lei garante esse apoio quando ele é necessário.",
+      quem: "Responsáveis por alunos com autismo ou outra deficiência que precisam de apoio na escola, pública ou particular.",
+      como: "Quando o modelo estiver pronto: preencha, junte o relatório do médico ou terapeuta, entregue na escola em duas vias e peça que carimbem e datem a sua cópia."
+    },
     formato: "DOCX", link: "" },
   { categoria: "escola", titulo: "Modelo de PEI",
     descricao: "Plano Educacional Individualizado em branco para preencher com a escola.",
+    explica: {
+      serve: "O PEI é um plano feito para o aluno, com objetivos, adaptações de atividades e provas e o apoio que ele vai receber na escola.",
+      quem: "Escola e família de alunos com deficiência ou necessidades específicas, juntas.",
+      como: "Quando o modelo estiver pronto: leve à escola e preencham juntos, com ajuda dos terapeutas se possível. Revisem o plano ao longo do ano."
+    },
     formato: "DOCX", link: "" },
 
   // ---------------- Saúde e Terapias ----------------
   { categoria: "saude", titulo: "Solicitação de terapias ao plano de saúde",
     descricao: "Modelo de pedido formal à operadora.",
+    explica: {
+      serve: "Pedido por escrito ao plano de saúde para cobrir as terapias indicadas pelo médico, como psicologia, fonoaudiologia e terapia ocupacional. Desde 2022 as regras da ANS não limitam o número de sessões dessas terapias.",
+      quem: "Beneficiários de plano de saúde (ou seus responsáveis) com indicação médica de terapias.",
+      como: "Quando o modelo estiver pronto: preencha, junte o pedido médico com CID e a quantidade de sessões e envie à operadora. Guarde o número de protocolo."
+    },
     formato: "DOCX", link: "" },
   { categoria: "saude", titulo: "Recurso contra negativa do plano",
     descricao: "Modelo para contestar uma negativa de cobertura.",
+    explica: {
+      serve: "Contesta a recusa do plano de saúde em cobrir uma terapia, exame ou tratamento.",
+      quem: "Quem teve um pedido negado pelo plano. Peça sempre a negativa por escrito: o plano é obrigado a entregar quando você pede.",
+      como: "Quando o modelo estiver pronto: preencha, junte a negativa e o pedido médico e envie ao plano. Se não resolver, registre reclamação na ANS ou procure a Defensoria Pública ou um advogado."
+    },
     formato: "DOCX", link: "" },
 
   // ---------------- Guias Rápidos ----------------
   { categoria: "guias", titulo: "Recebi o diagnóstico. E agora?",
     descricao: "Primeiros passos para famílias.",
+    explica: {
+      serve: "Guia curto com os primeiros passos depois do diagnóstico: documentos, direitos e onde buscar apoio.",
+      quem: "Famílias que acabaram de receber um diagnóstico.",
+      como: "Em breve. Enquanto isso, procure a equipe do CIAM ou do Instituto Sophia Verselle."
+    },
     formato: "PDF", link: "" },
   { categoria: "guias", titulo: "Cordão de girassol",
     descricao: "O que é e como usar.",
+    explica: {
+      serve: "O cordão com desenhos de girassol mostra, de forma discreta, que a pessoa tem uma deficiência que não aparece à primeira vista, como o autismo. É reconhecido por lei (Lei 14.624/2023).",
+      quem: "Qualquer pessoa com deficiência oculta. O uso é opcional.",
+      como: "Em breve um guia completo. O cordão não substitui documentos: se for pedido, apresente a CipTEA ou o laudo."
+    },
     formato: "PDF", link: "" },
 
   // ---------------- Parceiros ----------------
-  { categoria: "parceiros", titulo: "Pasta do CIAN",
-    descricao: "Materiais disponibilizados pelo CIAN.",
+  { categoria: "parceiros", titulo: "Pasta do CIAM",
+    descricao: "Materiais disponibilizados pelo CIAM.",
+    explica: {
+      serve: "Reúne os materiais públicos do CIAM, como folhetos, comunicados e formulários da instituição.",
+      quem: "Famílias atendidas pelo CIAM e qualquer pessoa interessada.",
+      como: "Abra a pasta e baixe o que precisar. Dúvidas sobre os materiais devem ser tiradas com a equipe do CIAM."
+    },
     formato: "Pasta", link: "https://drive.google.com/drive/folders/16IwSc0Ml5iVxH3vRrx5t-BS2itkZoviV" },
   { categoria: "parceiros", titulo: "Pasta do Instituto Sophia Verselle",
     descricao: "Materiais disponibilizados pelo Instituto Sophia Verselle.",
+    explica: {
+      serve: "Reúne os materiais públicos do Instituto Sophia Verselle.",
+      quem: "Famílias atendidas pelo Instituto e qualquer pessoa interessada.",
+      como: "Abra a pasta e baixe o que precisar. Dúvidas sobre os materiais devem ser tiradas com a equipe do Instituto."
+    },
     formato: "Pasta", link: "https://drive.google.com/drive/folders/1E8gZS7fLU-Qlmt7JNsfNgsGKOLCEXiJN" }
 ];

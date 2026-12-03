@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
-<meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAN e o Instituto Sophia Verselle.">
+<meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAM e o Instituto Sophia Verselle.">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
 
 <main id="conteudo" class="container">
   <section class="aviso" role="note">
-    <strong>Como usar:</strong> escolha um assunto, clique em <em>Baixar</em>, preencha com seus dados no seu computador ou celular e entregue no órgão responsável.
+    <strong>Como usar:</strong> escolha um assunto, toque em <em>📖 Entenda este documento</em> para saber para que serve e quem pode pedir, clique em <em>Baixar</em>, preencha com seus dados no seu computador ou celular e entregue no órgão responsável.
     Os modelos são de uso livre e não substituem a orientação de um advogado ou profissional de saúde.
   </section>
 
@@ -39,7 +39,7 @@
 
 <footer class="rodape">
   <div class="container">
-    <p><strong>DocFácil</strong> - em parceria com <strong>CIAN</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
+    <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
     <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
   </div>
 </footer>
@@ -86,7 +86,8 @@
       if (filtroAtual !== "todos" && filtroAtual !== c.id) return;
       var docs = DOCUMENTOS.filter(function (d) {
         return d.categoria === c.id &&
-          (!termo || normal(d.titulo + " " + d.descricao).indexOf(termo) >= 0);
+          (!termo || normal(d.titulo + " " + d.descricao + " " +
+            (d.explica ? [d.explica.serve, d.explica.quem, d.explica.como].join(" ") : "")).indexOf(termo) >= 0);
       });
       if (!docs.length) return;
       total += docs.length;
@@ -99,6 +100,16 @@
         if (d.oficial) card.appendChild(el("span", "selo-oficial", "✔ Fonte oficial"));
         card.appendChild(el("h3", null, d.titulo));
         card.appendChild(el("p", null, d.descricao));
+        if (d.explica) {
+          var det = el("details", "explica");
+          det.appendChild(el("summary", null, "📖 Entenda este documento"));
+          [["serve", "Para que serve"], ["quem", "Quem pode pedir"], ["como", "Como fazer"]].forEach(function (p) {
+            if (!d.explica[p[0]]) return;
+            det.appendChild(el("h4", null, p[1]));
+            det.appendChild(el("p", null, d.explica[p[0]]));
+          });
+          card.appendChild(det);
+        }
         var rodape = el("div", "card-rodape");
         rodape.appendChild(el("span", "formato", d.formato));
         var principal = d.drive || d.link;
