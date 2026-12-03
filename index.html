@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
+<meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAN e o Instituto Sophia Verselle.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="container">
+    <h1>DocFácil <span class="secao">Pessoas Atípicas</span></h1>
+    <p class="subtitulo">Formulários e modelos gratuitos para facilitar a vida de crianças, adolescentes e adultos atípicos e suas famílias.</p>
+    <a class="pasta-drive" id="pastaDrive" href="#" target="_blank" rel="noopener">📁 Ver todos os arquivos no Google Drive</a>
+    <div class="acessibilidade" aria-label="Tamanho da letra">
+      <button type="button" id="diminuir" aria-label="Diminuir letra">A−</button>
+      <button type="button" id="aumentar" aria-label="Aumentar letra">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="container">
+  <section class="aviso" role="note">
+    <strong>Como usar:</strong> escolha um assunto, clique em <em>Baixar</em>, preencha com seus dados no seu computador ou celular e entregue no órgão responsável.
+    Os modelos são de uso livre e não substituem a orientação de um advogado ou profissional de saúde.
+  </section>
+
+  <label for="busca" class="rotulo-busca">Procurar documento</label>
+  <input id="busca" type="search" placeholder="Ex.: escola, plano de saúde, carteira...">
+
+  <nav class="filtros" id="filtros" aria-label="Assuntos"></nav>
+
+  <div id="lista"></div>
+  <p id="vazio" class="vazio" hidden>Nenhum documento encontrado.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>DocFácil</strong> - em parceria com <strong>CIAN</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
+    <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
+  </div>
+</footer>
+
+<script src="documentos.js"></script>
+<script>
+(function () {
+  var filtroAtual = "todos";
+  var lista = document.getElementById("lista");
+  var filtros = document.getElementById("filtros");
+  var busca = document.getElementById("busca");
+  var vazio = document.getElementById("vazio");
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+
+  function botaoFiltro(id, nome) {
+    var b = el("button", "filtro", nome);
+    b.type = "button";
+    b.setAttribute("aria-pressed", id === filtroAtual);
+    b.onclick = function () { filtroAtual = id; montarFiltros(); montarLista(); };
+    filtros.appendChild(b);
+  }
+
+  function montarFiltros() {
+    filtros.innerHTML = "";
+    botaoFiltro("todos", "Todos");
+    CATEGORIAS.forEach(function (c) { botaoFiltro(c.id, c.icone + " " + c.nome); });
+  }
+
+  function normal(t) {
+    return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  function montarLista() {
+    lista.innerHTML = "";
+    var termo = normal(busca.value.trim());
+    var total = 0;
+    CATEGORIAS.forEach(function (c) {
+      if (filtroAtual !== "todos" && filtroAtual !== c.id) return;
+      var docs = DOCUMENTOS.filter(function (d) {
+        return d.categoria === c.id &&
+          (!termo || normal(d.titulo + " " + d.descricao).indexOf(termo) >= 0);
+      });
+      if (!docs.length) return;
+      total += docs.length;
+      var sec = el("section", "categoria");
+      sec.appendChild(el("h2", null, c.icone + " " + c.nome));
+      sec.appendChild(el("p", "desc-cat", c.descricao));
+      var grade = el("div", "grade");
+      docs.forEach(function (d) {
+        var card = el("article", "card");
+        if (d.oficial) card.appendChild(el("span", "selo-oficial", "✔ Fonte oficial"));
+        card.appendChild(el("h3", null, d.titulo));
+        card.appendChild(el("p", null, d.descricao));
+        var rodape = el("div", "card-rodape");
+        rodape.appendChild(el("span", "formato", d.formato));
+        var principal = d.drive || d.link;
+        if (principal) {
+          var a = el("a", "baixar", d.formato === "Pasta" ? "Abrir pasta" : (d.formato === "Site" ? "Abrir site" : "Baixar"));
+          a.href = principal; a.target = "_blank"; a.rel = "noopener";
+          a.setAttribute("aria-label", "Baixar " + d.titulo);
+          rodape.appendChild(a);
+        } else {
+          rodape.appendChild(el("span", "embreve", "Em breve"));
+        }
+        card.appendChild(rodape);
+        if (d.drive && d.link) {
+          var f = el("a", "fonte", "Fonte oficial ↗");
+          f.href = d.link; f.target = "_blank"; f.rel = "noopener";
+          f.setAttribute("aria-label", "Abrir " + d.titulo + " no site do órgão");
+          card.appendChild(f);
+        }
+        grade.appendChild(card);
+      });
+      sec.appendChild(grade);
+      lista.appendChild(sec);
+    });
+    vazio.hidden = total > 0;
+  }
+
+  var tamanho = 100;
+  try { tamanho = parseInt(localStorage.getItem("tamanhoLetra"), 10) || 100; } catch (e) {}
+  function aplicarTamanho() {
+    document.documentElement.style.fontSize = tamanho + "%";
+    try { localStorage.setItem("tamanhoLetra", tamanho); } catch (e) {}
+  }
+  document.getElementById("aumentar").onclick = function () { tamanho = Math.min(tamanho + 10, 160); aplicarTamanho(); };
+  document.getElementById("diminuir").onclick = function () { tamanho = Math.max(tamanho - 10, 80); aplicarTamanho(); };
+
+  if (typeof PASTA_DRIVE !== "undefined") document.getElementById("pastaDrive").href = PASTA_DRIVE;
+  busca.addEventListener("input", montarLista);
+  aplicarTamanho();
+  montarFiltros();
+  montarLista();
+})();
+</script>
+</body>
+</html>
