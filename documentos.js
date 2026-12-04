@@ -49,9 +49,9 @@ const DOCUMENTOS = [
     explica: {
       serve: "Permite colocar na carteira de identidade o símbolo da deficiência ou do autismo e o código da condição de saúde (CID). Assim, em uma fila, consulta ou emergência, a pessoa mostra só a identidade e não precisa carregar o laudo.",
       quem: "Qualquer pessoa com deficiência, autismo ou outra condição de saúde que queira essa informação na identidade. Para crianças, quem pede é o responsável.",
-      como: "Na página da CIN no Poupatempo, procure \"Incluir as simbologias de deficiência e do Transtorno do Espectro Autista (TEA)\" e abra o formulário. Leve ao médico, que preenche e assina, e entregue no dia do atendimento da CIN. ATENÇÃO: use a versão nova, que tem a opção de autismo. A versão antiga (só com física, auditiva, intelectual e visual) não serve para o símbolo de TEA. Se o link do formulário não abrir, peça o atestado no próprio Poupatempo."
+      como: "Baixe o formulário (é a versão nova, para a CIN, com a opção \"Autismo\"), imprima e leve ao médico. Ele marca a deficiência ou o autismo, anota o CID (no máximo 4), carimba e assina. A pessoa ou o responsável também assina, autorizando a informação na carteira. Entregue no dia do atendimento da CIN no Poupatempo. ATENÇÃO: não use a versão antiga do formulário (sem a opção de autismo), porque ela não gera o símbolo de TEA."
     },
-    formato: "Site", link: "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB" },
+    formato: "PDF", link: "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB", drive: "https://drive.google.com/file/d/18xHFx8DMhitzC2lG1f8ueQzTes4ZiH2a/view" },
   { categoria: "identificacao", oficial: true,
     titulo: "Agendar a Carteira de Identidade Nacional (CIN)",
     descricao: "A 1ª via é gratuita no Poupatempo, com agendamento. Para incluir símbolo/CID, leve o atestado acima preenchido pelo médico.",
