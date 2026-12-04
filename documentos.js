@@ -72,13 +72,13 @@ const DOCUMENTOS = [
     formato: "Site", link: "https://ciptea.sp.gov.br/" },
   { categoria: "identificacao", oficial: true,
     titulo: "CIPTEA municipal - Cidade de São Paulo",
-    descricao: "Pedido pelo SP156. Anexar identidade emitida em SP, foto 3x4, comprovante de endereço e laudo com CID e CRM (não precisa ser recente). Digital, gratuita, validade de 5 anos.",
+    descricao: "Pedido pelo SP156 (precisa entrar com conta SP156 ou gov.br) ou presencialmente no Descomplica SP. Anexar identidade, foto 3x4, comprovante de endereço e laudo com CID e CRM (não precisa ser recente). Digital, gratuita, validade de 5 anos.",
     explica: {
-      serve: "É a carteira do autista emitida pela Prefeitura de São Paulo. Tem a mesma finalidade da estadual: identificar a pessoa com TEA e facilitar o atendimento prioritário.",
-      quem: "Pessoas com TEA que morem na capital paulista.",
-      como: "Entre no SP156, escolha o serviço e anexe os documentos da lista. A carteira é digital e gratuita. Pode ter a estadual e a municipal ao mesmo tempo."
+      serve: "É a carteira do autista emitida pela Prefeitura de São Paulo. Tem a mesma finalidade da estadual: identificar a pessoa com TEA e facilitar o atendimento prioritário. Também traz contatos para emergências.",
+      quem: "Pessoas com TEA que morem na capital paulista. A Prefeitura proíbe exigir laudo atualizado de quem tem deficiência permanente (Decreto Municipal 63.014/2023): vale o laudo de qualquer data.",
+      como: "PELA INTERNET: a página do link mostra as informações sem login. Para fazer o pedido, entre no SP156 com sua conta SP156 ou com a conta gov.br (caixa cinza ao lado direito da página), preencha os dados da pessoa e do responsável e anexe os documentos. PESSOALMENTE: em uma unidade do Descomplica SP, sem precisar de conta. A carteira é digital e gratuita. Pode ter a estadual e a municipal ao mesmo tempo."
     },
-    formato: "Site", link: "http://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?servico=4176" },
+    formato: "Site", link: "https://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?servico=4176" },
 
   // ---------------- Transporte ----------------
   { categoria: "transporte", oficial: true,
@@ -164,11 +164,11 @@ const DOCUMENTOS = [
     formato: "PDF", link: "https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/chamadas/requerimento_1548761211.pdf", drive: "https://drive.google.com/file/d/1bEH4mOghTV_nSBPorVjOBKjj2iQeWjwv/view" },
   { categoria: "transporte", oficial: true,
     titulo: "Cartão Defis (vaga de estacionamento PcD) - capital",
-    descricao: "Pedido online pelo SP156. Válido em todo o país.",
+    descricao: "Gratuito, sai em até 15 dias e vale em todo o país. Pedido pelo SP156 (precisa entrar com conta SP156 ou gov.br) ou nas Praças de Atendimento das Subprefeituras, com agendamento pelo 156.",
     explica: {
-      serve: "Permite estacionar nas vagas reservadas para pessoas com deficiência, em ruas e estacionamentos.",
-      quem: "Pessoas com deficiência ou mobilidade reduzida que moram na capital. O cartão é da pessoa, não do carro: vale em qualquer veículo em que ela esteja.",
-      como: "Faça o pedido pelo SP156 e anexe os documentos pedidos. Deixe o cartão visível no painel sempre que usar a vaga."
+      serve: "Permite estacionar nas vagas reservadas para pessoas com deficiência, sinalizadas com o Símbolo Internacional de Acesso, em ruas e estacionamentos.",
+      quem: "Pessoas com deficiência que comprometa a mobilidade, de forma permanente ou temporária, que moram na capital. O cartão é da pessoa, não do carro: vale em qualquer veículo em que ela esteja.",
+      como: "DOCUMENTOS: RG, CPF, comprovante de residência em São Paulo (do mês atual ou anterior), documento com foto e laudo da deficiência permanente (ou atestado de no máximo 3 meses, se for temporária). Se o comprovante estiver em nome do responsável, junte o documento de guarda ou de curatela. PELA INTERNET: a página do link mostra as informações sem login; para pedir, entre no SP156 com conta SP156 ou gov.br e anexe os documentos. PESSOALMENTE: nas Praças de Atendimento das Subprefeituras, agendando pelo telefone 156. Deixe o cartão visível no painel sempre que usar a vaga."
     },
     formato: "Site", link: "https://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?servico=3314" },
   { categoria: "transporte", oficial: true,

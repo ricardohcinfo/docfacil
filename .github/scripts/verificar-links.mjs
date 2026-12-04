@@ -58,6 +58,8 @@ async function verificar(a) {
     detalhe = dominioSumiu ? "o endereço do site não existe mais" : r.erro;
   } else if (/accounts\.google\.com/.test(r.final)) {
     situacao = "QUEBRADO"; detalhe = "arquivo do Drive não está público (pede login)";
+  } else if (r.status < 400 && /(\/login|signin|\/sso|sso\.|acesso\.gov\.br|\/auth\/|\/oauth|\/oidc)/i.test(r.final) && r.final !== a.url) {
+    situacao = "LOGIN"; detalhe = "o link abre direto uma tela de login (a família não vê as informações sem conta)";
   } else if (r.status === 404 || r.status === 410) {
     situacao = "QUEBRADO"; detalhe = `página não encontrada (${r.status})`;
   } else if (r.status >= 400) {
@@ -86,11 +88,13 @@ const titulosSumidos = [...new Set(citados.filter((t) => !titulos.has(t)))];
 const quebrados = resultados.filter((r) => r.situacao === "QUEBRADO");
 const incertos = resultados.filter((r) => r.situacao === "INCERTO");
 const ok = resultados.filter((r) => r.situacao === "OK");
+const login = resultados.filter((r) => r.situacao === "LOGIN");
 const hoje = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
 
 const linhas = (lista) => lista.map((r) => `| ${r.titulo} | ${r.tipo} | ${r.detalhe} | ${r.url} |`).join("\n");
 let md = `# Verificação de links do DocFácil (${hoje})\n\n`;
-md += `**${ok.length} OK** · **${quebrados.length} quebrados** · **${incertos.length} para conferir à mão** (de ${resultados.length} links)\n\n`;
+md += `**${ok.length} OK** · **${quebrados.length} quebrados** · **${login.length} abrem tela de login** · **${incertos.length} para conferir à mão** (de ${resultados.length} links)\n\n`;
+if (login.length) md += `## 🔒 Abrem direto uma tela de login: trocar por uma página de informações pública\n\n| Documento | Link | Situação | Endereço |\n|---|---|---|---|\n${linhas(login)}\n\n`;
 if (quebrados.length) md += `## ❌ Quebrados: precisam ser corrigidos no documentos.js\n\n| Documento | Link | Problema | Endereço |\n|---|---|---|---|\n${linhas(quebrados)}\n\n`;
 if (titulosSumidos.length) md += `## ❌ Títulos citados no roteiro.js que não existem mais no documentos.js\n\n${titulosSumidos.map((t) => `- ${t}`).join("\n")}\n\n`;
 if (incertos.length) md += `## ⚠️ Para conferir à mão (abra no navegador; muitas vezes o site só bloqueia robôs)\n\n| Documento | Link | Resposta | Endereço |\n|---|---|---|---|\n${linhas(incertos)}\n\n`;
