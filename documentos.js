@@ -29,6 +29,8 @@ const CATEGORIAS = [
     descricao: "Gratuidade em ônibus, Metrô, CPTM, ônibus intermunicipais e viagens interestaduais." },
   { id: "direitos", nome: "Direitos e Benefícios", icone: "⚖️",
     descricao: "Benefícios, isenções e prioridades." },
+  { id: "adulto", nome: "Vida adulta: curatela e apoio", icone: "🧑",
+    descricao: "O que muda aos 18 anos: curatela, tomada de decisão apoiada e quem pode ajudar de graça." },
   { id: "escola", nome: "Escola e Inclusão", icone: "🎒",
     descricao: "Pedidos e orientações para a vida escolar." },
   { id: "saude", nome: "Saúde e Terapias", icone: "🩺",
@@ -276,6 +278,73 @@ const DOCUMENTOS = [
       como: "Entre com a conta gov.br e siga as etapas. Depois do pedido, o INSS marca a avaliação médica e a avaliação social. Acompanhe pelo Meu INSS."
     },
     formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia" },
+
+  // ---------------- Vida adulta: curatela e apoio ----------------
+  // Fontes conferidas em 03/12/2026: Lei 13.146/2015 (arts. 6, 84-87), Código Civil
+  // (arts. 1.767, 1.775, 1.775-A, 1.783-A), Defensoria SP, INSS (representação legal), CNMP.
+  { categoria: "adulto", oficial: true,
+    titulo: "Fez 18 anos: precisa de curatela?",
+    descricao: "Pela Lei Brasileira de Inclusão, a deficiência não tira a capacidade da pessoa. A curatela é uma medida extraordinária, só quando necessária, e vale apenas para dinheiro e contratos.",
+    explica: {
+      serve: "Aos 18 anos, toda pessoa, com ou sem deficiência, passa a responder por si. A lei diz que a deficiência não afeta a capacidade civil (Lei 13.146/2015, art. 6º). Por isso a curatela (antiga \"interdição\") não é automática nem obrigatória: é uma medida extraordinária, proporcional ao caso, e deve durar o menor tempo possível (art. 84).",
+      quem: "Famílias de jovens e adultos com deficiência ou autismo que estão em dúvida sobre o que fazer quando o filho completa 18 anos. Muitas vezes a tomada de decisão apoiada ou uma procuração já resolvem, sem tirar direitos da pessoa.",
+      como: "Converse com a própria pessoa sobre o que ela consegue decidir sozinha e onde precisa de ajuda. Depois leia os cards abaixo e procure orientação gratuita na Defensoria Pública. Bom saber: para tirar documentos oficiais (RG, CPF etc.) a lei proíbe exigir curatela (art. 86)."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art84" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Curatela: o que é e o que ela NÃO alcança",
+    descricao: "Decisão do juiz que nomeia um curador para cuidar de atos de dinheiro e contratos da pessoa que não consegue expressar sua vontade. Não alcança corpo, saúde, casamento, trabalho, educação nem voto.",
+    explica: {
+      serve: "Protege o patrimônio da pessoa que não consegue expressar sua vontade (Código Civil, art. 1.767). O curador cuida apenas de atos de dinheiro e contratos, como conta bancária, compra e venda e aluguel (Lei 13.146, art. 85).",
+      quem: "Pela lei, o cônjuge ou companheiro é o curador preferencial; na falta dele, o pai ou a mãe; depois, o descendente mais apto (Código Civil, art. 1.775). O juiz pode nomear mais de uma pessoa: a curatela compartilhada, por exemplo pai e mãe juntos (art. 1.775-A).",
+      como: "É um processo na Justiça (Vara de Família), com avaliação da pessoa. O curador presta contas ao juiz todo ano (Lei 13.146, art. 84). A curatela NÃO alcança o direito ao próprio corpo, à sexualidade, ao casamento, à privacidade, à educação, à saúde, ao trabalho e ao voto (art. 85): nessas áreas a pessoa continua decidindo, com apoio se precisar. Em caso urgente, o juiz pode nomear um curador provisório (art. 87)."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art85" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Tomada de Decisão Apoiada (TDA)",
+    descricao: "A própria pessoa com deficiência escolhe pelo menos 2 pessoas de confiança para apoiá-la nas decisões. Ela continua capaz e pode encerrar o acordo quando quiser.",
+    explica: {
+      serve: "É uma alternativa à curatela, em que a pessoa não perde nenhum direito. Ela escolhe apoiadores que ajudam a entender as informações e a decidir, por exemplo sobre contratos ou dinheiro (Código Civil, art. 1.783-A).",
+      quem: "Quem pede é a própria pessoa com deficiência, que consegue expressar sua vontade. Ela indica pelo menos 2 pessoas idôneas, com quem tenha vínculo e confiança (familiares, amigos).",
+      como: "A pessoa e os apoiadores assinam um termo com os limites do apoio, os compromissos e o prazo do acordo, e fazem o pedido ao juiz. O juiz, com equipe multidisciplinar e depois de ouvir o Ministério Público, conversa pessoalmente com todos. As decisões dentro do acordo valem normalmente. Se um apoiador agir mal, qualquer pessoa pode denunciar ao juiz ou ao Ministério Público. A pessoa apoiada pode pedir o fim do acordo a qualquer momento."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art116" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Cartilha: Tomada de Decisão Apoiada e Curatela (CNMP)",
+    descricao: "Cartilha do Conselho Nacional do Ministério Público que explica as duas medidas de apoio previstas na Lei Brasileira de Inclusão.",
+    explica: {
+      serve: "Explica, em linguagem acessível, a diferença entre tomada de decisão apoiada e curatela e quando cada uma é indicada.",
+      quem: "Famílias, a própria pessoa com deficiência e profissionais que orientam famílias.",
+      como: "Baixe e leia com calma antes de procurar a Defensoria ou um advogado. Ajuda a chegar ao atendimento já sabendo o que perguntar."
+    },
+    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/08/Tomada-de-Decisao-Apoiada-e-Curatela.pdf" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Fotonovela: Tomada de Decisão Apoiada e Curatela (CNMP)",
+    descricao: "História com fotos, feita pelo CNMP também para pessoas com deficiência intelectual entenderem seus direitos.",
+    explica: {
+      serve: "Conta, com fotos e frases curtas, como funcionam a tomada de decisão apoiada e a curatela.",
+      quem: "Pensada também para a própria pessoa com deficiência intelectual, para que ela participe da decisão sobre a própria vida.",
+      como: "Leiam juntos, a família e a pessoa. É um bom jeito de começar a conversa sobre o que ela quer decidir sozinha e onde quer apoio."
+    },
+    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/07/Fotonovela-Tomada-de-decisao-apoiada-e-curatela.pdf" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Defensoria Pública de SP - orientação e ação gratuitas",
+    descricao: "Atende de graça quem não pode pagar advogado. Para família com pessoa com deficiência ou TGD/autismo, o limite de renda sobe para até 4 salários mínimos.",
+    explica: {
+      serve: "A Defensoria orienta e entra com o processo de curatela ou de tomada de decisão apoiada sem custo para a família.",
+      quem: "Em geral, famílias com renda de até 3 salários mínimos por mês. Família que tem pessoa com deficiência ou transtorno global do desenvolvimento (como o autismo) pode ser atendida com renda de até 4 salários mínimos. A Defensoria também avalia patrimônio e gastos.",
+      como: "Agende pelo site da Defensoria (assistente virtual Júlia, com conta gov.br ou só nome e CPF) ou pelo telefone 0800 773 4340, de segunda a sexta, das 7h às 19h. Leve documentos da pessoa, laudos e comprovantes de renda da família."
+    },
+    formato: "Site", link: "https://www.defensoria.sp.def.br/atendimento/agende-seu-atendimento" },
+  { categoria: "adulto", oficial: true,
+    titulo: "INSS: quem pode representar o adulto com deficiência",
+    descricao: "Regras do INSS para representante legal: curador, administrador provisório (6 meses) e quando a própria pessoa recebe sem representante.",
+    explica: {
+      serve: "Explica quem pode pedir e receber benefícios, como o BPC, em nome de uma pessoa que não pode responder por si.",
+      quem: "O INSS aceita como representante o curador (nomeado pelo juiz) e também o administrador provisório: cônjuge, pais, avós ou filhos, que assinam um Termo de Responsabilidade e um Termo de Compromisso. O administrador provisório pode pedir o benefício e receber o valor mensal por 6 meses.",
+      como: "Para receber valores atrasados de pessoa que não pode responder por si, o INSS pede o termo de curatela, mesmo que provisório. Atenção: se a pessoa com deficiência consegue expressar sua vontade, o pagamento de atrasados não depende de representante. O curador pode passar procuração a outra pessoa, se o juiz não proibir."
+    },
+    formato: "Site", link: "https://www.gov.br/inss/pt-br/saiba-mais/seus-direitos-e-deveres/procuracao/representacao-legal" },
 
   // ---------------- Escola e Inclusão ----------------
   { categoria: "escola", titulo: "Pedido de acompanhante/mediador escolar",
