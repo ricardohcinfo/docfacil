@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
 <meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAM e o Instituto Sophia Verselle.">
-<link rel="icon" href="favicon.svg?v=11" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=11" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=11">
-<link rel="manifest" href="site.webmanifest?v=11">
+<link rel="icon" href="favicon.svg?v=12" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=12" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
+<link rel="manifest" href="site.webmanifest?v=12">
 <meta name="theme-color" content="#1f4e79">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -27,44 +27,70 @@
   </div>
 </header>
 
+<nav class="menu-topo" aria-label="Atalhos">
+  <div class="container">
+    <a href="#roteiro">🧭 Por onde começar?</a>
+    <a href="#busca">🔎 Documentos</a>
+    <a href="#listas">🧾 O que levar</a>
+    <a href="#glossario">📚 Glossário</a>
+    <a href="sobre.html">ℹ️ Sobre</a>
+  </div>
+</nav>
+
 <main id="conteudo" class="container">
   <section class="aviso" role="note">
-    <strong>Como usar:</strong> escolha um assunto, toque em <em>📖 Entenda este documento</em> para saber para que serve e quem pode pedir, clique em <em>Baixar</em>, preencha com seus dados no seu computador ou celular e entregue no órgão responsável.
+    <strong>Como usar:</strong> escolha um assunto, toque em <em>📖 Entenda este documento</em> para saber para que serve e quem pode pedir, clique em <em>Baixar</em> ou <em>Abrir site</em> e siga as orientações do órgão responsável.
+    Use <em>🔊 Ouvir</em> para escutar a explicação e <em>📲 WhatsApp</em> para mandar o card para alguém.
     Os modelos são de uso livre e não substituem a orientação de um advogado ou profissional de saúde.
   </section>
 
   <section id="roteiro" class="roteiro" aria-live="polite"></section>
 
   <label for="busca" class="rotulo-busca">Procurar documento</label>
-  <input id="busca" type="search" placeholder="Ex.: escola, plano de saúde, carteira...">
+  <input id="busca" type="search" placeholder="Ex.: escola, plano de saúde, carteira, IPVA...">
 
   <nav class="filtros" id="filtros" aria-label="Assuntos"></nav>
 
   <div id="lista"></div>
   <p id="vazio" class="vazio" hidden>Nenhum documento encontrado.</p>
+
+  <section id="listas" class="listas" aria-labelledby="titulo-listas"></section>
+  <section id="glossario" class="glossario" aria-labelledby="titulo-glossario"></section>
 </main>
 
 <footer class="rodape">
   <div class="container">
     <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
     <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
+    <p><a href="sobre.html">Sobre o DocFácil e aviso legal</a> · <a href="cartaz.html">Cartaz com QR Code para imprimir</a></p>
   </div>
 </footer>
 
-<script src="documentos.js?v=11"></script>
+<script src="documentos.js?v=12"></script>
 <script>
 (function () {
+  var SITE = "https://ricardohcinfo.github.io/docfacil/";
   var filtroAtual = "todos";
   var lista = document.getElementById("lista");
   var filtros = document.getElementById("filtros");
   var busca = document.getElementById("busca");
   var vazio = document.getElementById("vazio");
+  var temVoz = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+  var falando = null;
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (txt) e.textContent = txt;
     return e;
+  }
+
+  function normal(t) {
+    return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  // Endereço curto e estável de cada card (usado no link do WhatsApp)
+  function slug(t) {
+    return "c-" + normal(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   }
 
   function botaoFiltro(id, nome) {
@@ -81,11 +107,39 @@
     CATEGORIAS.forEach(function (c) { botaoFiltro(c.id, c.icone + " " + c.nome); });
   }
 
-  function normal(t) {
-    return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function pararFala() {
+    if (temVoz) window.speechSynthesis.cancel();
+    if (falando) { falando.textContent = "🔊 Ouvir"; falando.setAttribute("aria-pressed", "false"); falando = null; }
+  }
+
+  function ouvir(d, botao) {
+    if (falando === botao) { pararFala(); return; }
+    pararFala();
+    var partes = [d.titulo + ".", d.descricao];
+    if (d.explica) {
+      if (d.explica.serve) partes.push("Para que serve. " + d.explica.serve);
+      if (d.explica.quem) partes.push("Quem pode pedir. " + d.explica.quem);
+      if (d.explica.como) partes.push("Como fazer. " + d.explica.como);
+    }
+    var fala = new SpeechSynthesisUtterance(partes.join(" ").replace(/\bCID\b/g, "C I D"));
+    fala.lang = "pt-BR";
+    fala.rate = 0.95;
+    var vozes = window.speechSynthesis.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); });
+    if (vozes.length) fala.voice = vozes[0];
+    fala.onend = fala.onerror = function () { if (falando === botao) pararFala(); };
+    falando = botao;
+    botao.textContent = "⏹ Parar";
+    botao.setAttribute("aria-pressed", "true");
+    window.speechSynthesis.speak(fala);
+  }
+
+  function linkWhatsApp(d) {
+    var texto = "DocFácil - " + d.titulo + "\n" + SITE + "#" + slug(d.titulo);
+    return "https://wa.me/?text=" + encodeURIComponent(texto);
   }
 
   function montarLista() {
+    pararFala();
     lista.innerHTML = "";
     var termo = normal(busca.value.trim());
     var total = 0;
@@ -105,6 +159,7 @@
       docs.forEach(function (d) {
         var card = el("article", "card");
         card.id = "doc-" + DOCUMENTOS.indexOf(d);
+        card.setAttribute("data-slug", slug(d.titulo));
         if (d.oficial) card.appendChild(el("span", "selo-oficial", "✔ Fonte oficial"));
         card.appendChild(el("h3", null, d.titulo));
         card.appendChild(el("p", null, d.descricao));
@@ -118,15 +173,30 @@
           });
           card.appendChild(det);
         }
+        var acoes = el("div", "card-acoes");
+        if (temVoz) {
+          var bo = el("button", "acao", "🔊 Ouvir");
+          bo.type = "button";
+          bo.setAttribute("aria-pressed", "false");
+          bo.setAttribute("aria-label", "Ouvir a explicação: " + d.titulo);
+          bo.onclick = function () { ouvir(d, bo); };
+          acoes.appendChild(bo);
+        }
+        var wa = el("a", "acao", "📲 WhatsApp");
+        wa.href = linkWhatsApp(d); wa.target = "_blank"; wa.rel = "noopener";
+        wa.setAttribute("aria-label", "Enviar pelo WhatsApp: " + d.titulo);
+        acoes.appendChild(wa);
+        card.appendChild(acoes);
+
         var rodape = el("div", "card-rodape");
         rodape.appendChild(el("span", "formato", d.formato));
         var principal = d.drive || d.link;
         if (principal) {
           var a = el("a", "baixar", d.formato === "Pasta" ? "Abrir pasta" : (d.formato === "Site" ? "Abrir site" : "Baixar"));
           a.href = principal; a.target = "_blank"; a.rel = "noopener";
-          a.setAttribute("aria-label", "Baixar " + d.titulo);
+          a.setAttribute("aria-label", (d.formato === "Site" ? "Abrir site: " : "Baixar ") + d.titulo);
           rodape.appendChild(a);
-        } else {
+        } else if (d.formato !== "Orientação") {
           rodape.appendChild(el("span", "embreve", "Em breve"));
         }
         card.appendChild(rodape);
@@ -144,6 +214,19 @@
     vazio.hidden = total > 0;
   }
 
+  // Abre o card quando a pessoa chega por um link compartilhado (#c-...)
+  function abrirCardDoEndereco() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf("c-") !== 0) return;
+    var card = document.querySelector('.card[data-slug="' + h.replace(/"/g, "") + '"]');
+    if (!card) return;
+    var det = card.querySelector("details");
+    if (det) det.open = true;
+    card.classList.add("destaque");
+    setTimeout(function () { card.classList.remove("destaque"); }, 3000);
+    card.scrollIntoView({ block: "center" });
+  }
+
   var tamanho = 100;
   try { tamanho = parseInt(localStorage.getItem("tamanhoLetra"), 10) || 100; } catch (e) {}
   function aplicarTamanho() {
@@ -155,11 +238,15 @@
 
   if (typeof PASTA_DRIVE !== "undefined") document.getElementById("pastaDrive").href = PASTA_DRIVE;
   busca.addEventListener("input", montarLista);
+  window.addEventListener("hashchange", abrirCardDoEndereco);
+  if (temVoz) window.speechSynthesis.getVoices();
   aplicarTamanho();
   montarFiltros();
   montarLista();
+  abrirCardDoEndereco();
 })();
 </script>
-<script src="roteiro.js?v=11"></script>
+<script src="roteiro.js?v=12"></script>
+<script src="extras.js?v=12"></script>
 </body>
 </html>

@@ -253,6 +253,52 @@ const DOCUMENTOS = [
     },
     formato: "PDF", link: "https://ses.sp.bvs.br/wp-content/uploads/2020/11/E_RS-CJ-SS-STM-1_271120.pdf", drive: "https://drive.google.com/file/d/1S5A3G2wm3TYTo1IBsb8gCt84XPBGrpTN/view" },
 
+  { categoria: "transporte", oficial: true,
+    titulo: "Santo André - Cartão Especial (ônibus municipal)",
+    descricao: "Gratuidade nos ônibus municipais para pessoa com deficiência (Decreto Municipal 15.378/2006) e, se autorizado, um acompanhante. O cadastro é obrigatório e é feito no site da AESA. Informações: (11) 4435-5400.",
+    explica: {
+      serve: "Dá 100% de desconto na tarifa dos ônibus municipais de Santo André. Quando o laudo mostra que a pessoa precisa de acompanhante, o benefício pode ser estendido a ele.",
+      quem: "Pessoas com deficiência que morem em Santo André e cumpram os requisitos do Decreto Municipal 15.378/2006. Para crianças, o responsável faz o pedido.",
+      como: "Faça o cadastro no site da AESA (aesanet.com.br), a associação das empresas de ônibus da cidade, e siga as orientações para enviar os documentos e o laudo médico. Dúvidas: AESA (11) 4435-5400 ou SA-TRANS (11) 4433-7501. O cartão é pessoal: se outra pessoa usar, ele é bloqueado."
+    },
+    formato: "Site", link: "https://satrans.santoandre.sp.gov.br/bilhete-unico-andreense-especiala" },
+  { categoria: "transporte", oficial: true,
+    titulo: "São Bernardo do Campo - Cartão Especial (Cartão Legal)",
+    descricao: "Gratuidade nos ônibus municipais para pessoa com deficiência que more na cidade. Agendamento pelo site do Cartão Legal, entrega de documentos e laudos no posto e avaliação médica (resultado em 10 a 15 dias úteis).",
+    explica: {
+      serve: "Isenta a pessoa com deficiência da tarifa nos ônibus municipais de São Bernardo do Campo.",
+      quem: "Pessoas com deficiência ou doença cuja gravidade comprometa a locomoção ou outras necessidades cognitivas, que morem em São Bernardo. Para crianças, o responsável faz o pedido.",
+      como: "Entre no site cartaolegal.com (Cartão Especial), veja a lista de documentos e agende o atendimento. Leve os documentos e os laudos médicos (original e cópia) ao posto do Cartão Legal. No primeiro cadastro, a pessoa passa por uma avaliação médica marcada pelo Cartão Legal. Dúvidas: WhatsApp (11) 97444-0954. Os ônibus intermunicipais (EMTU) usam outro cartão: veja o Cartão TOP Especial."
+    },
+    formato: "Site", link: "https://guiadeservicos.saobernardo.sp.gov.br/guia-de-servicos/servicos/212396/mostrar" },
+  { categoria: "transporte", oficial: true,
+    titulo: "Barueri - Cartão Benfácil Especial (ônibus municipal)",
+    descricao: "Gratuidade nos ônibus municipais. Pedido no Ganha Tempo (Av. Henriqueta Mendes Guerra, 550 - Centro), guichê da SEMURB, de segunda a sexta, das 8h às 17h. Telefones: 4198-0276 e 4163-6051.",
+    explica: {
+      serve: "Garante a pessoa com deficiência transporte gratuito nos ônibus municipais de Barueri.",
+      quem: "Pessoas com deficiência que morem em Barueri. Para menores de idade, o responsável leva também o documento dele.",
+      como: "Leve ao Ganha Tempo: identidade (ou certidão de nascimento, no caso de criança), comprovante de residência e laudo médico com no máximo 60 dias. Depois do cadastro, a pessoa passa por uma perícia com a equipe médica da Secretaria de Saúde. Aprovado, o cartão sai em 5 dias úteis. Ele vale por 1 ano e pode ser renovado."
+    },
+    formato: "Site", link: "https://portal.barueri.sp.gov.br/secretarias/mobilidade-urbana/cartao-especial-pessoas-com-deficiencia" },
+  { categoria: "transporte", oficial: true,
+    titulo: "Mogi das Cruzes - Cartão PCD (ônibus municipal)",
+    descricao: "Gratuidade no transporte coletivo municipal (Leis 5.037/2000 e 5.856/2005). Pedido na Mogi Passes do Terminal Estudantes, de segunda a sexta, das 8h às 16h. Telefone: (11) 4796-9528.",
+    explica: {
+      serve: "Permite que a pessoa com deficiência use os ônibus municipais de Mogi das Cruzes sem pagar. A perícia diz também se ela tem direito a acompanhante.",
+      quem: "A pessoa com deficiência ou o responsável legal, morando em Mogi das Cruzes.",
+      como: "Leve à Mogi Passes do Terminal Estudantes (Av. Dr. Cândido Xavier de Almeida Souza, 116 - Centro Cívico): RG original, comprovante de endereço de Mogi dos últimos 3 meses e laudo ou relatório médico com até 6 meses (para autismo, CID F84.0 ou 6A02, a página não exige esse prazo). Lá é marcada a perícia médica. O prazo é de cerca de 10 dias e o cartão é revalidado todo ano, na semana do aniversário do titular."
+    },
+    formato: "Site", link: "https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-mobilidade-e-transito/servico/transporte-e-transito/cartao-de-transporte-publico-para-pessoa-com-deficiencia-pcd" },
+  { categoria: "transporte",
+    titulo: "Mora em outra cidade da Grande SP? Como pedir o passe municipal",
+    descricao: "Cada cidade tem regras próprias para a gratuidade nos ônibus municipais. Veja o caminho geral e o que costuma ser pedido.",
+    explica: {
+      serve: "Ajuda quem mora em uma cidade que ainda não tem card próprio aqui a descobrir onde pedir o passe gratuito nos ônibus municipais.",
+      quem: "Pessoas com deficiência e suas famílias em qualquer cidade da Grande São Paulo.",
+      como: "1) Procure no site da Prefeitura por \"cartão especial\", \"passe livre\" ou \"gratuidade pessoa com deficiência\", ou ligue para a Prefeitura e pergunte qual órgão ou empresa emite o cartão. 2) Em geral pedem: documento com foto (ou certidão de nascimento, para criança), comprovante de endereço na cidade e laudo médico recente com CID, carimbo e CRM. 3) Muitas cidades fazem perícia médica antes de liberar. 4) Para ônibus que ligam uma cidade a outra (EMTU), o cartão é outro: o TOP Especial. 5) Se a cidade negar, peça a resposta por escrito e procure a Defensoria Pública. Avise a equipe do CIAM ou do Instituto se descobrir como funciona na sua cidade, para entrar no site."
+    },
+    formato: "Orientação", link: "" },
+
   // ---------------- Direitos e Benefícios ----------------
   { categoria: "direitos", oficial: true, titulo: "BPC/LOAS - passo a passo no Meu INSS",
     descricao: "Guia oficial do INSS com telas, para pedir o Benefício Assistencial à Pessoa com Deficiência pela internet.",
@@ -278,6 +324,88 @@ const DOCUMENTOS = [
       como: "Entre com a conta gov.br e siga as etapas. Depois do pedido, o INSS marca a avaliação médica e a avaliação social. Acompanhe pelo Meu INSS."
     },
     formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia" },
+
+  { categoria: "direitos", oficial: true,
+    titulo: "CadÚnico - inscrever a família (CRAS)",
+    descricao: "Cadastro gratuito do Governo Federal usado no BPC e em vários programas sociais. É feito pessoalmente no CRAS ou no posto do Cadastro Único da cidade. Atualize a cada 2 anos ou quando algo mudar na família.",
+    explica: {
+      serve: "O CadÚnico reúne as informações da família (quem mora na casa e qual a renda). Sem ele não dá para pedir o BPC, e muitos outros benefícios, como tarifa social e programas municipais, também usam esse cadastro.",
+      quem: "Famílias de baixa renda. Quem faz o cadastro é o responsável familiar, que precisa ter pelo menos 16 anos.",
+      como: "Procure o CRAS ou o posto do Cadastro Único da sua cidade (algumas cidades pedem agendamento). Leve documento com foto e CPF do responsável, comprovante de endereço e documentos de todas as pessoas da casa. Dá para adiantar um pré-cadastro pelo aplicativo do Cadastro Único, mas ele só vale depois de concluído no posto. É gratuito: não pague intermediários."
+    },
+    formato: "Site", link: "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Isenção de IPVA para pessoa com deficiência ou autismo (SP)",
+    descricao: "Pedido online na Secretaria da Fazenda de SP (sistema SIVEI, com conta gov.br). Vale para autismo em grau moderado, grave ou gravíssimo e para deficiência física, sensorial, intelectual ou mental moderada, grave ou gravíssima. Um veículo por beneficiário.",
+    explica: {
+      serve: "Deixa o carro usado pela pessoa com deficiência ou autismo livre do IPVA, o imposto anual do veículo no Estado de São Paulo.",
+      quem: "A pessoa com autismo ou deficiência nos graus acima, inclusive crianças. Para crianças, o pedido é feito pelo responsável. Só 1 carro por beneficiário.",
+      como: "Antes, veja as condições no Guia do Usuário da Sefaz (link na página). Em geral é preciso o laudo de avaliação do IMESC, agendado no site do IMESC pelo gov.br, no nome e CPF da pessoa com deficiência. Depois, faça o pedido no sistema SIVEI da Sefaz com a conta gov.br, informando placa e Renavam. Não há atendimento presencial. Dúvidas: 0800-170110 ou WhatsApp (11) 3243-4441."
+    },
+    formato: "Site", link: "https://www.poupatempo.sp.gov.br/carta/C21766E9-90E5-4C7E-88C5-E92D89BB8453" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Carro novo com isenção de IPI e IOF (SISEN - Receita Federal)",
+    descricao: "Autorização da Receita Federal para comprar carro com isenção de IPI (1 carro a cada 3 anos) e de IOF (só uma vez na vida). Vale para deficiência física, visual, auditiva, mental severa ou profunda e autismo. Pedido online no SISEN com conta gov.br prata ou ouro.",
+    explica: {
+      serve: "Reduz o preço de um carro novo, porque tira impostos federais da compra. O ICMS (imposto estadual) tem regras e pedido próprios na Secretaria da Fazenda.",
+      quem: "Pessoas com deficiência física, visual, auditiva, mental severa ou profunda ou com autismo, mesmo que não dirijam. Para crianças, o representante legal faz o pedido. O carro precisa ter motor até 2.0, pelo menos 4 portas e ser flex, híbrido ou elétrico. A isenção de IOF tem regras mais restritas.",
+      como: "Entre no SISEN (botão Iniciar na página do gov.br) com a conta gov.br prata ou ouro, preencha o pedido e anexe os laudos pedidos pelo sistema. A resposta sai no próprio sistema. Com a autorização em mãos, procure a concessionária."
+    },
+    formato: "Site", link: "https://www.gov.br/pt-br/servicos/obter-isencao-de-impostos-para-comprar-carro" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Imposto de Renda: terapias e escola especializada como despesa médica",
+    descricao: "Psicólogo, fonoaudiólogo, terapeuta ocupacional, fisioterapeuta e plano de saúde entram como despesa médica, sem limite de valor. O que se paga a uma instituição especializada para a instrução da pessoa com deficiência também pode entrar, com laudo médico.",
+    explica: {
+      serve: "Diminui o imposto a pagar (ou aumenta a restituição) de quem paga terapias e outros tratamentos para si ou para um dependente com deficiência.",
+      quem: "Quem declara Imposto de Renda e tem gastos com a própria saúde ou com a de dependentes da declaração. Filho com deficiência pode ser dependente em qualquer idade.",
+      como: "Guarde todos os recibos e notas com CPF ou CNPJ de quem atendeu. Na declaração, informe-os em \"Pagamentos Efetuados\" como despesas médicas. Para a instrução da pessoa com deficiência paga a uma entidade especializada, guarde também o laudo médico que comprova a deficiência. Mensalidade de escola comum vai como despesa de instrução, que tem limite. Em caso de dúvida, consulte o \"Perguntas e Respostas\" da Receita do ano ou um contador."
+    },
+    formato: "Site", link: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/imposto-de-renda/dirpf/deducoes/o-que-posso-deduzir-como" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Meia-entrada para pessoa com deficiência e acompanhante",
+    descricao: "Lei 12.933/2013 e Decreto 8.537/2015: meia-entrada em cinema, teatro, shows e eventos esportivos. Hoje a lei pede o cartão do BPC ou documento do INSS de aposentadoria da pessoa com deficiência, junto com documento com foto.",
+    explica: {
+      serve: "Garante pagar metade do preço do ingresso em eventos culturais, esportivos e de lazer. O acompanhante também paga meia quando a pessoa precisa de acompanhamento.",
+      quem: "Pela regra atual do decreto, a pessoa com deficiência que apresenta o cartão do BPC ou um documento do INSS de aposentadoria da pessoa com deficiência (Lei Complementar 142/2013). Leis estaduais e municipais e alguns cinemas e teatros podem oferecer mais do que isso: pergunte no local.",
+      como: "Apresente o documento do BPC ou do INSS e um documento oficial com foto na compra e na entrada do evento. Para o acompanhante, basta declarar, na compra e na entrada, que a pessoa precisa de acompanhamento."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/decreto/d8537.htm" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Atendimento prioritário (Lei 10.048/2000)",
+    descricao: "Pessoas com deficiência, inclusive autistas, têm direito a atendimento prioritário em repartições públicas, bancos e empresas de serviços públicos. A CipTEA, o símbolo na CIN e o cordão de girassol ajudam a mostrar esse direito.",
+    explica: {
+      serve: "Evita longas esperas em filas, o que é muito importante para quem tem sobrecarga sensorial ou dificuldade para esperar.",
+      quem: "Pessoas com deficiência e quem estiver com elas. A Lei Berenice Piana (Lei 12.764/2012) reconhece a pessoa com autismo como pessoa com deficiência para todos os efeitos legais.",
+      como: "Peça o atendimento prioritário e, se perguntarem, mostre a CipTEA, a CIN com o símbolo ou o laudo. Se o direito for negado, peça o nome do responsável e registre reclamação na ouvidoria do órgão ou da empresa."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/leis/l10048.htm" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Auxílio-inclusão: quem recebe BPC e começa a trabalhar",
+    descricao: "Benefício de meio salário mínimo para a pessoa com deficiência que recebe o BPC (ou recebeu nos últimos 5 anos) e passa a trabalhar ganhando até 2 salários mínimos. Pedido 100% pela internet, no Meu INSS.",
+    explica: {
+      serve: "Incentiva a pessoa com deficiência a trabalhar sem medo de perder toda a renda: quando começa a trabalhar, o BPC é suspenso e ela passa a receber o auxílio-inclusão junto com o salário.",
+      quem: "Pessoa com deficiência que trabalhe ou comece a trabalhar, com remuneração de até 2 salários mínimos, e cujo BPC esteja ativo, suspenso por causa do trabalho ou suspenso/cessado nos últimos 5 anos.",
+      como: "Entre no Meu INSS (site ou aplicativo), em \"Do que você precisa?\" digite \"Auxílio-inclusão\" e siga as orientações. Tenha à mão RG ou CIN e CPF. Se quem pede for o curador ou procurador, ele precisa do termo de curatela ou da procuração. Dúvidas: telefone 135."
+    },
+    formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-auxilio-inclusao-a-pessoa-com-deficiencia" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Trabalho: Lei de Cotas para pessoa com deficiência",
+    descricao: "Lei 8.213/1991, art. 93: empresas com 100 ou mais empregados devem preencher de 2% a 5% das vagas com pessoas com deficiência ou reabilitadas.",
+    explica: {
+      serve: "Abre vagas de emprego com carteira assinada reservadas para pessoas com deficiência, inclusive autistas.",
+      quem: "Pessoas com deficiência. A cota é de 2% para empresas com até 200 empregados, 3% de 201 a 500, 4% de 501 a 1.000 e 5% acima de 1.000.",
+      como: "Procure as vagas \"PcD\" nos sites de emprego e nas empresas da região, e no PAT ou nos postos de atendimento ao trabalhador da sua cidade. Tenha um laudo recente, porque as empresas costumam pedir. Quem recebe BPC pode pedir o auxílio-inclusão ao começar a trabalhar."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm" },
+  { categoria: "direitos", oficial: true,
+    titulo: "Aposentadoria da pessoa com deficiência (INSS)",
+    descricao: "Regras especiais para quem trabalha e contribui ao INSS: por tempo de contribuição, conforme o grau da deficiência (de 20 a 33 anos), ou por idade (60 anos homem, 55 mulher, com 15 anos de contribuição como pessoa com deficiência).",
+    explica: {
+      serve: "Permite que a pessoa com deficiência se aposente mais cedo que as outras pessoas, porque o trabalho costuma ser mais difícil para ela.",
+      quem: "Quem contribuiu ao INSS na condição de pessoa com deficiência. Por tempo: deficiência leve, 33 anos (homem) ou 28 (mulher); moderada, 29 ou 24; grave, 25 ou 20. Por idade: 60 anos (homem) ou 55 (mulher) e 180 meses de contribuição como pessoa com deficiência. O grau é avaliado pela perícia médica e pelo serviço social do INSS.",
+      como: "Peça pelo Meu INSS: em \"Do que você precisa?\", digite \"Aposentadoria da pessoa com deficiência\" e escolha por tempo ou por idade. Junte os documentos médicos que mostram desde quando existe a deficiência. Não confunda com o BPC, que não é aposentadoria."
+    },
+    formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-aposentadoria-da-pessoa-com-deficiencia-por-tempo-de-contribuicao" },
 
   // ---------------- Vida adulta: curatela e apoio ----------------
   // Fontes conferidas em 03/12/2026: Lei 13.146/2015 (arts. 6, 84-87), Código Civil
@@ -382,6 +510,16 @@ const DOCUMENTOS = [
     },
     formato: "Site", link: "https://www.gov.br/inss/pt-br/saiba-mais/seus-direitos-e-deveres/procuracao/representacao-legal" },
 
+  { categoria: "adulto", oficial: true,
+    titulo: "Endereços da Defensoria na Grande SP",
+    descricao: "Lista oficial de unidades e telefones da Defensoria Pública de SP. Há unidades em várias cidades da Grande SP, como Osasco, Guarulhos, Santo André, São Bernardo e Mogi das Cruzes. O atendimento é com agendamento.",
+    explica: {
+      serve: "Mostra a unidade da Defensoria mais perto de casa, para pedir orientação ou entrar com ações como curatela e Tomada de Decisão Apoiada, sem pagar advogado.",
+      quem: "Famílias que não podem pagar advogado. A Defensoria avalia a renda no atendimento.",
+      como: "Abra a página, procure pela sua cidade e anote o endereço e o telefone. Agende antes pelo site da Defensoria ou pelo 0800 773 4340. Leve os documentos da lista \"Documentos para pedir a curatela na Defensoria\"."
+    },
+    formato: "Site", link: "https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones" },
+
   // ---------------- Escola e Inclusão ----------------
   { categoria: "escola", titulo: "Pedido de acompanhante/mediador escolar",
     descricao: "Modelo de requerimento à escola (Lei 12.764/2012 e Lei 13.146/2015).",
@@ -399,6 +537,43 @@ const DOCUMENTOS = [
       como: "Quando o modelo estiver pronto: leve à escola e preencham juntos, com ajuda dos terapeutas se possível. Revisem o plano ao longo do ano."
     },
     formato: "DOCX", link: "" },
+
+  { categoria: "escola", oficial: true,
+    titulo: "Matrícula: a escola não pode recusar nem cobrar a mais",
+    descricao: "Lei 12.764/2012 (art. 7º): o gestor que recusar a matrícula de aluno com autismo ou outra deficiência pode levar multa de 3 a 20 salários mínimos. Lei 13.146/2015 (art. 28, §1º): escola particular não pode cobrar valor adicional na mensalidade ou matrícula pela inclusão.",
+    explica: {
+      serve: "Garante a vaga do aluno com deficiência ou autismo em qualquer escola, pública ou particular, sem taxa extra pelo apoio, pelas adaptações ou pelo profissional de apoio.",
+      quem: "Todos os alunos com deficiência ou autismo, em qualquer etapa de ensino.",
+      como: "Se a escola recusar a matrícula, disser que \"não tem vaga para esse perfil\" ou cobrar a mais, peça a resposta por escrito. Na rede pública, procure a Diretoria de Ensino (estadual) ou a Secretaria Municipal de Educação. Na particular, procure o Procon, o Ministério Público ou a Defensoria Pública. Leve a resposta escrita e o laudo."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" },
+  { categoria: "escola", oficial: true,
+    titulo: "Acompanhante especializado na sala de aula: o que diz a lei",
+    descricao: "Lei 12.764/2012 (art. 3º): o aluno com autismo em classe comum tem direito a acompanhante especializado quando a necessidade for comprovada. A Lei 13.146/2015 também prevê profissional de apoio escolar.",
+    explica: {
+      serve: "Explica a base legal para pedir um profissional que acompanhe o aluno na escola, ajudando na comunicação, na alimentação, na higiene, na locomoção ou nas atividades, conforme a necessidade.",
+      quem: "Alunos com autismo ou outra deficiência que precisem desse apoio, comprovado por relatório médico ou de terapeutas.",
+      como: "Peça por escrito à direção da escola, com o relatório que explica por que o apoio é necessário, e guarde uma cópia com a data de entrega (protocolo). O modelo de pedido do DocFácil está em revisão. Se não houver resposta ou o pedido for negado, procure a Diretoria de Ensino, a Secretaria de Educação, a Defensoria ou o Ministério Público."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" },
+  { categoria: "escola", oficial: true,
+    titulo: "Atendimento Educacional Especializado (AEE)",
+    descricao: "Lei 13.146/2015, art. 28: a escola deve oferecer AEE, com plano de atendimento, recursos de acessibilidade e adaptações razoáveis para o aluno com deficiência. Na rede pública, costuma acontecer na Sala de Recursos, no contraturno.",
+    explica: {
+      serve: "O AEE é um apoio pedagógico que complementa a aula comum: o professor especializado identifica barreiras e prepara recursos e estratégias para o aluno aprender e participar.",
+      quem: "Alunos com deficiência, autismo ou altas habilidades, nas escolas públicas e particulares.",
+      como: "Pergunte na secretaria da escola como funciona o AEE e peça que o aluno seja avaliado. Peça também o plano de AEE e que ele converse com o PEI. Na capital, as escolas municipais têm apoio do CEFAI da Diretoria Regional de Educação."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art28" },
+  { categoria: "escola", oficial: true,
+    titulo: "Enem: atendimento especializado (autismo, TDAH, dislexia e outras)",
+    descricao: "Na inscrição do Enem, é possível pedir atendimento especializado e recursos de acessibilidade, como tempo adicional e auxílio para leitura ou para transcrição. O pedido é feito na própria inscrição, com documento que comprove a condição.",
+    explica: {
+      serve: "Garante condições de prova adequadas para estudantes com deficiência, autismo, TDAH, dislexia, discalculia e outras condições.",
+      quem: "Participantes do Enem que tenham uma das condições listadas pelo Inep, informadas na inscrição.",
+      como: "No ato da inscrição, marque a condição e os recursos de que precisa, e envie o laudo ou documento que comprove (para autismo, também pode servir a CipTEA, conforme o edital do ano). Acompanhe o resultado do pedido na Página do Participante. Leia sempre o edital do ano: as regras e os prazos mudam."
+    },
+    formato: "Site", link: "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-do-ensino-medio-enem/antes-do-exame-justificativa-de-ausencia-inscricoes-e-acompanhamento/havera-a-disponibilizacao-de-recursos" },
 
   // ---------------- Saúde e Terapias ----------------
   { categoria: "saude", titulo: "Solicitação de terapias ao plano de saúde",
@@ -418,23 +593,60 @@ const DOCUMENTOS = [
     },
     formato: "DOCX", link: "" },
 
+  { categoria: "saude", oficial: true,
+    titulo: "Plano de saúde: terapias sem limite de sessões para autismo (ANS)",
+    descricao: "Regras da ANS: sessões ilimitadas de psicologia, fonoaudiologia, terapia ocupacional e fisioterapia para pessoas com autismo (CID F84). Desde 2022 o plano também deve cobrir o método ou a técnica indicados pelo médico, como ABA.",
+    explica: {
+      serve: "Mostra o que o plano de saúde é obrigado a cobrir nas terapias de quem tem autismo, para a família não aceitar limite de sessões nem recusa do método indicado.",
+      quem: "Beneficiários de planos de saúde com diagnóstico de autismo ou outro transtorno global do desenvolvimento (CID F84). Planos antigos, contratados até 1º/1/1999 e não adaptados à lei, seguem o que diz o contrato.",
+      como: "Peça ao médico um pedido com CID, terapias, método e quantidade de sessões. Envie à operadora e anote o protocolo. Se o plano negar ou limitar, peça a negativa por escrito e registre reclamação na ANS (card \"Reclamar do plano de saúde na ANS\")."
+    },
+    formato: "Site", link: "https://www.gov.br/ans/pt-br/assuntos/noticias/sobre-ans/ans-amplia-alcance-de-decisoes-judiciais-sobre-transtorno-do-espectro-autista" },
+  { categoria: "saude", oficial: true,
+    titulo: "Reclamar do plano de saúde na ANS",
+    descricao: "Disque ANS 0800 701 9656 (seg. a sex., 8h às 20h), atendimento eletrônico e presencial; pessoas com deficiência auditiva: 0800 021 2105. A reclamação vai direto à operadora, que tem 5 dias úteis para responder quando o assunto é cobertura.",
+    explica: {
+      serve: "Quando o plano nega, atrasa ou limita uma cobertura, a reclamação na ANS costuma resolver mais rápido do que um processo, porque a operadora é chamada a responder em poucos dias.",
+      quem: "Qualquer beneficiário de plano de saúde ou o responsável por ele.",
+      como: "Primeiro reclame com a própria operadora e anote o número do protocolo. Se não resolver, registre a reclamação na ANS com os dados do plano e esse protocolo. Tenha também a negativa por escrito (se houver) e o pedido médico. Depois do prazo, a ANS manda um formulário por e-mail para você dizer se o problema foi resolvido: responda em até 10 dias. Se mesmo assim não resolver, procure a Defensoria Pública ou um advogado."
+    },
+    formato: "Site", link: "https://www.gov.br/ans/pt-br/canais_atendimento/canais-de-atendimento-ao-consumidor" },
+  { categoria: "saude", oficial: true,
+    titulo: "Remédios de alto custo pelo SUS (Farmácia de Medicamentos Especializados)",
+    descricao: "Secretaria da Saúde de SP: onde retirar os medicamentos do Componente Especializado (os chamados \"de alto custo\") e quais documentos levar. Cada remédio tem um protocolo com exames e laudos exigidos.",
+    explica: {
+      serve: "Permite receber de graça, pelo SUS, remédios caros usados em tratamentos contínuos, desde que estejam na lista e a pessoa se encaixe no protocolo clínico.",
+      quem: "Pessoas que precisem de um remédio da lista do Componente Especializado e se encaixem no protocolo clínico daquela doença.",
+      como: "Consulte no site da Secretaria se o remédio está na lista e quais documentos são pedidos. Em geral: o formulário LME preenchido pelo médico, a receita, exames exigidos, documentos pessoais, Cartão SUS e comprovante de endereço. Entregue na Farmácia de Medicamentos Especializados ou no ponto indicado da sua cidade. Outra pessoa pode retirar, se for cadastrada como representante."
+    },
+    formato: "Site", link: "https://saude.sp.gov.br/ses/perfil/gestor/assistencia-farmaceutica/medicamentos-dos-componentes-da-assistencia-farmaceutica/medicamentos-do-componente-especializado-da-assistencia-farmaceutica/onde-encontrar" },
+  { categoria: "saude",
+    titulo: "Terapias pelo SUS: reabilitação (CER) e CAPS infantojuvenil",
+    descricao: "Quem não tem plano pode conseguir terapias pelo SUS. O caminho começa na UBS (posto de saúde) perto de casa, que encaminha para os serviços especializados da região.",
+    explica: {
+      serve: "Os CER (Centros Especializados em Reabilitação) oferecem terapias como fonoaudiologia, fisioterapia, terapia ocupacional e psicologia para pessoas com deficiência. Os CAPS infantojuvenis (CAPSij) atendem crianças e adolescentes em sofrimento psíquico intenso.",
+      quem: "Qualquer pessoa usuária do SUS, de qualquer idade, com encaminhamento.",
+      como: "Vá à UBS do seu bairro com documento, Cartão SUS, comprovante de endereço e o laudo ou relatório que tiver. Peça uma consulta e o encaminhamento para reabilitação (CER) ou para o CAPSij. A fila é organizada pela regulação da cidade: guarde o comprovante do encaminhamento e pergunte na UBS como acompanhar."
+    },
+    formato: "Orientação", link: "" },
+
   // ---------------- Guias Rápidos ----------------
   { categoria: "guias", titulo: "Recebi o diagnóstico. E agora?",
-    descricao: "Primeiros passos para famílias.",
+    descricao: "Primeiros passos para a família, na ordem: respirar, organizar os papéis, garantir os documentos, buscar terapias e conhecer os direitos. Para um roteiro feito para o seu caso, use o \"Por onde começar?\" no alto da página.",
     explica: {
-      serve: "Guia curto com os primeiros passos depois do diagnóstico: documentos, direitos e onde buscar apoio.",
-      quem: "Famílias que acabaram de receber um diagnóstico.",
-      como: "Em breve. Enquanto isso, procure a equipe do CIAM ou do Instituto Sophia Verselle."
+      serve: "1) Cuide de você também: o diagnóstico não muda quem a pessoa é, só abre caminhos de apoio. Converse com outras famílias no CIAM ou no Instituto Sophia Verselle. 2) Peça o laudo por escrito, com CID, assinatura e CRM, e tire várias cópias. Crie uma pasta (de papel e no celular) com laudos, relatórios, receitas e protocolos. 3) Garanta os documentos: CIN com o símbolo e o CID, CipTEA (autismo) e, se a renda for baixa, o CadÚnico.",
+      quem: "Famílias que acabaram de receber um diagnóstico de autismo ou outra deficiência, de crianças, adolescentes ou adultos.",
+      como: "4) Terapias: pelo plano de saúde (sem limite de sessões para autismo) ou pelo SUS, começando pela UBS. 5) Escola: avise a escola, peça o PEI e, se preciso, o acompanhante especializado. 6) Transporte e benefícios: veja o passe de ônibus da sua cidade e se a família tem direito ao BPC. 7) Anote tudo: datas, nomes e números de protocolo. Quando algo for negado, peça a resposta por escrito. Os cards deste site explicam cada passo."
     },
-    formato: "PDF", link: "" },
-  { categoria: "guias", titulo: "Cordão de girassol",
-    descricao: "O que é e como usar.",
+    formato: "Orientação", link: "" },
+  { categoria: "guias", oficial: true, titulo: "Cordão de girassol",
+    descricao: "Lei 14.624/2023: o cordão de fita com desenhos de girassóis é o símbolo nacional de identificação de pessoas com deficiências ocultas. O uso é opcional e não dispensa documento, se ele for pedido.",
     explica: {
-      serve: "O cordão com desenhos de girassol mostra, de forma discreta, que a pessoa tem uma deficiência que não aparece à primeira vista, como o autismo. É reconhecido por lei (Lei 14.624/2023).",
-      quem: "Qualquer pessoa com deficiência oculta. O uso é opcional.",
-      como: "Em breve um guia completo. O cordão não substitui documentos: se for pedido, apresente a CipTEA ou o laudo."
+      serve: "Mostra, de forma discreta, que a pessoa tem uma deficiência que não aparece à primeira vista, como autismo, deficiência auditiva ou doenças crônicas. Ajuda funcionários de lojas, aeroportos, hospitais e serviços a oferecer paciência, prioridade e apoio.",
+      quem: "Qualquer pessoa com deficiência oculta, de qualquer idade. É opcional: quem não usa continua com todos os direitos.",
+      como: "O cordão pode ser comprado em lojas ou recebido em algumas instituições. Use no pescoço ou preso à bolsa. Se o atendente pedir comprovação, mostre a CipTEA, a CIN com o símbolo ou o laudo. O cordão é da pessoa com deficiência: não deve ser usado como enfeite por quem não tem deficiência."
     },
-    formato: "PDF", link: "" },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14624.htm" },
 
   // ---------------- Parceiros ----------------
   { categoria: "parceiros", titulo: "Pasta do CIAM",

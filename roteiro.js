@@ -21,6 +21,10 @@ const PERGUNTAS = [
     ["sp", "São Paulo (capital)"],
     ["guarulhos", "Guarulhos"],
     ["osasco", "Osasco"],
+    ["santoandre", "Santo André"],
+    ["saobernardo", "São Bernardo do Campo"],
+    ["barueri", "Barueri"],
+    ["mogi", "Mogi das Cruzes"],
     ["suzano", "Suzano"],
     ["ferraz", "Ferraz de Vasconcelos"],
     ["outra", "Outra cidade da Grande São Paulo"] ] },
@@ -64,17 +68,28 @@ function montarRoteiro(r) {
 
   if (r.diag === "sem") {
     etapa("Enquanto isso", [
+      r.plano === "nao" && { doc: "Terapias pelo SUS: reabilitação (CER) e CAPS infantojuvenil" },
       { doc: "Recebi o diagnóstico. E agora?" },
+      { doc: "Cordão de girassol" },
+      rendaTalvez && { doc: "CadÚnico - inscrever a família (CRAS)" }
+    ]);
+  } else {
+    etapa("Para conhecer", [
+      { doc: "Recebi o diagnóstico. E agora?" },
+      { doc: "Atendimento prioritário (Lei 10.048/2000)" },
       { doc: "Cordão de girassol" }
     ]);
   }
 
   // 2. Renda
   etapa("Benefícios e renda", [
+    rendaTalvez && r.diag !== "sem" && { doc: "CadÚnico - inscrever a família (CRAS)" },
     rendaTalvez && r.diag !== "sem" && { doc: "Cartilha do BPC (INSS)" },
     rendaTalvez && r.diag !== "sem" && { doc: "BPC/LOAS - passo a passo no Meu INSS" },
-    r.renda === "naosei" && { texto: "Descobrir se a família pode ter o BPC e o CadÚnico",
-      dica: "Procure o CRAS da sua cidade para fazer ou atualizar o CadÚnico. Lá também explicam a regra da renda." }
+    r.renda === "naosei" && { texto: "Descobrir se a família pode ter o BPC",
+      dica: "No CRAS da sua cidade, além de fazer ou atualizar o CadÚnico, explicam a regra da renda do BPC." },
+    rendaTalvez && r.diag !== "sem" && { doc: "Meia-entrada para pessoa com deficiência e acompanhante" },
+    r.renda !== "sim" && r.diag !== "sem" && { doc: "Imposto de Renda: terapias e escola especializada como despesa médica" }
   ]);
 
   // 3. Transporte
@@ -87,10 +102,13 @@ function montarRoteiro(r) {
     }
     if (r.cidade === "guarulhos") trans.push({ doc: "Guarulhos - Bilhete Único Especial (decreto com laudo e CIDs)" });
     if (r.cidade === "osasco") trans.push({ doc: "Osasco - Cartão BEM Especial (ônibus municipal)" });
+    if (r.cidade === "santoandre") trans.push({ doc: "Santo André - Cartão Especial (ônibus municipal)" });
+    if (r.cidade === "saobernardo") trans.push({ doc: "São Bernardo do Campo - Cartão Especial (Cartão Legal)" });
+    if (r.cidade === "barueri") trans.push({ doc: "Barueri - Cartão Benfácil Especial (ônibus municipal)" });
+    if (r.cidade === "mogi") trans.push({ doc: "Mogi das Cruzes - Cartão PCD (ônibus municipal)" });
     if (r.cidade === "suzano") trans.push({ doc: "Suzano - gratuidade PcD no ônibus municipal (lei)" });
     if (r.cidade === "ferraz") trans.push({ doc: "Ferraz de Vasconcelos - gratuidade PcD (decreto)" });
-    if (r.cidade === "outra") trans.push({ texto: "Perguntar na Prefeitura sobre o bilhete especial municipal",
-      dica: "Quase todas as cidades da Grande SP têm gratuidade nos ônibus municipais para pessoa com deficiência, com regras próprias. Pergunte na Prefeitura ou na empresa de ônibus da cidade." });
+    if (r.cidade === "outra") trans.push({ doc: "Mora em outra cidade da Grande SP? Como pedir o passe municipal" });
     trans.push({ doc: "Cartão TOP Especial (ônibus intermunicipais da EMTU)" });
     if (rendaTalvez) trans.push({ doc: "Passe Livre Interestadual Digital (gov.br)" });
   }
@@ -99,22 +117,35 @@ function montarRoteiro(r) {
     if (r.cidade === "guarulhos") trans.push({ doc: "Guarulhos - atestado médico para vaga de estacionamento" });
     if (!capital && r.cidade !== "guarulhos") trans.push({ texto: "Pedir o cartão de vaga especial na Prefeitura",
       dica: "O cartão de estacionamento para pessoa com deficiência é pedido no órgão de trânsito da sua cidade e vale no país inteiro." });
+    trans.push({ doc: "Isenção de IPVA para pessoa com deficiência ou autismo (SP)" },
+               { doc: "Carro novo com isenção de IPI e IOF (SISEN - Receita Federal)" });
   }
   etapa("Transporte", trans);
 
   // 4. Escola
   if (r.idade !== "adulto" && r.diag !== "sem") {
     etapa("Escola", [
+      { doc: "Matrícula: a escola não pode recusar nem cobrar a mais" },
+      { doc: "Atendimento Educacional Especializado (AEE)" },
+      { doc: "Acompanhante especializado na sala de aula: o que diz a lei" },
       { doc: "Pedido de acompanhante/mediador escolar" },
-      { doc: "Modelo de PEI" }
+      { doc: "Modelo de PEI" },
+      r.idade === "adolescente" && { doc: "Enem: atendimento especializado (autismo, TDAH, dislexia e outras)" }
     ]);
   }
 
   // 5. Saúde
-  if (r.plano === "sim") {
+  if (r.plano === "sim" && r.diag !== "sem") {
     etapa("Plano de saúde e terapias", [
+      r.diag === "tea" && { doc: "Plano de saúde: terapias sem limite de sessões para autismo (ANS)" },
       { doc: "Solicitação de terapias ao plano de saúde" },
-      { doc: "Recurso contra negativa do plano" }
+      { doc: "Recurso contra negativa do plano" },
+      { doc: "Reclamar do plano de saúde na ANS" }
+    ]);
+  } else if (r.plano === "nao" && r.diag !== "sem") {
+    etapa("Terapias e remédios pelo SUS", [
+      { doc: "Terapias pelo SUS: reabilitação (CER) e CAPS infantojuvenil" },
+      { doc: "Remédios de alto custo pelo SUS (Farmácia de Medicamentos Especializados)" }
     ]);
   }
 
@@ -125,7 +156,14 @@ function montarRoteiro(r) {
       { doc: "Tomada de Decisão Apoiada (TDA)" },
       { doc: "Fotonovela: Tomada de Decisão Apoiada e Curatela (CNMP)" },
       rendaTalvez && { doc: "INSS: quem pode representar o adulto com deficiência" },
-      { doc: "Defensoria Pública de SP - orientação e ação gratuitas" }
+      { doc: "Defensoria Pública de SP - orientação e ação gratuitas" },
+      { doc: "Endereços da Defensoria na Grande SP" }
+    ]);
+    etapa("Trabalho e estudos", [
+      { doc: "Trabalho: Lei de Cotas para pessoa com deficiência" },
+      rendaTalvez && { doc: "Auxílio-inclusão: quem recebe BPC e começa a trabalhar" },
+      { doc: "Enem: atendimento especializado (autismo, TDAH, dislexia e outras)" },
+      { doc: "Aposentadoria da pessoa com deficiência (INSS)" }
     ]);
   } else if (r.idade === "adolescente" && r.diag !== "sem") {
     etapa("Para ir se preparando (antes dos 18)", [

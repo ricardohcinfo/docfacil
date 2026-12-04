@@ -108,9 +108,50 @@ body {
 .nota { font-size: .95rem; color: var(--cinza); }
 .card.destaque { outline: 4px solid var(--amarelo); outline-offset: 2px; transition: outline .3s; }
 
+/* Menu de atalhos abaixo do topo */
+.menu-topo { background: #fff; border-bottom: 1px solid var(--borda); }
+.menu-topo .container { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding-top: .6rem; padding-bottom: .6rem; }
+.menu-topo a { color: var(--azul); font-weight: 700; text-decoration: none; padding: .2rem 0; }
+.menu-topo a:hover { text-decoration: underline; }
+
+/* Botões Ouvir e WhatsApp em cada card */
+.card-acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .8rem; }
+.acao { font-size: .95rem; font-family: inherit; background: #fff; color: var(--azul); border: 2px solid var(--azul-claro); border-radius: 6px; padding: .3rem .7rem; cursor: pointer; text-decoration: none; font-weight: 600; line-height: 1.4; }
+.acao:hover { background: var(--azul-claro); }
+.acao[aria-pressed="true"] { background: var(--amarelo); border-color: var(--amarelo); color: var(--texto); }
+
+/* Listas do que levar */
+.listas, .glossario { margin-top: 2.5rem; }
+.listas h2, .glossario h2 { margin: 0; color: var(--azul); font-size: 1.5rem; }
+.lista-levar { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: .7rem 1rem; margin-bottom: .6rem; }
+.lista-levar summary { cursor: pointer; font-weight: 700; color: var(--azul); font-size: 1.1rem; }
+.lista-levar ul { list-style: none; padding: 0; margin: .7rem 0 0; }
+.lista-levar li { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; border-bottom: 1px dashed var(--borda); }
+.lista-levar input { width: 1.3rem; height: 1.3rem; margin-top: .2rem; flex: none; accent-color: var(--azul); }
+.lista-levar input:checked + label { color: var(--cinza); text-decoration: line-through; }
+
+/* Glossário */
+.glossario dl { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: .6rem 1.1rem; margin: 1rem 0 0; }
+.glossario dt { font-weight: 700; color: var(--azul); margin-top: .7rem; }
+.glossario dd { margin: .1rem 0 .3rem; }
+
 /* Ao imprimir o roteiro, sai só ele */
 @media print {
-  .topo, .aviso, .rotulo-busca, #busca, .filtros, #lista, .vazio, .rodape, .roteiro-nav, .ver, .pular { display: none !important; }
+  .topo, .menu-topo, .aviso, .rotulo-busca, #busca, .filtros, #lista, .vazio, .rodape, .roteiro-nav, .ver, .pular, .listas, .glossario { display: none !important; }
   .roteiro { border: 0; background: #fff; padding: 0; }
   .passo { break-inside: avoid; }
+  /* Ao imprimir uma lista do que levar, sai só ela */
+  body.imprimindo-lista .roteiro { display: none !important; }
+  body.imprimindo-lista .listas { display: block !important; margin: 0; }
+  body.imprimindo-lista .listas > h2, body.imprimindo-lista .listas > p, body.imprimindo-lista .lista-levar:not(.alvo-impressao) { display: none !important; }
+  body.imprimindo-lista .lista-levar { border: 0; padding: 0; }
+  body.imprimindo-lista .lista-levar summary { font-size: 1.4rem; list-style: none; }
+  body.imprimindo-lista .lista-levar input { -webkit-appearance: none; appearance: none; border: 2px solid #000; border-radius: 3px; }
 }
+
+/* Página Sobre */
+.texto-corrido { max-width: 760px; padding-top: 1rem; }
+.texto-corrido h2 { color: var(--azul); margin: 1.8rem 0 .4rem; font-size: 1.4rem; }
+.texto-corrido li { margin-bottom: .5rem; }
+.texto-corrido a { color: var(--azul); }
+.rodape a { color: var(--azul); }

@@ -82,6 +82,9 @@ const resultados = await emLotes(alvos, 6, verificar);
 const titulos = new Set(DOCUMENTOS.map((d) => d.titulo));
 const roteiroSemComentarios = ler("roteiro.js").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
 const citados = [...roteiroSemComentarios.matchAll(/doc:\s*"([^"]+)"/g)].map((m) => m[1]);
+// títulos citados nas listas "O que levar" (extras.js)
+const extras = ler("extras.js").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+citados.push(...[...extras.matchAll(/card:\s*"([^"]+)"/g)].map((m) => m[1]).filter(Boolean));
 const titulosSumidos = [...new Set(citados.filter((t) => !titulos.has(t)))];
 
 // ------------------------------------------------------------ relatório
@@ -96,7 +99,7 @@ let md = `# Verificação de links do DocFácil (${hoje})\n\n`;
 md += `**${ok.length} OK** · **${quebrados.length} quebrados** · **${login.length} abrem tela de login** · **${incertos.length} para conferir à mão** (de ${resultados.length} links)\n\n`;
 if (login.length) md += `## 🔒 Abrem direto uma tela de login: trocar por uma página de informações pública\n\n| Documento | Link | Situação | Endereço |\n|---|---|---|---|\n${linhas(login)}\n\n`;
 if (quebrados.length) md += `## ❌ Quebrados: precisam ser corrigidos no documentos.js\n\n| Documento | Link | Problema | Endereço |\n|---|---|---|---|\n${linhas(quebrados)}\n\n`;
-if (titulosSumidos.length) md += `## ❌ Títulos citados no roteiro.js que não existem mais no documentos.js\n\n${titulosSumidos.map((t) => `- ${t}`).join("\n")}\n\n`;
+if (titulosSumidos.length) md += `## ❌ Títulos citados no roteiro.js ou no extras.js que não existem mais no documentos.js\n\n${titulosSumidos.map((t) => `- ${t}`).join("\n")}\n\n`;
 if (incertos.length) md += `## ⚠️ Para conferir à mão (abra no navegador; muitas vezes o site só bloqueia robôs)\n\n| Documento | Link | Resposta | Endereço |\n|---|---|---|---|\n${linhas(incertos)}\n\n`;
 if (!quebrados.length && !titulosSumidos.length) md += `✅ Nenhum link quebrado.\n`;
 
