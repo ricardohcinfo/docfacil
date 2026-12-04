@@ -107,14 +107,14 @@ const DOCUMENTOS = [
     },
     formato: "PDF", link: "http://www.sptrans.com.br/media/1391/fam.pdf", drive: "https://drive.google.com/file/d/12H7UIrFoursEXHkIz79OELJeXSXwYOut/view" },
   { categoria: "transporte", oficial: true,
-    titulo: "Cartão BOM / Cartão Especial EMTU (intermunicipal)",
-    descricao: "Gratuidade nos ônibus intermunicipais da EMTU para PcD com deficiência que compromete a capacidade de trabalho e menores de 16 anos com deficiência. Exige avaliação (e-laudo) em unidade do SUS credenciada.",
+    titulo: "Cartão TOP Especial (ônibus intermunicipais da EMTU)",
+    descricao: "Antigo Cartão BOM Especial. Gratuidade nos ônibus intermunicipais da Grande SP para PcD com deficiência que compromete a capacidade de trabalho e menores de 16 anos com deficiência. Laudo em unidade do SUS credenciada e entrega no CAPEs Jabaquara (ARTESP).",
     explica: {
-      serve: "Dá passagem gratuita nos ônibus que ligam uma cidade a outra na Grande São Paulo (ônibus da EMTU).",
-      quem: "Pessoas com deficiência que afeta a capacidade de trabalhar e crianças e adolescentes com deficiência menores de 16 anos.",
-      como: "A pessoa passa por avaliação numa unidade de saúde do SUS credenciada, que emite o laudo eletrônico. Depois o pedido segue pelo sistema da EMTU. Confira no site os passos atualizados da sua cidade."
+      serve: "Dá passagem gratuita nos ônibus que ligam uma cidade a outra na Grande São Paulo (ônibus da EMTU). Não vale para Metrô e CPTM: na capital, essa gratuidade vem do Bilhete Único Especial da SPTrans.",
+      quem: "Pessoas com deficiência física, intelectual, visual, auditiva severa ou múltipla que comprometa a capacidade de trabalho, e crianças e adolescentes com deficiência menores de 16 anos. A carteira pode ter até 2 acompanhantes cadastrados, mas só 1 viaja por vez.",
+      como: "1) Vá a uma unidade do SUS credenciada na sua cidade com relatório médico com CID e exames. 2) A equipe avalia e, se aprovar, emite o laudo eletrônico. 3) Agende e leve os documentos originais (RG, CPF, comprovante de residência, relatório e exames, CNIS do Meu INSS e RG do acompanhante) ao CAPEs: Av. Eng. Armando de Arruda Pereira, 2654, Jabaquara, seg. a sex., 8h às 16h, tel. (11) 5021-3838. A carteira sai em até 10 dias. O laudo vale 6, 12 ou 24 meses e a renovação pode ser pedida até 30 dias antes de vencer."
     },
-    formato: "Site", link: "https://www.emtu.sp.gov.br/webcapes" },
+    formato: "Site", link: "https://www.artesp.sp.gov.br/artesp/cidadaos/transporte-coletivo/passageiros%20especiais/top_rmsp" },
   { categoria: "transporte", oficial: true,
     titulo: "Passe Livre Interestadual (ANTT) - requerimento",
     descricao: "Viagens gratuitas entre estados (ônibus, trem, barco) para PcD com renda familiar baixa. Pedido online ou presencial com requerimento, atestado médico padrão, foto 3x4 e documento.",
@@ -224,12 +224,30 @@ const DOCUMENTOS = [
     },
     formato: "PDF", link: "https://ferrazdevasconcelos.sp.gov.br/web/wp-content/uploads/2023/04/Decreto-6698-2023-Regulamenta-a-Lei-n%C2%B0-3.500-de-30-de-dezembro-de-2022-que-dispoe-sobre-a-gratuidade-no-servico-publico-municipal-de-transporte-p-pessoas-com-deficiencia.pdf", drive: "https://drive.google.com/file/d/1xxZeOeCvXOqt72aE3FDiqQGn_NI7f0uZ/view" },
   { categoria: "transporte", oficial: true,
+    titulo: "Osasco - Cartão BEM Especial (ônibus municipal)",
+    descricao: "Gratuidade nos ônibus municipais de Osasco para pessoa com deficiência, até 4 viagens por dia. Pedido na central do Terminal Vila Yara, com laudo e perícia médica.",
+    explica: {
+      serve: "Dá passagem gratuita nos ônibus municipais de Osasco, com limite de 4 viagens por dia.",
+      quem: "Moradores de Osasco com deficiência. A CMTO reconhece o autismo (TEA) como deficiência e informa que pessoas com TEA não precisam atualizar o laudo. Titulares menores de idade têm direito a acompanhante.",
+      como: "Leve RG, CPF, título de eleitor, comprovante de residência em Osasco, CNIS (tirado no Meu INSS) e laudo médico com CID-10 à central do Cartão BEM: Av. dos Autonomistas, 500, dentro do Terminal Vila Yara (seg. a qui. 7h30 às 17h, sex. 7h30 às 16h). O laudo deve dizer se a pessoa precisa de acompanhante. Depois é marcada uma perícia médica e, se aprovado, o cartão é emitido. Ligue antes para confirmar o atendimento: (11) 3658-7725."
+    },
+    formato: "Site", link: "https://cmto.com.br/bilhete.php?bilhete=especial" },
+  { categoria: "transporte", oficial: true,
+    titulo: "Osasco - Servindo (transporte porta a porta)",
+    descricao: "Transporte gratuito porta a porta da CMTO para pessoa com deficiência física com mobilidade muito reduzida.",
+    explica: {
+      serve: "Leva a pessoa de casa até compromissos como terapias e consultas, de graça, em veículo adaptado.",
+      quem: "Moradores de Osasco com deficiência física e mobilidade muito comprometida (com ou sem outra deficiência associada). O autismo sozinho não está entre os critérios.",
+      como: "Entre em contato com a CMTO para saber como se cadastrar: 0800-774-6262 ou (11) 3683-6408, seg. a sex., 8h30 às 16h, ou na Av. Franz Voegeli, 930, Vila Yara."
+    },
+    formato: "Site", link: "https://osasco.sp.gov.br/programas-para-pcds/" },
+  { categoria: "transporte", oficial: true,
     titulo: "EMTU - regra da isenção metropolitana (Resolução Conjunta SS/STM)",
     descricao: "Norma estadual que define quem tem direito ao cartão especial intermunicipal e como funciona o laudo.",
     explica: {
       serve: "É a regra oficial do Estado que define quem tem direito à gratuidade nos ônibus intermunicipais da EMTU e como o laudo deve ser feito.",
       quem: "Útil para famílias, profissionais e instituições que precisam conferir a regra, principalmente quando o pedido é negado.",
-      como: "Use como consulta. Para fazer o pedido, veja o card \"Cartão BOM / Cartão Especial EMTU\"."
+      como: "Use como consulta. Para fazer o pedido, veja o card \"Cartão TOP Especial\"."
     },
     formato: "PDF", link: "https://ses.sp.bvs.br/wp-content/uploads/2020/11/E_RS-CJ-SS-STM-1_271120.pdf", drive: "https://drive.google.com/file/d/1S5A3G2wm3TYTo1IBsb8gCt84XPBGrpTN/view" },
 
