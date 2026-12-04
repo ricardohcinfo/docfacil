@@ -57,7 +57,7 @@ function montarRoteiro(r) {
   // 1. Laudo e documentos básicos
   etapa("Primeiro passo: laudo e documentos", [
     r.diag === "sem" && { texto: "Buscar avaliação e diagnóstico",
-      dica: "Procure a UBS (posto de saúde) mais perto de casa e peça encaminhamento para avaliação. A equipe do CIAM ou do Instituto Sophia Verselle também pode orientar. Quase todos os direitos abaixo dependem de um laudo." },
+      dica: "Procure a UBS (posto de saúde) mais perto de casa e peça encaminhamento para avaliação. Quase todos os direitos abaixo dependem de um laudo." },
     r.diag !== "sem" && r.laudo === "nao" && { texto: "Conseguir o laudo médico com CID",
       dica: "Peça ao médico que acompanha a pessoa (no SUS ou no plano) um laudo com o CID, a assinatura e o CRM. Guarde várias cópias: ele é pedido em quase todos os serviços." },
     r.diag !== "sem" && { doc: "Atestado médico para incluir CID na identidade (SP)" },
@@ -288,7 +288,7 @@ function montarRoteiro(r) {
       lista.appendChild(li);
     });
     caixa.appendChild(lista);
-    caixa.appendChild(el("p", "nota", "Este roteiro é uma orientação geral e não substitui o atendimento de um profissional. Em caso de dúvida, procure a equipe do CIAM, do Instituto Sophia Verselle ou a Defensoria Pública."));
+    caixa.appendChild(el("p", "nota", "Este roteiro é uma orientação geral e não substitui o atendimento de um profissional. Em caso de dúvida, procure um profissional que acompanhe a pessoa ou a Defensoria Pública."));
     const acoes = el("div", "roteiro-nav");
     const imp = el("button", "botao-roteiro", "🖨️ Imprimir roteiro");
     imp.type = "button";

@@ -637,7 +637,7 @@ const DOCUMENTOS = [
   { categoria: "guias", titulo: "Recebi o diagnóstico. E agora?",
     descricao: "Primeiros passos para a família, na ordem: respirar, organizar os papéis, garantir os documentos, buscar terapias e conhecer os direitos. Para um roteiro feito para o seu caso, use o \"Por onde começar?\" no alto da página.",
     explica: {
-      serve: "1) Cuide de você também: o diagnóstico não muda quem a pessoa é, só abre caminhos de apoio. Converse com outras famílias no CIAM ou no Instituto Sophia Verselle. 2) Peça o laudo por escrito, com CID, assinatura e CRM, e tire várias cópias. Crie uma pasta (de papel e no celular) com laudos, relatórios, receitas e protocolos. 3) Garanta os documentos: CIN com o símbolo e o CID, CipTEA (autismo) e, se a renda for baixa, o CadÚnico.",
+      serve: "1) Cuide de você também: o diagnóstico não muda quem a pessoa é, só abre caminhos de apoio. Converse com outras famílias, por exemplo em grupos de apoio. 2) Peça o laudo por escrito, com CID, assinatura e CRM, e tire várias cópias. Crie uma pasta (de papel e no celular) com laudos, relatórios, receitas e protocolos. 3) Garanta os documentos: CIN com o símbolo e o CID, CipTEA (autismo) e, se a renda for baixa, o CadÚnico.",
       quem: "Famílias que acabaram de receber um diagnóstico de autismo ou outra deficiência, de crianças, adolescentes ou adultos.",
       como: "4) Terapias: pelo plano de saúde (sem limite de sessões para autismo) ou pelo SUS, começando pela UBS. 5) Escola: avise a escola, peça o PEI e, se preciso, o acompanhante especializado. 6) Transporte e benefícios: veja o passe de ônibus da sua cidade e se a família tem direito ao BPC. 7) Anote tudo: datas, nomes e números de protocolo. Quando algo for negado, peça a resposta por escrito. Os cards deste site explicam cada passo."
     },
@@ -669,3 +669,14 @@ const DOCUMENTOS = [
     },
     formato: "Pasta", link: "https://drive.google.com/drive/folders/1E8gZS7fLU-Qlmt7JNsfNgsGKOLCEXiJN" }
 ];
+
+// ---------------------------------------------------------------------
+//  PARCERIAS: desligadas por enquanto (03/12/2026), até o termo de autorização
+//  de uso de nome ser assinado. Para religar: mude para true (e devolva os nomes
+//  nos rodapés, no sobre.html, termos.html, cartaz.html e roteiro.js).
+// ---------------------------------------------------------------------
+const PARCERIAS_ATIVAS = false;
+if (!PARCERIAS_ATIVAS) {
+  for (let i = DOCUMENTOS.length - 1; i >= 0; i--) if (DOCUMENTOS[i].categoria === "parceiros") DOCUMENTOS.splice(i, 1);
+  for (let i = CATEGORIAS.length - 1; i >= 0; i--) if (CATEGORIAS[i].id === "parceiros") CATEGORIAS.splice(i, 1);
+}
