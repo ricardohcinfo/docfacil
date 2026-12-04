@@ -317,7 +317,7 @@ const DOCUMENTOS = [
       quem: "Famílias, a própria pessoa com deficiência e profissionais que orientam famílias.",
       como: "Baixe e leia com calma antes de procurar a Defensoria ou um advogado. Ajuda a chegar ao atendimento já sabendo o que perguntar."
     },
-    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/08/Tomada-de-Decisao-Apoiada-e-Curatela.pdf" },
+    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/08/Tomada-de-Decisao-Apoiada-e-Curatela.pdf", drive: "https://drive.google.com/file/d/19Kb8_okWybIC_MRnbE75pi_U5XXzeKBD/view" },
   { categoria: "adulto", oficial: true,
     titulo: "Fotonovela: Tomada de Decisão Apoiada e Curatela (CNMP)",
     descricao: "História com fotos, feita pelo CNMP também para pessoas com deficiência intelectual entenderem seus direitos.",
@@ -326,7 +326,7 @@ const DOCUMENTOS = [
       quem: "Pensada também para a própria pessoa com deficiência intelectual, para que ela participe da decisão sobre a própria vida.",
       como: "Leiam juntos, a família e a pessoa. É um bom jeito de começar a conversa sobre o que ela quer decidir sozinha e onde quer apoio."
     },
-    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/07/Fotonovela-Tomada-de-decisao-apoiada-e-curatela.pdf" },
+    formato: "PDF", link: "https://mpce.mp.br/wp-content/uploads/2022/07/Fotonovela-Tomada-de-decisao-apoiada-e-curatela.pdf", drive: "https://drive.google.com/file/d/1MFgMZoiLZDYAv0Ln9gj_HC4fC5X527vP/view" },
   { categoria: "adulto", oficial: true,
     titulo: "Defensoria Pública de SP - orientação e ação gratuitas",
     descricao: "Atende de graça quem não pode pagar advogado. Para família com pessoa com deficiência ou TGD/autismo, o limite de renda sobe para até 4 salários mínimos.",
