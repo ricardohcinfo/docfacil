@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão de comunicação para imprimir - DocFácil</title>
+<meta name="description" content="Monte e imprima um cartão que explica como a pessoa autista ou com deficiência se comunica e como ajudar. Nada é salvo nem enviado.">
+<link rel="icon" href="favicon.svg?v=15" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=15" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
+<link rel="manifest" href="site.webmanifest?v=15">
+<meta name="theme-color" content="#1f4e79">
+<script src="app.js?v=15"></script>
+<link rel="stylesheet" href="estilo.css?v=15">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <h1>DocFácil <span class="secao">Cartão de comunicação</span></h1>
+    <p class="subtitulo">Um cartão para mostrar quando a pessoa não consegue explicar, numa fila, no ônibus, na escola ou numa emergência.</p>
+  </div>
+</header>
+<nav class="menu-topo" aria-label="Atalhos">
+  <div class="container">
+    <a href="./">← Voltar para o início</a>
+    <a href="historias.html">🧩 Como vai ser?</a>
+    <a href="telefones.html">📞 Telefones úteis</a>
+  </div>
+</nav>
+
+<main id="conteudo" class="container texto-corrido">
+  <p class="aviso-privado">🔒 <strong>Nada do que você escrever aqui é salvo ou enviado.</strong> O cartão é montado só na sua tela. Ao fechar a página, tudo some. Imprima ou tire uma foto da tela para guardar.</p>
+
+  <form id="formCartao" class="form-cartao" onsubmit="return false">
+    <fieldset>
+      <legend>1. Quem é</legend>
+      <label for="nome">Nome ou apelido (se quiser)</label>
+      <input id="nome" type="text" autocomplete="off" maxlength="40">
+      <label for="abertura">Como começa o cartão</label>
+      <select id="abertura">
+        <option>Sou autista.</option>
+        <option>Sou uma pessoa com deficiência.</option>
+        <option>Tenho uma deficiência que não aparece.</option>
+        <option value="">(não escrever)</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. O que você precisa saber sobre mim</legend>
+      <div id="sobreMim" class="opcoes-check"></div>
+      <label for="comunico">Como eu me comunico (se quiser)</label>
+      <input id="comunico" type="text" autocomplete="off" maxlength="80" placeholder="Ex.: escrevendo, com figuras, pelo celular">
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Como me ajudar</legend>
+      <div id="ajuda" class="opcoes-check"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Contato de emergência (se quiser)</legend>
+      <label for="contatoNome">Nome</label>
+      <input id="contatoNome" type="text" autocomplete="off" maxlength="40">
+      <label for="contatoTel">Telefone</label>
+      <input id="contatoTel" type="tel" autocomplete="off" maxlength="20">
+      <label for="outra">Outra informação importante (se quiser)</label>
+      <input id="outra" type="text" autocomplete="off" maxlength="90" placeholder="Ex.: tenho alergia a ...">
+      <p class="nota">Pense antes de colocar informações de saúde: o cartão fica visível para quem você mostrar.</p>
+    </fieldset>
+  </form>
+
+  <h2>Seu cartão</h2>
+  <div id="areaCartao">
+    <div id="cartao" class="cartao" aria-live="polite"></div>
+  </div>
+  <div class="card-acoes acoes-grandes">
+    <button type="button" class="acao" id="imprimir">🖨️ Imprimir o cartão</button>
+    <button type="button" class="acao" id="falarCartao" aria-pressed="false">🔊 Falar o cartão em voz alta</button>
+    <button type="button" class="acao" id="limpar">🧹 Apagar tudo</button>
+  </div>
+  <p class="nota">Dica: imprima, recorte, dobre ao meio e guarde na carteira ou plastifique. O botão "Falar" lê o cartão com a voz do celular, para quem não fala mostrar a outras pessoas. O <a href="./#c-cordao-de-girassol">cordão de girassol</a> e a CipTEA também ajudam a mostrar que a pessoa pode precisar de apoio.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
+    <p>Site independente e sem fins lucrativos. Não é um site do governo. Este site não coleta dados pessoais. <a href="termos.html">Termos de uso e privacidade</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SOBRE = [
+    ["Posso não falar, ou falar pouco.", true],
+    ["Posso demorar para entender e para responder.", true],
+    ["Posso não olhar nos seus olhos. Mesmo assim, estou prestando atenção.", false],
+    ["Barulho, luz forte, cheiro ou toque podem me deixar muito mal.", true],
+    ["Posso repetir palavras, balançar o corpo ou mexer as mãos. Isso me acalma.", false],
+    ["Posso entender as coisas ao pé da letra.", false],
+    ["Mudanças e esperas longas são difíceis para mim.", false]
+  ];
+  var AJUDA = [
+    ["Fale devagar, com frases curtas e claras.", true],
+    ["Espere a minha resposta.", true],
+    ["Não me toque sem avisar antes.", true],
+    ["Se eu ficar muito nervoso, me leve para um lugar calmo e com pouca gente.", false],
+    ["Não grite comigo e não me segure à força.", false],
+    ["Chame o meu contato de emergência.", true]
+  ];
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function montarOpcoes(id, lista) {
+    var caixa = document.getElementById(id);
+    lista.forEach(function (o, i) {
+      var linha = el("div", "linha-check");
+      var cb = el("input"); cb.type = "checkbox"; cb.id = id + i; cb.checked = o[1]; cb.value = o[0];
+      var lb = el("label", null, o[0]); lb.htmlFor = cb.id;
+      linha.appendChild(cb); linha.appendChild(lb);
+      caixa.appendChild(linha);
+    });
+  }
+  montarOpcoes("sobreMim", SOBRE);
+  montarOpcoes("ajuda", AJUDA);
+
+  function valor(id) { return document.getElementById(id).value.trim(); }
+  function marcados(id) { return Array.prototype.map.call(document.querySelectorAll("#" + id + " input:checked"), function (c) { return c.value; }); }
+
+  var cartao = document.getElementById("cartao");
+  function montarCartao() {
+    cartao.innerHTML = "";
+    var topo = el("div", "cartao-topo");
+    topo.appendChild(el("span", "cartao-flor", "🌻")).setAttribute("aria-hidden", "true");
+    var nome = valor("nome");
+    topo.appendChild(el("strong", null, (nome ? "Olá! Meu nome é " + nome + ". " : "Olá! ") + valor("abertura")));
+    cartao.appendChild(topo);
+
+    var sobre = marcados("sobreMim");
+    if (valor("comunico")) sobre.push("Eu me comunico assim: " + valor("comunico") + ".");
+    if (sobre.length) {
+      cartao.appendChild(el("p", "cartao-sub", "O que você precisa saber:"));
+      var ul = el("ul");
+      sobre.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      cartao.appendChild(ul);
+    }
+    var ajuda = marcados("ajuda");
+    if (ajuda.length) {
+      cartao.appendChild(el("p", "cartao-sub", "Como me ajudar:"));
+      var ul2 = el("ul");
+      ajuda.forEach(function (t) { ul2.appendChild(el("li", null, t)); });
+      cartao.appendChild(ul2);
+    }
+    if (valor("outra")) cartao.appendChild(el("p", "cartao-outra", valor("outra")));
+    if (valor("contatoNome") || valor("contatoTel")) {
+      var c = el("p", "cartao-contato");
+      c.appendChild(el("span", null, "📞 Contato: "));
+      c.appendChild(el("strong", null, [valor("contatoNome"), valor("contatoTel")].filter(Boolean).join(" - ")));
+      cartao.appendChild(c);
+    }
+    cartao.appendChild(el("p", "cartao-obrigado", "Obrigado pela paciência!"));
+  }
+  function textoCartao() {
+    return cartao.innerText.replace(/[🌻📞]/gu, "").replace(/\s*\n\s*/g, ". ").replace(/:\./g, ":").replace(/\.\./g, ".");
+  }
+
+  document.getElementById("formCartao").addEventListener("input", montarCartao);
+  document.getElementById("formCartao").addEventListener("change", montarCartao);
+  document.getElementById("imprimir").onclick = function () { DocFacil.imprimirSo(document.getElementById("areaCartao")); };
+  var falar = document.getElementById("falarCartao");
+  falar.onclick = function () { DocFacil.falar(textoCartao(), falar); };
+  document.getElementById("limpar").onclick = function () {
+    if (!confirm("Apagar tudo o que foi escrito no cartão?")) return;
+    document.getElementById("formCartao").reset();
+    montarCartao();
+  };
+  montarCartao();
+})();
+</script>
+</body>
+</html>

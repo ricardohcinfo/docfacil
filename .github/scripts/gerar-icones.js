@@ -64,7 +64,7 @@ function png(tam, rgba) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), bloco("IHDR", ihdr), bloco("IDAT", zlib.deflateSync(linhas, { level: 9 })), bloco("IEND", Buffer.alloc(0))]);
 }
 
-for (const [nome, tam, quadrado] of [["favicon-32.png", 32, false], ["apple-touch-icon.png", 180, true], ["icone-192.png", 192, false]]) {
+for (const [nome, tam, quadrado] of [["favicon-32.png", 32, false], ["apple-touch-icon.png", 180, true], ["icone-192.png", 192, false], ["icone-512.png", 512, false], ["icone-512-mascara.png", 512, true]]) {
   fs.writeFileSync(path.join(destino, nome), png(tam, desenhar(tam, quadrado)));
   console.log("gerado", nome, tam + "x" + tam);
 }

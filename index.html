@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
 <meta name="description" content="Documentos e direitos para pessoas atípicas e suas famílias, explicados de um jeito simples. Parceria com o CIAM e o Instituto Sophia Verselle.">
-<link rel="icon" href="favicon.svg?v=14" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=14" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=14">
-<link rel="manifest" href="site.webmanifest?v=14">
+<link rel="icon" href="favicon.svg?v=15" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=15" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
+<link rel="manifest" href="site.webmanifest?v=15">
 <meta name="theme-color" content="#1f4e79">
 <script>
   // aplica o "modo simples" antes de desenhar a página, para não piscar
   try { if (localStorage.getItem("modoSimples") === "1") document.documentElement.classList.add("simples"); } catch (e) {}
 </script>
-<link rel="stylesheet" href="estilo.css?v=14">
+<script src="app.js?v=15"></script>
+<link rel="stylesheet" href="estilo.css?v=15">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -59,6 +60,13 @@
       <button type="button" class="atalho" data-ir="listas"><span class="ic" aria-hidden="true">🧾</span><span>O que levar no atendimento</span></button>
       <button type="button" class="atalho" data-ir="glossario"><span class="ic" aria-hidden="true">📚</span><span>O que quer dizer esta palavra?</span></button>
     </div>
+    <h3>Para se preparar e se organizar</h3>
+    <div class="atalhos atalhos-extra">
+      <a class="atalho" href="historias.html"><span class="ic" aria-hidden="true">🧩</span><span>Como vai ser? Histórias para se preparar</span></a>
+      <a class="atalho" href="cartao.html"><span class="ic" aria-hidden="true">🌻</span><span>Cartão de comunicação para imprimir</span></a>
+      <a class="atalho" href="prazos.html"><span class="ic" aria-hidden="true">📅</span><span>O que vence e quando</span></a>
+      <a class="atalho" href="telefones.html"><span class="ic" aria-hidden="true">📞</span><span>Telefones úteis</span></a>
+    </div>
   </section>
 
   <section class="aviso" role="note" aria-label="Como usar">
@@ -94,10 +102,11 @@
     <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
     <p>Site independente e sem fins lucrativos. Não é um site do governo e não presta consultoria jurídica. Informações revisadas em 03/12/2026: confira sempre na fonte oficial.</p>
     <p><a id="pastaDrive" href="#" target="_blank" rel="noopener">📁 Todos os arquivos no Google Drive</a> · <a href="sobre.html">Sobre o DocFácil</a> · <a href="termos.html">Termos de uso e privacidade</a> · <a href="cartaz.html">Cartaz com QR Code</a></p>
+    <p>📶 Depois de aberto uma vez, o site funciona mesmo sem internet. <button type="button" class="acao instalar-app" hidden>📲 Instalar na tela do celular</button></p>
   </div>
 </footer>
 
-<script src="documentos.js?v=14"></script>
+<script src="documentos.js?v=15"></script>
 <script>
 (function () {
   var SITE = "https://ricardohcinfo.github.io/docfacil/";
@@ -401,7 +410,7 @@
   window.addEventListener("load", abrirCardDoEndereco);
 })();
 </script>
-<script src="roteiro.js?v=14"></script>
-<script src="extras.js?v=14"></script>
+<script src="roteiro.js?v=15"></script>
+<script src="extras.js?v=15"></script>
 </body>
 </html>

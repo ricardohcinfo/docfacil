@@ -1,13 +1,17 @@
 {
   "name": "DocFácil - Pessoas Atípicas",
   "short_name": "DocFácil",
-  "description": "Formulários e documentos gratuitos para pessoas atípicas e famílias (Grande SP)",
+  "description": "Documentos e direitos para pessoas atípicas e famílias, explicados de um jeito simples (Grande SP)",
+  "lang": "pt-BR",
   "start_url": "./",
-  "display": "browser",
+  "scope": "./",
+  "display": "standalone",
   "background_color": "#fbfaf7",
   "theme_color": "#1f4e79",
   "icons": [
     { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

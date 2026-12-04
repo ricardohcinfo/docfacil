@@ -230,5 +230,68 @@ body {
   .simples .atalho { flex-direction: row; text-align: left; justify-content: flex-start; min-height: 4.6rem; font-size: 1.15rem; padding: .8rem 1rem; }
 }
 @media (max-width: 640px) {
-  .atalho:last-child:nth-child(even) { grid-column: 1 / -1; flex-direction: row; min-height: 4.4rem; }
+  #atalhos .atalho:last-child:nth-child(even) { grid-column: 1 / -1; flex-direction: row; min-height: 4.4rem; }
+}
+
+/* ===== v15: histórias, cartão, prazos, telefones, app ===== */
+a.atalho { text-decoration: none; }
+.atalhos-extra { margin-top: 1.2rem; }
+.inicio h3 { margin: 1.4rem 0 .6rem; color: var(--azul); font-size: 1.25rem; }
+.dica-pagina { font-size: 1.1rem; }
+.historia { background: #fff; border: 2px solid var(--azul); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0; }
+.historia summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; color: var(--azul); padding: .3rem 0; }
+.passos-historia { list-style: none; counter-reset: passo; padding: 0; margin: .8rem 0; }
+.passos-historia li { counter-increment: passo; display: flex; align-items: center; gap: 1rem; padding: .7rem .4rem; border-bottom: 1px solid var(--borda); font-size: 1.15rem; break-inside: avoid; }
+.passos-historia li:last-child { border-bottom: 0; }
+.passos-historia li::before { content: counter(passo); flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--azul-claro); color: var(--azul); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.passos-historia .fig { font-size: 2.6rem; line-height: 1; flex: none; width: 3.2rem; text-align: center; }
+.caixa-dicas, .caixa-lembrete { background: #fff8e1; border: 2px solid var(--amarelo); border-radius: 12px; padding: .4rem 1.2rem 1rem; margin: 2rem 0 1rem; }
+.caixa-lembrete h2, .caixa-dicas h2 { margin-top: .8rem; }
+.aviso-privado { background: var(--azul-claro); border-left: 5px solid var(--azul); padding: .8rem 1rem; border-radius: 6px; }
+.form-cartao fieldset, .caixa-lembrete form { border: 1px solid var(--borda); border-radius: 10px; background: #fff; padding: .6rem 1rem 1rem; margin: 0 0 1rem; }
+.form-cartao legend { font-weight: 700; color: var(--azul); font-size: 1.15rem; padding: 0 .3rem; }
+.form-cartao label, .caixa-lembrete label { display: block; font-weight: 700; margin: .8rem 0 .25rem; }
+.form-cartao input[type=text], .form-cartao input[type=tel], .form-cartao select,
+.caixa-lembrete input, .caixa-lembrete select { width: 100%; font: inherit; padding: .6rem .7rem; border: 2px solid var(--borda); border-radius: 8px; background: #fff; }
+.form-cartao input:focus, .form-cartao select:focus, .caixa-lembrete input:focus, .caixa-lembrete select:focus { outline: 3px solid var(--amarelo); border-color: var(--azul); }
+.opcoes-check .linha-check { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; }
+.opcoes-check input { width: 1.4rem; height: 1.4rem; margin-top: .2rem; flex: none; accent-color: var(--azul); }
+.opcoes-check label { font-weight: 400 !important; margin: 0 !important; }
+.cartao { max-width: 440px; background: #fff; border: 4px solid var(--azul); border-radius: 14px; padding: 1rem 1.2rem; font-size: 1.05rem; line-height: 1.5; }
+.cartao-topo { display: flex; gap: .6rem; align-items: center; font-size: 1.2rem; border-bottom: 3px solid var(--amarelo); padding-bottom: .5rem; margin-bottom: .5rem; }
+.cartao-flor { font-size: 2.2rem; }
+.cartao-sub { font-weight: 700; color: var(--azul); margin: .6rem 0 .2rem; }
+.cartao ul { margin: 0; padding-left: 1.2rem; }
+.cartao-outra { margin: .6rem 0 0; font-weight: 700; }
+.cartao-contato { margin: .7rem 0 0; background: var(--azul-claro); padding: .4rem .6rem; border-radius: 8px; }
+.cartao-obrigado { margin: .7rem 0 0; font-style: italic; color: var(--cinza); }
+.acoes-grandes { margin-top: 1rem; }
+.acoes-grandes .acao { font-size: 1.05rem; padding: .6rem 1rem; text-decoration: none; }
+.lista-prazos, .lista-tel { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.texto-corrido .lista-prazos, .texto-corrido .lista-tel { max-width: none; }
+.prazo, .tel { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; }
+.prazo h3, .tel h3 { margin: 0 0 .4rem; font-size: 1.12rem; color: var(--azul); }
+.prazo p, .tel p { margin: 0 0 .6rem; }
+.prazo .acao { align-self: flex-start; margin-top: auto; }
+.tel-numero { font-size: 1.6rem; font-weight: 700; color: var(--texto); letter-spacing: .02em; }
+.tel-horario { color: var(--cinza); font-size: .95rem; }
+.tel .card-acoes { margin-top: auto; align-items: center; }
+.tel .baixar, .texto-corrido .baixar { color: #fff; font-size: 1.1rem; padding: .6rem 1.2rem; text-decoration: none; }
+.resultado-lembrete .vence { font-size: 1.4rem; font-weight: 700; color: var(--azul); margin: .8rem 0 .2rem; }
+.alerta-vencido { background: #fdecea; border-left: 5px solid #b3261e; padding: .6rem .8rem; border-radius: 6px; }
+.instalar-app { margin-top: .4rem; }
+.instalar-app[hidden] { display: none; }
+.simples .passos-historia li { font-size: 1.3rem; }
+.simples .lista-prazos, .simples .lista-tel { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .passos-historia .fig { font-size: 2.2rem; width: 2.6rem; }
+  .passos-historia li { gap: .7rem; font-size: 1.08rem; }
+}
+@media print {
+  body.imprimindo-parte > *:not(main), body.imprimindo-parte main > *:not(.alvo-impressao):not(:has(.alvo-impressao)) { display: none !important; }
+  body.imprimindo-parte #historias > *:not(.alvo-impressao) { display: none !important; }
+  body.imprimindo-parte .alvo-impressao { border: 0; }
+  body.imprimindo-parte .alvo-impressao .card-acoes { display: none !important; }
+  body.imprimindo-parte .cartao { border: 3px solid #000; max-width: 10cm; font-size: 11pt; }
+  body.imprimindo-parte .passos-historia li::before { border: 1px solid #000; }
 }

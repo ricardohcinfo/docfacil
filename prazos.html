@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que vence e quando - DocFácil</title>
+<meta name="description" content="Prazos de validade e de renovação de documentos e benefícios de pessoas com deficiência e autistas, com lembrete no calendário do celular.">
+<link rel="icon" href="favicon.svg?v=15" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=15" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
+<link rel="manifest" href="site.webmanifest?v=15">
+<meta name="theme-color" content="#1f4e79">
+<script src="app.js?v=15"></script>
+<link rel="stylesheet" href="estilo.css?v=15">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <h1>DocFácil <span class="secao">O que vence e quando</span></h1>
+    <p class="subtitulo">Prazos para renovar documentos e benefícios, e um lembrete no calendário do seu celular.</p>
+  </div>
+</header>
+<nav class="menu-topo" aria-label="Atalhos">
+  <div class="container">
+    <a href="./">← Voltar para o início</a>
+    <a href="#lembrete">📅 Criar lembrete</a>
+    <a href="telefones.html">📞 Telefones úteis</a>
+  </div>
+</nav>
+
+<main id="conteudo" class="container texto-corrido">
+  <h2>Prazos que você precisa lembrar</h2>
+  <div id="listaPrazos" class="lista-prazos"></div>
+
+  <h2>Esses não têm prazo fixo: veja a data no documento</h2>
+  <ul>
+    <li><strong>CipTEA estadual:</strong> confira a validade na própria carteira (no site da CipTEA).</li>
+    <li><strong>Bilhete Único Especial, Cartão TOP Especial e passes das cidades:</strong> a validade depende do laudo e da regra de cada lugar. Ela aparece no cartão, na carta de aprovação ou no site de cada um.</li>
+    <li><strong>Laudo médico:</strong> cada serviço pede uma data diferente. Exemplos: em Ferraz de Vasconcelos o laudo do passe vale 6 meses e em Barueri pedem laudo de no máximo 60 dias. Já a Prefeitura de São Paulo aceita laudo de qualquer data para quem tem deficiência permanente (CIPTEA municipal). Veja no card de cada documento.</li>
+    <li><strong>Identidade (CIN) de quem tirou com 60 anos ou mais:</strong> não vence.</li>
+  </ul>
+
+  <section id="lembrete" class="caixa-lembrete" aria-labelledby="titulo-lembrete">
+    <h2 id="titulo-lembrete">📅 Criar um lembrete no calendário</h2>
+    <p>Escolha o documento e a data em que ele foi tirado ou atualizado. O site calcula quando vence e cria um lembrete para o calendário do seu celular.</p>
+    <form id="formLembrete" onsubmit="return false">
+      <label for="item">1. Qual documento?</label>
+      <select id="item"></select>
+      <div id="caixaOutro" hidden>
+        <label for="nomeOutro">Nome do documento</label>
+        <input id="nomeOutro" type="text" maxlength="50" autocomplete="off" placeholder="Ex.: laudo para o passe">
+        <label for="mesesOutro">Vale por quantos meses?</label>
+        <input id="mesesOutro" type="number" min="1" max="240" value="12" inputmode="numeric">
+      </div>
+      <label for="data">2. Quando foi tirado ou atualizado?</label>
+      <input id="data" type="date">
+      <label for="antes">3. Avisar quanto tempo antes?</label>
+      <select id="antes">
+        <option value="60">2 meses antes</option>
+        <option value="30" selected>1 mês antes</option>
+        <option value="7">1 semana antes</option>
+        <option value="0">No dia</option>
+      </select>
+    </form>
+    <div id="resultado" class="resultado-lembrete" aria-live="polite"></div>
+    <div id="botoesLembrete" class="card-acoes acoes-grandes" hidden>
+      <button type="button" class="acao" id="baixarIcs">📅 Colocar no calendário (iPhone, Samsung, Outlook)</button>
+      <a class="acao" id="linkGoogle" href="#" target="_blank" rel="noopener">📅 Abrir no Google Agenda ↗</a>
+    </div>
+    <p class="nota">🔒 Nada é salvo nem enviado pelo DocFácil: o lembrete é criado no seu aparelho. O botão do Google Agenda abre o site do Google só com o nome do documento e a data do lembrete.</p>
+  </section>
+  <p class="nota">Prazos conferidos em 03/12/2026 nas fontes indicadas. As regras podem mudar: confira sempre na fonte oficial.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
+    <p>Site independente e sem fins lucrativos. Não é um site do governo. Este site não coleta dados pessoais. <a href="termos.html">Termos de uso e privacidade</a></p>
+  </div>
+</footer>
+
+<script>
+var PRAZOS = [
+  { id: "cin-crianca", nome: "Identidade (CIN) tirada com 0 a 11 anos", meses: 60, acao: "renovar a identidade",
+    regra: "Vale 5 anos.", fonte: "Decreto 10.977/2022, art. 15", card: "Agendar a Carteira de Identidade Nacional (CIN)" },
+  { id: "cin-adulto", nome: "Identidade (CIN) tirada com 12 a 59 anos", meses: 120, acao: "renovar a identidade",
+    regra: "Vale 10 anos.", fonte: "Decreto 10.977/2022, art. 15", card: "Agendar a Carteira de Identidade Nacional (CIN)" },
+  { id: "cadunico", nome: "CadÚnico (Cadastro Único)", meses: 24, acao: "atualizar o CadÚnico no CRAS",
+    regra: "Atualize a cada 2 anos ou quando algo mudar na família (endereço, renda, quem mora na casa). Quem recebe BPC com cadastro desatualizado há mais de 2 anos é chamado para regularizar.", fonte: "Lei 8.742/1993, art. 21-B", card: "CadÚnico - inscrever a família (CRAS)" },
+  { id: "bpc", nome: "BPC/LOAS (revisão)", meses: 24, acao: "conferir CadÚnico, laudos e Meu INSS para a revisão do BPC",
+    regra: "O INSS revê o BPC a cada 2 anos. Mantenha o CadÚnico atualizado e os laudos guardados.", fonte: "Lei 8.742/1993, art. 21", card: "BPC/LOAS - passo a passo no Meu INSS" },
+  { id: "ciptea-sp", nome: "CIPTEA municipal (cidade de São Paulo)", meses: 60, acao: "renovar a CIPTEA municipal",
+    regra: "Vale 5 anos.", fonte: "Prefeitura de São Paulo (SP156)", card: "CIPTEA municipal - Cidade de São Paulo" },
+  { id: "laudo-ferraz", nome: "Laudo do Cartão Eletrônico Especial (Ferraz de Vasconcelos)", meses: 6, acao: "fazer novo laudo para o passe de Ferraz de Vasconcelos",
+    regra: "O laudo vale 6 meses.", fonte: "Decreto municipal 6.698/2023 (Ferraz de Vasconcelos)", card: "Ferraz de Vasconcelos - gratuidade PcD (decreto)" },
+  { id: "curatela-balanco", nome: "Curatela: balanço anual", meses: 12, acao: "apresentar o balanço anual da curatela ao juiz",
+    regra: "O curador apresenta um balanço por ano.", fonte: "Lei 13.146/2015, art. 84, e Código Civil, art. 1.756", card: "Curador: deveres e prestação de contas" },
+  { id: "curatela-contas", nome: "Curatela: prestação de contas", meses: 24, acao: "prestar contas da curatela",
+    regra: "O curador presta contas a cada 2 anos (ou quando o juiz pedir).", fonte: "Código Civil, art. 1.757", card: "Curador: deveres e prestação de contas" },
+  { id: "ipi", nome: "Isenção de IPI para carro", meses: 36, acao: "pedir de novo a isenção de IPI (se for trocar de carro)",
+    regra: "Pode ser usada para 1 carro a cada 3 anos.", fonte: "Receita Federal (SISEN)", card: "Carro novo com isenção de IPI e IOF (SISEN - Receita Federal)" }
+];
+
+(function () {
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function slug(t) { return "c-" + t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); }
+
+  // Lista de prazos
+  var lista = document.getElementById("listaPrazos");
+  PRAZOS.forEach(function (p) {
+    var c = el("div", "prazo");
+    c.appendChild(el("h3", null, p.nome));
+    c.appendChild(el("p", null, p.regra));
+    var f = el("p", "fonte", "Fonte: " + p.fonte + ". ");
+    var a = el("a", null, "Ver o card");
+    a.href = "./#" + slug(p.card);
+    f.appendChild(a);
+    c.appendChild(f);
+    var b = el("button", "acao", "📅 Criar lembrete");
+    b.type = "button";
+    b.onclick = function () {
+      selItem.value = p.id; atualizar();
+      document.getElementById("lembrete").scrollIntoView({ block: "start" });
+      document.getElementById("data").focus({ preventScroll: true });
+    };
+    c.appendChild(b);
+    lista.appendChild(c);
+  });
+
+  // Formulário do lembrete
+  var selItem = document.getElementById("item");
+  PRAZOS.forEach(function (p) { var o = el("option", null, p.nome); o.value = p.id; selItem.appendChild(o); });
+  var outro = el("option", null, "Outro documento (eu digito)"); outro.value = "outro"; selItem.appendChild(outro);
+
+  function somarMeses(d, m) {
+    var r = new Date(d.getFullYear(), d.getMonth() + m, 1);
+    var ultimo = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+    r.setDate(Math.min(d.getDate(), ultimo));
+    return r;
+  }
+  function br(d) { return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
+  function ymd(d) { return d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2); }
+
+  var atual = null;
+  function atualizar() {
+    var id = selItem.value;
+    document.getElementById("caixaOutro").hidden = id !== "outro";
+    var res = document.getElementById("resultado"), botoes = document.getElementById("botoesLembrete");
+    var p = PRAZOS.find(function (x) { return x.id === id; });
+    var nome, meses, acao;
+    if (p) { nome = p.nome; meses = p.meses; acao = p.acao; }
+    else { nome = document.getElementById("nomeOutro").value.trim() || "Documento"; meses = parseInt(document.getElementById("mesesOutro").value, 10) || 0; acao = "renovar: " + nome; }
+    var v = document.getElementById("data").value;
+    if (!v || !meses) { res.textContent = "Escolha a data para ver quando vence."; botoes.hidden = true; atual = null; return; }
+    var partes = v.split("-");
+    var tirado = new Date(+partes[0], +partes[1] - 1, +partes[2]);
+    var vence = somarMeses(tirado, meses);
+    var aviso = new Date(vence); aviso.setDate(aviso.getDate() - parseInt(document.getElementById("antes").value, 10));
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    res.innerHTML = "";
+    res.appendChild(el("p", "vence", "Vence em " + br(vence) + "."));
+    if (vence < hoje) {
+      res.appendChild(el("p", "alerta-vencido", "⚠️ Essa data já passou: o documento pode estar vencido. Veja como renovar no card."));
+      botoes.hidden = true; atual = null; return;
+    }
+    if (aviso < hoje) aviso = hoje;
+    res.appendChild(el("p", null, "O lembrete vai aparecer em " + br(aviso) + "."));
+    atual = { nome: nome, acao: acao, vence: vence, aviso: aviso };
+    botoes.hidden = false;
+    var fim = new Date(aviso); fim.setDate(fim.getDate() + 1);
+    var detalhes = "Lembrete do DocFácil: " + acao + ". Vence em " + br(vence) + ". Veja o que levar em https://ricardohcinfo.github.io/docfacil/";
+    document.getElementById("linkGoogle").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("DocFácil: " + acao) + "&dates=" + ymd(aviso) + "/" + ymd(fim) + "&details=" + encodeURIComponent(detalhes);
+  }
+
+  document.getElementById("formLembrete").addEventListener("input", atualizar);
+  document.getElementById("formLembrete").addEventListener("change", atualizar);
+
+  document.getElementById("baixarIcs").onclick = function () {
+    if (!atual) return;
+    var fim = new Date(atual.aviso); fim.setDate(fim.getDate() + 1);
+    function esc(t) { return t.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1"); }
+    var agora = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DocFacil//Lembretes//PT", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:" + Date.now() + "-" + Math.random().toString(36).slice(2) + "@docfacil",
+      "DTSTAMP:" + agora,
+      "DTSTART;VALUE=DATE:" + ymd(atual.aviso),
+      "DTEND;VALUE=DATE:" + ymd(fim),
+      "SUMMARY:" + esc("DocFácil: " + atual.acao),
+      "DESCRIPTION:" + esc("Vence em " + br(atual.vence) + ". Veja o que levar em https://ricardohcinfo.github.io/docfacil/"),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc("DocFácil: " + atual.acao), "TRIGGER:PT9H", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "lembrete-docfacil.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  };
+
+  if (location.hash.indexOf("#lembrete-") === 0) { selItem.value = location.hash.slice(10); }
+  atualizar();
+})();
+</script>
+</body>
+</html>

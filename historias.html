@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórias para saber como vai ser - DocFácil</title>
+<meta name="description" content="Histórias em passos, com figuras, para a pessoa atípica saber antes como vai ser o Poupatempo, a avaliação do INSS e a consulta médica.">
+<link rel="icon" href="favicon.svg?v=15" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=15" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
+<link rel="manifest" href="site.webmanifest?v=15">
+<meta name="theme-color" content="#1f4e79">
+<script src="app.js?v=15"></script>
+<link rel="stylesheet" href="estilo.css?v=15">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <h1>DocFácil <span class="secao">Como vai ser?</span></h1>
+    <p class="subtitulo">Histórias em passos para saber antes o que vai acontecer.</p>
+  </div>
+</header>
+<nav class="menu-topo" aria-label="Atalhos">
+  <div class="container">
+    <a href="./">← Voltar para o início</a>
+    <a href="cartao.html">🌻 Cartão de comunicação</a>
+    <a href="telefones.html">📞 Telefones úteis</a>
+  </div>
+</nav>
+
+<main id="conteudo" class="container texto-corrido">
+  <p class="dica-pagina">Leia ou ouça a história junto com a pessoa <strong>alguns dias antes</strong>, mais de uma vez. Saber o que vai acontecer deixa tudo mais tranquilo. Toque no nome da história para abrir.</p>
+  <div id="historias"></div>
+
+  <section class="caixa-dicas" aria-labelledby="titulo-dicas">
+    <h2 id="titulo-dicas">💛 Dicas para a família</h2>
+    <ul>
+      <li>Leia a história nos dias antes e de novo no dia. Se ajudar, imprima e leve junto.</li>
+      <li>Mostre fotos do lugar antes (o próprio site do órgão ou um mapa com fotos da rua costumam ter).</li>
+      <li>Leve o que acalma a pessoa: fone de ouvido, brinquedo, água, lanche, algo para mexer nas mãos.</li>
+      <li>Se a pessoa usa figuras ou aplicativo para se comunicar, leve junto. O <a href="cartao.html">cartão de comunicação</a> também ajuda.</li>
+      <li>Peça o <strong>atendimento prioritário</strong>: é um direito das pessoas com deficiência, inclusive autistas (Lei 10.048/2000 e Lei 12.764/2012).</li>
+      <li>Combine antes algo bom para depois (um passeio, uma comida, um tempo no celular).</li>
+      <li>Cada lugar funciona de um jeito. Se algo mudar, explique com calma: "hoje foi diferente".</li>
+    </ul>
+  </section>
+  <p class="nota">As histórias contam como esses atendimentos <strong>costumam</strong> ser. A ordem e os detalhes podem mudar em cada lugar. Figuras: emojis do próprio aparelho.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
+    <p>Site independente e sem fins lucrativos. Não é um site do governo. Este site não coleta dados pessoais. <a href="termos.html">Termos de uso e privacidade</a></p>
+  </div>
+</footer>
+
+<script>
+var HISTORIAS = [
+  { titulo: "🪪 Vou ao Poupatempo tirar a identidade", passos: [
+    ["📅", "Antes, alguém da minha família marca o dia e a hora no Poupatempo."],
+    ["🎒", "Vamos levar os documentos numa pasta. Eu posso levar algo que me acalma, como fone, brinquedo ou água."],
+    ["🚌", "Vamos até o Poupatempo. É um lugar grande, com muitas pessoas."],
+    ["🚪", "Na entrada, uma pessoa confere o nosso agendamento e mostra para onde ir."],
+    ["⭐", "Eu tenho direito a ser atendido antes, no atendimento prioritário. Minha família pode pedir."],
+    ["🪑", "Às vezes eu preciso esperar sentado. Pode ter barulho. Eu posso usar o fone ou pedir uma pausa."],
+    ["📺", "Uma tela ou uma pessoa chama a nossa vez."],
+    ["💬", "O atendente olha os documentos e faz perguntas. Minha família pode responder por mim."],
+    ["📸", "Tiram uma foto do meu rosto. Eu fico parado olhando para a câmera por alguns segundos."],
+    ["👆", "Às vezes colocam meus dedos num aparelho para registrar as digitais. Não dói."],
+    ["✍️", "Se eu souber, posso assinar meu nome numa tela ou num papel."],
+    ["✅", "Pronto! A identidade não fica pronta na hora. Depois avisam quando e como pegar."],
+    ["🎉", "Acabou. Agora posso fazer algo de que eu gosto."]
+  ] },
+  { titulo: "📋 Vou à avaliação do INSS (BPC)", passos: [
+    ["📅", "O INSS marca o dia, a hora e o endereço da agência. Minha família vê isso no Meu INSS."],
+    ["📂", "Levamos documentos, laudos, receitas e exames numa pasta."],
+    ["🎒", "Eu posso levar algo que me acalma, como fone, brinquedo ou água."],
+    ["🪑", "Na agência, esperamos chamar o meu nome. Às vezes demora."],
+    ["🧑‍⚕️", "Um médico do INSS, chamado perito, conversa com a gente. Ele pergunta sobre a minha saúde e o meu dia a dia."],
+    ["🧑‍💼", "Também tem uma conversa com uma assistente social do INSS. Ela pergunta sobre a minha casa, a minha família e o que é difícil para mim. Pode ser em outro dia."],
+    ["💬", "Não é uma prova. Não tem resposta certa ou errada. O importante é contar como é o meu dia de verdade, inclusive o que é difícil."],
+    ["🙋", "Se eu precisar, posso pedir que alguém da minha família fique comigo e ajude a responder."],
+    ["📱", "O resultado não sai na hora. Depois minha família vê a resposta no Meu INSS."],
+    ["🎉", "Acabou. Agora posso descansar ou fazer algo de que eu gosto."]
+  ] },
+  { titulo: "🩺 Vou à consulta médica para pedir o laudo", passos: [
+    ["📅", "Minha família marcou uma consulta com o médico."],
+    ["🎒", "Eu posso levar algo que me acalma, como fone, brinquedo ou água."],
+    ["🪑", "Na sala de espera, esperamos até chamarem o meu nome."],
+    ["👋", "O médico diz o nome dele e conversa comigo e com a minha família."],
+    ["❓", "Ele faz perguntas sobre como eu como, durmo, brinco, estudo e converso. Minha família pode ajudar a responder."],
+    ["🩺", "Às vezes o médico me examina. Ele pode avisar antes de encostar em mim. Eu ou minha família podemos pedir isso."],
+    ["📝", "Minha família pede o laudo. Ele precisa ter o CID, a data, a assinatura e o carimbo do médico com o CRM."],
+    ["🚪", "A consulta acaba e vamos embora."],
+    ["🎉", "Acabou. Agora posso fazer algo de que eu gosto."]
+  ] }
+];
+
+(function () {
+  var caixa = document.getElementById("historias");
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  HISTORIAS.forEach(function (h, n) {
+    var det = el("details", "historia");
+    if (n === 0) det.open = true;
+    det.appendChild(el("summary", null, h.titulo));
+    var ol = el("ol", "passos-historia");
+    h.passos.forEach(function (p) {
+      var li = el("li");
+      li.appendChild(el("span", "fig", p[0])).setAttribute("aria-hidden", "true");
+      li.appendChild(el("span", "txt", p[1]));
+      ol.appendChild(li);
+    });
+    det.appendChild(ol);
+    var acoes = el("div", "card-acoes");
+    var ouvir = el("button", "acao", "🔊 Ouvir a história");
+    ouvir.type = "button";
+    ouvir.setAttribute("aria-pressed", "false");
+    ouvir.onclick = function () {
+      DocFacil.falar(h.titulo.replace(/^\S+\s/, "") + ". " + h.passos.map(function (p) { return p[1]; }).join(" "), ouvir);
+    };
+    var imp = el("button", "acao", "🖨️ Imprimir esta história");
+    imp.type = "button";
+    imp.onclick = function () { det.open = true; DocFacil.imprimirSo(det); };
+    acoes.appendChild(ouvir);
+    acoes.appendChild(imp);
+    det.appendChild(acoes);
+    caixa.appendChild(det);
+  });
+})();
+</script>
+</body>
+</html>
