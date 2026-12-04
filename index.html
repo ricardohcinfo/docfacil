@@ -28,6 +28,8 @@
     Os modelos são de uso livre e não substituem a orientação de um advogado ou profissional de saúde.
   </section>
 
+  <section id="roteiro" class="roteiro" aria-live="polite"></section>
+
   <label for="busca" class="rotulo-busca">Procurar documento</label>
   <input id="busca" type="search" placeholder="Ex.: escola, plano de saúde, carteira...">
 
@@ -97,6 +99,7 @@
       var grade = el("div", "grade");
       docs.forEach(function (d) {
         var card = el("article", "card");
+        card.id = "doc-" + DOCUMENTOS.indexOf(d);
         if (d.oficial) card.appendChild(el("span", "selo-oficial", "✔ Fonte oficial"));
         card.appendChild(el("h3", null, d.titulo));
         card.appendChild(el("p", null, d.descricao));
@@ -152,5 +155,6 @@
   montarLista();
 })();
 </script>
+<script src="roteiro.js"></script>
 </body>
 </html>

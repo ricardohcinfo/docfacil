@@ -83,3 +83,34 @@ body {
 .explica summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 .explica h4 { margin: .7rem 0 .15rem; font-size: 1rem; color: var(--texto); }
 .explica p { margin: 0; color: var(--texto); flex: none; }
+
+/* "Por onde começar?" - roteiro personalizado */
+.roteiro { background: #fff8e1; border: 2px solid var(--amarelo); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 0 0 1.8rem; }
+.roteiro h2 { margin: 0 0 .4rem; color: var(--azul); font-size: 1.5rem; }
+.roteiro h2:focus { outline: none; }
+.roteiro p { margin: .3rem 0 .8rem; }
+.botao-roteiro { background: var(--azul); color: #fff; border: 0; border-radius: 8px; font-size: 1.1rem; font-weight: 700; padding: .7rem 1.4rem; cursor: pointer; }
+.botao-roteiro:hover { background: #163a5c; }
+.progresso { color: var(--cinza); font-size: .95rem; }
+.pergunta { border: 0; margin: 0; padding: 0; }
+.pergunta legend { font-size: 1.25rem; font-weight: 700; margin-bottom: .7rem; }
+.opcao { display: block; width: 100%; text-align: left; font-size: 1.1rem; padding: .8rem 1rem; margin-bottom: .5rem; background: #fff; color: var(--texto); border: 2px solid var(--azul); border-radius: 8px; cursor: pointer; }
+.opcao:hover, .opcao:focus-visible { background: var(--azul-claro); }
+.roteiro-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: .8rem; }
+.link-botao { background: none; border: 0; color: var(--azul); text-decoration: underline; font-size: 1rem; cursor: pointer; padding: .3rem 0; }
+.etapas { padding-left: 1.4rem; margin: .5rem 0; }
+.etapa { margin-bottom: 1rem; }
+.etapa h3 { margin: 0 0 .4rem; color: var(--azul); font-size: 1.2rem; }
+.etapa ul { list-style: none; padding: 0; margin: 0; }
+.passo { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: .7rem .9rem; margin-bottom: .5rem; }
+.passo p { margin: .2rem 0 .4rem; color: var(--cinza); font-size: 1rem; }
+.ver { background: var(--azul-claro); color: var(--azul); border: 0; border-radius: 6px; font-weight: 700; padding: .3rem .8rem; cursor: pointer; font-size: .95rem; }
+.nota { font-size: .95rem; color: var(--cinza); }
+.card.destaque { outline: 4px solid var(--amarelo); outline-offset: 2px; transition: outline .3s; }
+
+/* Ao imprimir o roteiro, sai só ele */
+@media print {
+  .topo, .aviso, .rotulo-busca, #busca, .filtros, #lista, .vazio, .rodape, .roteiro-nav, .ver, .pular { display: none !important; }
+  .roteiro { border: 0; background: #fff; padding: 0; }
+  .passo { break-inside: avoid; }
+}
