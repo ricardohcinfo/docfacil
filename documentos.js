@@ -301,6 +301,42 @@ const DOCUMENTOS = [
     },
     formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art85" },
   { categoria: "adulto", oficial: true,
+    titulo: "Curatela passo a passo: como é o processo",
+    descricao: "Do pedido à sentença: quem pode pedir, laudo, entrevista com o juiz, perícia, sentença, registro em cartório e compromisso do curador (Código de Processo Civil, arts. 747 a 759).",
+    explica: {
+      serve: "Mostra, em ordem, o que acontece no processo de curatela, para a família saber o que esperar. A lei ainda usa a palavra antiga \"interdição\", mas o pedido hoje é de curatela, com limites definidos pelo juiz.",
+      quem: "Podem pedir: o cônjuge ou companheiro, os parentes (pais, irmãos, filhos...) ou tutores, o representante da instituição onde a pessoa mora, ou o Ministério Público, em casos graves quando ninguém da família pede (CPC, arts. 747 e 748).",
+      como: "1) Pedido ao juiz, com laudo médico, contando os fatos que mostram a necessidade (arts. 749 e 750). Em caso urgente, o juiz pode nomear um curador provisório. 2) Entrevista: o juiz conversa com a pessoa sobre sua vida, vontades, preferências e laços afetivos. Se ela não puder ir ao fórum, o juiz vai até ela, e é garantido o uso de recursos de comunicação (como prancha ou aplicativo de comunicação alternativa) (art. 751). 3) A pessoa tem 15 dias para discordar do pedido e tem direito a advogado; o Ministério Público acompanha tudo (art. 752). 4) Perícia, que pode ser feita por equipe multidisciplinar e deve dizer para quais atos a pessoa precisa de curador (art. 753). 5) Sentença: o juiz nomeia o curador, define os limites e considera as vontades e preferências da pessoa (arts. 754 e 755). 6) A sentença é registrada no Cartório de Registro Civil e publicada. 7) O curador assina o compromisso em até 5 dias e passa a cuidar dos bens (art. 759). Pela lei, o curador deve buscar tratamento e apoio para a pessoa conquistar autonomia (art. 758)."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art747" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Documentos para pedir a curatela na Defensoria",
+    descricao: "Lista oficial da Defensoria Pública de SP (item \"Interdição\"): documentos de quem pede, da pessoa e atestado médico com CID e opinião sobre a capacidade.",
+    explica: {
+      serve: "Ajuda a família a chegar ao atendimento da Defensoria com tudo em mãos e não perder a viagem.",
+      quem: "Quem vai pedir a curatela pela Defensoria Pública (atendimento gratuito, veja o card da Defensoria para as regras de renda).",
+      como: "De QUEM PEDE: RG e CPF, comprovante de residência atualizado e comprovantes de renda da família. Da PESSOA: RG e CPF, certidão de nascimento (se solteira) ou de casamento, termo de guarda ou tutela (se houver), comprovante de residência, comprovante de renda (por exemplo, extrato do INSS) e documentos do patrimônio (escritura, contrato de compra e venda, se houver). E um ATESTADO MÉDICO RECENTE com: o número do CID, a descrição da situação de saúde, a opinião do médico sobre a capacidade da pessoa para os atos da vida civil e o CRM. Na página da Defensoria, abra o item 48 \"Interdição\"."
+    },
+    formato: "Site", link: "https://www.defensoria.sp.def.br/atendimento/documentos-para-atendimento" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Rever, trocar ou encerrar a curatela",
+    descricao: "A curatela não é para sempre: pode ser encerrada ou reduzida quando a pessoa ganha autonomia, e o curador pode ser trocado (CPC, arts. 756 e 760 a 763).",
+    explica: {
+      serve: "A lei manda que a curatela dure o menor tempo possível (Lei 13.146, art. 84). Este card explica como pedir o fim (\"levantamento\") ou a redução da curatela, e o que fazer quando o curador precisa ser trocado.",
+      quem: "O fim ou a redução podem ser pedidos pela própria pessoa curatelada, pelo curador ou pelo Ministério Público (CPC, art. 756). A troca de curador por mau cuidado pode ser pedida pelo Ministério Público ou por quem tenha interesse, como outro familiar (art. 761).",
+      como: "FIM OU REDUÇÃO: o pedido é feito no mesmo processo; o juiz manda fazer nova avaliação por perito ou equipe multidisciplinar e marca audiência. A curatela pode acabar de vez ou só em parte, para os atos que a pessoa já consegue fazer sozinha. A decisão é publicada e anotada no Cartório de Registro Civil (art. 756). TROCA DE CURADOR: em caso grave, o juiz pode afastar o curador na hora e nomear um substituto (art. 762). O curador que não puder mais continuar pode pedir ao juiz para sair (arts. 760 e 763) e, ao sair, deve prestar contas. Para qualquer desses pedidos, procure a Defensoria ou um advogado."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm#art756" },
+  { categoria: "adulto", oficial: true,
+    titulo: "Curador: deveres e prestação de contas",
+    descricao: "O curador presta contas ao juiz, precisa de autorização para vender bens ou aceitar herança e nunca pode comprar bens da pessoa nem doá-los.",
+    explica: {
+      serve: "Explica as obrigações de quem foi nomeado curador, para evitar problemas com a Justiça e proteger a pessoa curatelada. As regras da tutela valem também para a curatela, no que couber (Código Civil, arts. 1.774 e 1.781).",
+      quem: "Quem já é curador ou vai ser nomeado.",
+      como: "CONTAS: apresentar ao juiz um balanço anual (Lei 13.146, art. 84, e Código Civil, art. 1.756) e prestar contas a cada 2 anos, quando deixar de ser curador ou quando o juiz pedir (art. 1.757). Se o curador for o cônjuge casado em comunhão universal de bens, não precisa prestar contas, salvo se o juiz mandar (art. 1.783). Guarde recibos, notas fiscais e extratos de todos os gastos com a pessoa. PRECISA DE AUTORIZAÇÃO DO JUIZ para: pagar dívidas da pessoa, aceitar herança ou doação, fazer acordos, vender bens e entrar com ações (art. 1.748). Imóvel só pode ser vendido com vantagem clara, avaliação e aprovação do juiz (art. 1.750). NUNCA PODE, nem com autorização: comprar bens da pessoa ou doar bens dela (art. 1.749). Siga sempre o que o juiz determinar no seu processo."
+    },
+    formato: "Site", link: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" },
+  { categoria: "adulto", oficial: true,
     titulo: "Tomada de Decisão Apoiada (TDA)",
     descricao: "A própria pessoa com deficiência escolhe pelo menos 2 pessoas de confiança para apoiá-la nas decisões. Ela continua capaz e pode encerrar o acordo quando quiser.",
     explica: {
