@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
 <meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAM e o Instituto Sophia Verselle.">
-<link rel="icon" href="favicon.svg?v=12" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=12" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
-<link rel="manifest" href="site.webmanifest?v=12">
+<link rel="icon" href="favicon.svg?v=13" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=13" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
+<link rel="manifest" href="site.webmanifest?v=13">
 <meta name="theme-color" content="#1f4e79">
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -19,6 +19,7 @@
   <div class="container">
     <h1>DocFácil <span class="secao">Pessoas Atípicas</span></h1>
     <p class="subtitulo">Formulários e modelos gratuitos para facilitar a vida de crianças, adolescentes e adultos atípicos e suas famílias.</p>
+    <p class="independente">Site independente e sem fins lucrativos. Não é um site do governo.</p>
     <a class="pasta-drive" id="pastaDrive" href="#" target="_blank" rel="noopener">📁 Ver todos os arquivos no Google Drive</a>
     <div class="acessibilidade" aria-label="Tamanho da letra">
       <button type="button" id="diminuir" aria-label="Diminuir letra">A−</button>
@@ -34,6 +35,7 @@
     <a href="#listas">🧾 O que levar</a>
     <a href="#glossario">📚 Glossário</a>
     <a href="sobre.html">ℹ️ Sobre</a>
+    <a href="termos.html">📜 Termos</a>
   </div>
 </nav>
 
@@ -41,7 +43,7 @@
   <section class="aviso" role="note">
     <strong>Como usar:</strong> escolha um assunto, toque em <em>📖 Entenda este documento</em> para saber para que serve e quem pode pedir, clique em <em>Baixar</em> ou <em>Abrir site</em> e siga as orientações do órgão responsável.
     Use <em>🔊 Ouvir</em> para escutar a explicação e <em>📲 WhatsApp</em> para mandar o card para alguém.
-    Os modelos são de uso livre e não substituem a orientação de um advogado ou profissional de saúde.
+    As informações são gerais e podem mudar: <strong>confira sempre na fonte oficial</strong> antes de fazer um pedido. O DocFácil não presta consultoria jurídica e não substitui a orientação de advogado(a), Defensoria Pública ou profissional de saúde. <a href="termos.html">Termos de uso e privacidade</a>.
   </section>
 
   <section id="roteiro" class="roteiro" aria-live="polite"></section>
@@ -62,11 +64,12 @@
   <div class="container">
     <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
     <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
-    <p><a href="sobre.html">Sobre o DocFácil e aviso legal</a> · <a href="cartaz.html">Cartaz com QR Code para imprimir</a></p>
+    <p>Site independente e sem fins lucrativos. Não é um site do governo e não presta consultoria jurídica. Informações revisadas em 03/12/2026: confira sempre na fonte oficial.</p>
+    <p><a href="sobre.html">Sobre o DocFácil</a> · <a href="termos.html">Termos de uso e privacidade</a> · <a href="cartaz.html">Cartaz com QR Code para imprimir</a></p>
   </div>
 </footer>
 
-<script src="documentos.js?v=12"></script>
+<script src="documentos.js?v=13"></script>
 <script>
 (function () {
   var SITE = "https://ricardohcinfo.github.io/docfacil/";
@@ -171,6 +174,7 @@
             det.appendChild(el("h4", null, p[1]));
             det.appendChild(el("p", null, d.explica[p[0]]));
           });
+          det.appendChild(el("p", "nota-card", "Informação geral, revisada em " + (typeof REVISADO_EM !== "undefined" ? REVISADO_EM : "") + ". Regras mudam: confira na fonte oficial antes de fazer o pedido."));
           card.appendChild(det);
         }
         var acoes = el("div", "card-acoes");
@@ -247,7 +251,7 @@
   window.addEventListener("load", abrirCardDoEndereco);
 })();
 </script>
-<script src="roteiro.js?v=12"></script>
-<script src="extras.js?v=12"></script>
+<script src="roteiro.js?v=13"></script>
+<script src="extras.js?v=13"></script>
 </body>
 </html>

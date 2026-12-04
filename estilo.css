@@ -155,3 +155,7 @@ body {
 .texto-corrido li { margin-bottom: .5rem; }
 .texto-corrido a { color: var(--azul); }
 .rodape a { color: var(--azul); }
+
+/* Avisos legais */
+.independente { margin: .5rem 0 0; font-size: .95rem; opacity: .95; }
+.explica .nota-card { margin-top: .8rem; font-size: .85rem; color: var(--cinza); font-style: italic; }

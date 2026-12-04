@@ -17,6 +17,9 @@
 //  "Qualquer pessoa com o link" (Leitor) > Copiar link.
 // =====================================================================
 
+// Data da última revisão geral das informações (aparece em cada card e nos termos).
+const REVISADO_EM = "03/12/2026";
+
 // Pasta pública principal no Google Drive (conta do projeto DocFácil)
 const PASTA_DRIVE = "https://drive.google.com/drive/folders/1hw3a83jTb5Cal8PF0aekPA71hjI4aAdc";
 // "drive" = cópia do arquivo na pasta do projeto (botão Baixar).
