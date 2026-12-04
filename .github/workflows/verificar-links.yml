@@ -1,0 +1,51 @@
+# Verificação automática dos links do DocFácil
+# Roda toda segunda-feira às 9h (horário de Brasília) e também pelo botão "Run workflow".
+# Se algum link estiver QUEBRADO, abre (ou atualiza) uma issue "Links quebrados no DocFácil":
+# o GitHub avisa o dono do repositório por e-mail. Quando tudo volta a funcionar, a issue é fechada.
+name: Verificar links
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Testar os links
+        id: teste
+        run: |
+          set +e
+          node .github/scripts/verificar-links.mjs
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+          cat relatorio-links.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir, atualizar ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODIGO: ${{ steps.teste.outputs.codigo }}
+        run: |
+          TITULO="Links quebrados no DocFácil"
+          gh label create links-quebrados --color B60205 --description "Aviso automático da verificação de links" 2>/dev/null || true
+          NUM=$(gh issue list --label links-quebrados --state open --json number --jq '.[0].number')
+          if [ "$CODIGO" != "0" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file relatorio-links.md
+              gh issue comment "$NUM" --body "A verificação de $(date +%d/%m/%Y) continua encontrando problemas. Relatório atualizado na descrição."
+            else
+              gh issue create --title "$TITULO" --label links-quebrados --body-file relatorio-links.md
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "Verificação de $(date +%d/%m/%Y): todos os links voltaram a funcionar."
+          fi

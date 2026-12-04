@@ -45,22 +45,22 @@ const DOCUMENTOS = [
   // ---------------- Identidade e Carteiras ----------------
   { categoria: "identificacao", oficial: true,
     titulo: "Atestado médico para incluir CID na identidade (SP)",
-    descricao: "Formulário oficial do Instituto de Identificação (Poupatempo). O médico preenche até 4 CIDs; as deficiências física, auditiva, intelectual e visual geram símbolo no documento. Leve no atendimento da CIN.",
+    descricao: "Atestado da Polícia Civil (Instituto de Identificação) que o médico preenche para colocar na CIN os símbolos de deficiência auditiva, intelectual, motora, visual e de AUTISMO (TEA). O formulário está na página da CIN no Poupatempo, no item sobre simbologias.",
     explica: {
-      serve: "Permite colocar na carteira de identidade o código da condição de saúde (CID). Assim, em uma fila, consulta ou emergência, a pessoa mostra só a identidade e não precisa carregar o laudo.",
+      serve: "Permite colocar na carteira de identidade o símbolo da deficiência ou do autismo e o código da condição de saúde (CID). Assim, em uma fila, consulta ou emergência, a pessoa mostra só a identidade e não precisa carregar o laudo.",
       quem: "Qualquer pessoa com deficiência, autismo ou outra condição de saúde que queira essa informação na identidade. Para crianças, quem pede é o responsável.",
-      como: "Baixe o formulário e leve ao médico, que preenche e assina. Depois agende a CIN no Poupatempo e entregue o atestado no dia do atendimento."
+      como: "Na página da CIN no Poupatempo, procure \"Incluir as simbologias de deficiência e do Transtorno do Espectro Autista (TEA)\" e abra o formulário. Leve ao médico, que preenche e assina, e entregue no dia do atendimento da CIN. ATENÇÃO: use a versão nova, que tem a opção de autismo. A versão antiga (só com física, auditiva, intelectual e visual) não serve para o símbolo de TEA. Se o link do formulário não abrir, peça o atestado no próprio Poupatempo."
     },
-    formato: "PDF", link: "https://www.poupatempo.sp.gov.br/imagens/iirgd/Formulario_CID_IIRGD.pdf", drive: "https://drive.google.com/file/d/192CdeHVqdw_zUpXVBSBzQkuibOyxCY1u/view" },
+    formato: "Site", link: "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB" },
   { categoria: "identificacao", oficial: true,
     titulo: "Agendar a Carteira de Identidade Nacional (CIN)",
     descricao: "A 1ª via é gratuita no Poupatempo, com agendamento. Para incluir símbolo/CID, leve o atestado acima preenchido pelo médico.",
     explica: {
-      serve: "A CIN é a nova carteira de identidade, que substitui o RG antigo e usa o número do CPF. É nela que entram o CID e os símbolos de deficiência.",
+      serve: "A CIN é a nova carteira de identidade, que substitui o RG antigo e usa o número do CPF. É nela que entram o CID e os símbolos de deficiência e de autismo (TEA).",
       quem: "Qualquer pessoa, de qualquer idade, inclusive bebês.",
       como: "Agende pelo site ou aplicativo do Poupatempo. Leve certidão de nascimento ou casamento e, se quiser incluir o CID, o atestado médico preenchido. Crianças vão acompanhadas do responsável."
     },
-    formato: "Site", link: "https://www.poupatempo.sp.gov.br" },
+    formato: "Site", link: "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB" },
   { categoria: "identificacao", oficial: true,
     titulo: "CipTEA estadual - Carteira da Pessoa Autista",
     descricao: "Governo de SP. Pedido online com cadastro, laudo médico e foto, ou presencial no Poupatempo e nos postos PcD do Metrô (Tatuapé, Palmeiras-Barra Funda, Santa Cruz). Também emite o selo veicular.",
