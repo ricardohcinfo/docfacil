@@ -224,7 +224,7 @@
     if (det) det.open = true;
     card.classList.add("destaque");
     setTimeout(function () { card.classList.remove("destaque"); }, 3000);
-    card.scrollIntoView({ block: "center" });
+    card.scrollIntoView({ block: "start" });
   }
 
   var tamanho = 100;
@@ -243,7 +243,8 @@
   aplicarTamanho();
   montarFiltros();
   montarLista();
-  abrirCardDoEndereco();
+  // espera o roteiro e as listas serem montados (eles mudam a altura da página)
+  window.addEventListener("load", abrirCardDoEndereco);
 })();
 </script>
 <script src="roteiro.js?v=12"></script>
