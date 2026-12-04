@@ -190,6 +190,7 @@ function montarRoteiro(r) {
     if (txt) e.textContent = txt;
     return e;
   }
+  function rolarSuave() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
   function indiceDoc(titulo) { return DOCUMENTOS.findIndex(function (d) { return d.titulo === titulo; }); }
 
   function irParaCard(i) {
@@ -203,7 +204,7 @@ function montarRoteiro(r) {
     if (det) det.open = true;
     card.classList.add("destaque");
     setTimeout(function () { card.classList.remove("destaque"); }, 2500);
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.scrollIntoView({ behavior: rolarSuave(), block: "start" });
     const titulo = card.querySelector("h3");
     if (titulo) { titulo.setAttribute("tabindex", "-1"); titulo.focus({ preventScroll: true }); }
   }
@@ -299,7 +300,7 @@ function montarRoteiro(r) {
     acoes.appendChild(de);
     caixa.appendChild(acoes);
     h.focus();
-    caixa.scrollIntoView({ behavior: "smooth", block: "start" });
+    caixa.scrollIntoView({ behavior: rolarSuave(), block: "start" });
   }
 
   telaInicial();

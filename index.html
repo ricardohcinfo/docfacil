@@ -4,13 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocFácil - Pessoas Atípicas | documentos e formulários gratuitos</title>
-<meta name="description" content="Modelos de documentos gratuitos para pessoas atípicas e suas famílias. Parceria com o CIAM e o Instituto Sophia Verselle.">
-<link rel="icon" href="favicon.svg?v=13" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=13" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
-<link rel="manifest" href="site.webmanifest?v=13">
+<meta name="description" content="Documentos e direitos para pessoas atípicas e suas famílias, explicados de um jeito simples. Parceria com o CIAM e o Instituto Sophia Verselle.">
+<link rel="icon" href="favicon.svg?v=14" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=14" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=14">
+<link rel="manifest" href="site.webmanifest?v=14">
 <meta name="theme-color" content="#1f4e79">
-<link rel="stylesheet" href="estilo.css?v=13">
+<script>
+  // aplica o "modo simples" antes de desenhar a página, para não piscar
+  try { if (localStorage.getItem("modoSimples") === "1") document.documentElement.classList.add("simples"); } catch (e) {}
+</script>
+<link rel="stylesheet" href="estilo.css?v=14">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -18,58 +22,82 @@
 <header class="topo">
   <div class="container">
     <h1>DocFácil <span class="secao">Pessoas Atípicas</span></h1>
-    <p class="subtitulo">Formulários e modelos gratuitos para facilitar a vida de crianças, adolescentes e adultos atípicos e suas famílias.</p>
-    <p class="independente">Site independente e sem fins lucrativos. Não é um site do governo.</p>
-    <a class="pasta-drive" id="pastaDrive" href="#" target="_blank" rel="noopener">📁 Ver todos os arquivos no Google Drive</a>
-    <div class="acessibilidade" aria-label="Tamanho da letra">
+    <p class="subtitulo">Documentos e direitos para pessoas atípicas e suas famílias, explicados de um jeito simples.</p>
+    <p class="independente">Site independente e gratuito. Não é um site do governo.</p>
+    <div class="acessibilidade" role="group" aria-label="Ajustes de leitura">
       <button type="button" id="diminuir" aria-label="Diminuir letra">A−</button>
       <button type="button" id="aumentar" aria-label="Aumentar letra">A+</button>
+      <button type="button" id="modoSimples" class="botao-simples" aria-pressed="false">👁️ Modo simples</button>
     </div>
   </div>
 </header>
 
 <nav class="menu-topo" aria-label="Atalhos">
   <div class="container">
+    <a href="#inicio">🏠 Início</a>
     <a href="#roteiro">🧭 Por onde começar?</a>
-    <a href="#busca">🔎 Documentos</a>
+    <a href="#busca">🔎 Procurar</a>
     <a href="#listas">🧾 O que levar</a>
-    <a href="#glossario">📚 Glossário</a>
+    <a href="#glossario">📚 Palavras difíceis</a>
     <a href="sobre.html">ℹ️ Sobre</a>
-    <a href="termos.html">📜 Termos</a>
   </div>
 </nav>
 
 <main id="conteudo" class="container">
-  <section class="aviso" role="note">
-    <strong>Como usar:</strong> escolha um assunto, toque em <em>📖 Entenda este documento</em> para saber para que serve e quem pode pedir, clique em <em>Baixar</em> ou <em>Abrir site</em> e siga as orientações do órgão responsável.
-    Use <em>🔊 Ouvir</em> para escutar a explicação e <em>📲 WhatsApp</em> para mandar o card para alguém.
-    As informações são gerais e podem mudar: <strong>confira sempre na fonte oficial</strong> antes de fazer um pedido. O DocFácil não presta consultoria jurídica e não substitui a orientação de advogado(a), Defensoria Pública ou profissional de saúde. <a href="termos.html">Termos de uso e privacidade</a>.
+  <section id="inicio" class="inicio" aria-labelledby="titulo-inicio">
+    <h2 id="titulo-inicio">O que você precisa?</h2>
+    <p class="dica-inicio">Toque em uma opção. Você pode voltar aqui quando quiser.</p>
+    <div class="atalhos" id="atalhos">
+      <button type="button" class="atalho destaque-atalho" data-ir="roteiro"><span class="ic" aria-hidden="true">🧭</span><span>Não sei por onde começar</span></button>
+      <button type="button" class="atalho" data-filtro="identificacao"><span class="ic" aria-hidden="true">🪪</span><span>Identidade e carteira do autista</span></button>
+      <button type="button" class="atalho" data-filtro="transporte"><span class="ic" aria-hidden="true">🚌</span><span>Passe de ônibus e transporte</span></button>
+      <button type="button" class="atalho" data-filtro="direitos"><span class="ic" aria-hidden="true">💰</span><span>Benefícios, dinheiro e isenções</span></button>
+      <button type="button" class="atalho" data-filtro="escola"><span class="ic" aria-hidden="true">🎒</span><span>Escola</span></button>
+      <button type="button" class="atalho" data-filtro="saude"><span class="ic" aria-hidden="true">🩺</span><span>Saúde, terapias e remédios</span></button>
+      <button type="button" class="atalho" data-filtro="adulto"><span class="ic" aria-hidden="true">🧑</span><span>Fiz 18 anos: vida adulta</span></button>
+      <button type="button" class="atalho" data-filtro="guias"><span class="ic" aria-hidden="true">💡</span><span>Recebi o diagnóstico</span></button>
+      <button type="button" class="atalho" data-ir="listas"><span class="ic" aria-hidden="true">🧾</span><span>O que levar no atendimento</span></button>
+      <button type="button" class="atalho" data-ir="glossario"><span class="ic" aria-hidden="true">📚</span><span>O que quer dizer esta palavra?</span></button>
+    </div>
+  </section>
+
+  <section class="aviso" role="note" aria-label="Como usar">
+    <strong>Como usar:</strong>
+    <ol class="passos-uso">
+      <li>Escolha o que você precisa.</li>
+      <li>Toque em <em>📖 Entenda</em> para ler a explicação. Ou toque em <em>🔊 Ouvir</em> para escutar.</li>
+      <li>Toque no botão azul para ir ao site oficial ou baixar o formulário.</li>
+    </ol>
+    <p class="aviso-legal">As regras podem mudar: confira sempre no site oficial. O DocFácil não dá consultoria jurídica. <a href="termos.html">Termos e privacidade</a>.</p>
   </section>
 
   <section id="roteiro" class="roteiro" aria-live="polite"></section>
 
-  <label for="busca" class="rotulo-busca">Procurar documento</label>
-  <input id="busca" type="search" placeholder="Ex.: escola, plano de saúde, carteira, IPVA...">
+  <label for="busca" class="rotulo-busca">🔎 Procurar documento</label>
+  <input id="busca" type="search" placeholder="Escreva uma palavra. Ex.: autismo, ônibus, escola" autocomplete="off">
 
   <nav class="filtros" id="filtros" aria-label="Assuntos"></nav>
 
+  <div id="onde-estou" class="onde-estou" aria-live="polite"></div>
   <div id="lista"></div>
-  <p id="vazio" class="vazio" hidden>Nenhum documento encontrado.</p>
+  <div id="vazio" class="vazio" hidden></div>
 
   <section id="listas" class="listas" aria-labelledby="titulo-listas"></section>
   <section id="glossario" class="glossario" aria-labelledby="titulo-glossario"></section>
 </main>
+
+<button type="button" id="voltarTopo" class="voltar-topo" hidden aria-label="Voltar para o início da página">⬆ Início</button>
 
 <footer class="rodape">
   <div class="container">
     <p><strong>DocFácil</strong> - em parceria com <strong>CIAM</strong> e <strong>Instituto Sophia Verselle</strong>.</p>
     <p>Este site não coleta dados pessoais. Nunca envie documentos preenchidos para terceiros desconhecidos.</p>
     <p>Site independente e sem fins lucrativos. Não é um site do governo e não presta consultoria jurídica. Informações revisadas em 03/12/2026: confira sempre na fonte oficial.</p>
-    <p><a href="sobre.html">Sobre o DocFácil</a> · <a href="termos.html">Termos de uso e privacidade</a> · <a href="cartaz.html">Cartaz com QR Code para imprimir</a></p>
+    <p><a id="pastaDrive" href="#" target="_blank" rel="noopener">📁 Todos os arquivos no Google Drive</a> · <a href="sobre.html">Sobre o DocFácil</a> · <a href="termos.html">Termos de uso e privacidade</a> · <a href="cartaz.html">Cartaz com QR Code</a></p>
   </div>
 </footer>
 
-<script src="documentos.js?v=13"></script>
+<script src="documentos.js?v=14"></script>
 <script>
 (function () {
   var SITE = "https://ricardohcinfo.github.io/docfacil/";
@@ -78,8 +106,30 @@
   var filtros = document.getElementById("filtros");
   var busca = document.getElementById("busca");
   var vazio = document.getElementById("vazio");
+  var ondeEstou = document.getElementById("onde-estou");
   var temVoz = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
   var falando = null;
+  var semMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rolar = semMovimento ? "auto" : "smooth";
+
+  // Palavras do dia a dia -> palavras usadas nos cards (a busca procura todas)
+  var SINONIMOS = {
+    autismo: ["tea", "autis", "ciptea"], autista: ["tea", "autis", "ciptea"], tea: ["autis"],
+    dinheiro: ["bpc", "benefic", "auxilio", "isencao", "imposto"], beneficio: ["bpc", "auxilio"], loas: ["bpc"],
+    onibus: ["bilhete", "passe", "transporte", "emtu", "cartao"], passe: ["bilhete", "onibus", "gratuidade"],
+    metro: ["bilhete", "cptm"], trem: ["cptm", "bilhete"], viagem: ["interestadual"],
+    carro: ["ipva", "ipi", "estacionamento", "rodizio", "veiculo", "defis"], vaga: ["estacionamento", "defis"],
+    remedio: ["medicamento", "farmacia"], remedios: ["medicamento", "farmacia"],
+    terapia: ["terapias", "sessoes", "plano", "fono", "psicolog"], plano: ["ans", "operadora"], convenio: ["plano", "ans", "operadora"],
+    escola: ["matricula", "pei", "aee", "acompanhante", "aluno"], professor: ["escola", "acompanhante", "aee"], mediador: ["acompanhante"],
+    identidade: ["rg", "cin", "carteira"], rg: ["cin", "identidade"], carteirinha: ["ciptea", "carteira"],
+    adulto: ["curatela", "18 anos", "decisao apoiada"], curador: ["curatela"], interdicao: ["curatela"],
+    advogado: ["defensoria"], justica: ["defensoria", "tjsp", "curatela"],
+    trabalho: ["emprego", "cotas", "auxilio-inclusao", "aposentadoria"], emprego: ["trabalho", "cotas"],
+    cinema: ["meia-entrada"], show: ["meia-entrada"], fila: ["prioritario", "girassol"],
+    laudo: ["cid", "atestado", "relatorio medico"], medico: ["laudo", "atestado"], diagnostico: ["laudo", "cid"]
+  };
+  var SUGESTOES = ["autismo", "ônibus", "escola", "dinheiro", "remédio", "carro", "18 anos"];
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -95,12 +145,23 @@
   function slug(t) {
     return "c-" + normal(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   }
+  function nomeCategoria(id) {
+    var c = CATEGORIAS.filter(function (x) { return x.id === id; })[0];
+    return c ? c.icone + " " + c.nome : "";
+  }
+
+  function escolherFiltro(id, rolarAteLista) {
+    filtroAtual = id;
+    montarFiltros();
+    montarLista();
+    if (rolarAteLista) ondeEstou.scrollIntoView({ behavior: rolar, block: "start" });
+  }
 
   function botaoFiltro(id, nome) {
     var b = el("button", "filtro", nome);
     b.type = "button";
     b.setAttribute("aria-pressed", id === filtroAtual);
-    b.onclick = function () { filtroAtual = id; montarFiltros(); montarLista(); };
+    b.onclick = function () { escolherFiltro(id, false); };
     filtros.appendChild(b);
   }
 
@@ -120,13 +181,13 @@
     pararFala();
     var partes = [d.titulo + ".", d.descricao];
     if (d.explica) {
-      if (d.explica.serve) partes.push("Para que serve. " + d.explica.serve);
+      if (d.explica.serve) partes.push("O que é. " + d.explica.serve);
       if (d.explica.quem) partes.push("Quem pode pedir. " + d.explica.quem);
-      if (d.explica.como) partes.push("Como fazer. " + d.explica.como);
+      if (d.explica.como) partes.push("Como pedir. " + d.explica.como);
     }
     var fala = new SpeechSynthesisUtterance(partes.join(" ").replace(/\bCID\b/g, "C I D"));
     fala.lang = "pt-BR";
-    fala.rate = 0.95;
+    fala.rate = 0.9;
     var vozes = window.speechSynthesis.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); });
     if (vozes.length) fala.voice = vozes[0];
     fala.onend = fala.onerror = function () { if (falando === botao) pararFala(); };
@@ -141,6 +202,60 @@
     return "https://wa.me/?text=" + encodeURIComponent(texto);
   }
 
+  // Texto com "1) ... 2) ..." vira uma lista numerada, mais fácil de seguir
+  function paragrafoOuPassos(texto) {
+    var partes = texto.split(/\s*(?:^|\s)(\d)\)\s+/);
+    if (partes.length < 5) return el("p", null, texto);
+    var box = el("div");
+    if (partes[0].trim()) box.appendChild(el("p", null, partes[0].trim()));
+    var ol = el("ol", "passos-card");
+    for (var i = 1; i < partes.length; i += 2) ol.appendChild(el("li", null, (partes[i + 1] || "").trim()));
+    box.appendChild(ol);
+    return box;
+  }
+
+  function combina(d, termo) {
+    if (!termo) return true;
+    var texto = normal(d.titulo + " " + d.descricao + " " +
+      (d.explica ? [d.explica.serve, d.explica.quem, d.explica.como].join(" ") : ""));
+    return termo.split(/\s+/).every(function (palavra) {
+      var opcoes = [palavra].concat(SINONIMOS[palavra] || []);
+      if (palavra === "18") opcoes.push("curatela", "adulto");
+      return opcoes.some(function (o) { return texto.indexOf(o) >= 0; });
+    });
+  }
+
+  function montarOndeEstou(total, termo) {
+    ondeEstou.innerHTML = "";
+    if (filtroAtual === "todos" && !termo) return;
+    var p = el("p");
+    var txt = filtroAtual !== "todos" ? "Você está vendo: " + nomeCategoria(filtroAtual) : "Resultados da busca";
+    p.appendChild(el("strong", null, txt));
+    p.appendChild(document.createTextNode(" (" + total + (total === 1 ? " item)" : " itens)")));
+    ondeEstou.appendChild(p);
+    var b = el("button", "link-botao", "Ver todos os assuntos");
+    b.type = "button";
+    b.onclick = function () { busca.value = ""; escolherFiltro("todos", false); };
+    ondeEstou.appendChild(b);
+    var v = el("a", "link-botao", "← Voltar às opções");
+    v.href = "#inicio";
+    ondeEstou.appendChild(v);
+  }
+
+  function montarVazio(termo) {
+    vazio.innerHTML = "";
+    vazio.appendChild(el("p", null, "Não encontrei nada com \"" + busca.value.trim() + "\"."));
+    vazio.appendChild(el("p", null, "Tente uma destas palavras:"));
+    var box = el("div", "sugestoes");
+    SUGESTOES.forEach(function (s) {
+      var b = el("button", "filtro", s);
+      b.type = "button";
+      b.onclick = function () { busca.value = s; filtroAtual = "todos"; montarFiltros(); montarLista(); };
+      box.appendChild(b);
+    });
+    vazio.appendChild(box);
+  }
+
   function montarLista() {
     pararFala();
     lista.innerHTML = "";
@@ -148,11 +263,7 @@
     var total = 0;
     CATEGORIAS.forEach(function (c) {
       if (filtroAtual !== "todos" && filtroAtual !== c.id) return;
-      var docs = DOCUMENTOS.filter(function (d) {
-        return d.categoria === c.id &&
-          (!termo || normal(d.titulo + " " + d.descricao + " " +
-            (d.explica ? [d.explica.serve, d.explica.quem, d.explica.como].join(" ") : "")).indexOf(termo) >= 0);
-      });
+      var docs = DOCUMENTOS.filter(function (d) { return d.categoria === c.id && combina(d, termo); });
       if (!docs.length) return;
       total += docs.length;
       var sec = el("section", "categoria");
@@ -165,14 +276,14 @@
         card.setAttribute("data-slug", slug(d.titulo));
         if (d.oficial) card.appendChild(el("span", "selo-oficial", "✔ Fonte oficial"));
         card.appendChild(el("h3", null, d.titulo));
-        card.appendChild(el("p", null, d.descricao));
+        card.appendChild(el("p", "resumo", d.descricao));
         if (d.explica) {
           var det = el("details", "explica");
-          det.appendChild(el("summary", null, "📖 Entenda este documento"));
-          [["serve", "Para que serve"], ["quem", "Quem pode pedir"], ["como", "Como fazer"]].forEach(function (p) {
+          det.appendChild(el("summary", null, "📖 Entenda (explicado em passos)"));
+          [["serve", "💡 O que é e para que serve"], ["quem", "🙋 Quem pode pedir"], ["como", "👣 Como pedir"]].forEach(function (p) {
             if (!d.explica[p[0]]) return;
             det.appendChild(el("h4", null, p[1]));
-            det.appendChild(el("p", null, d.explica[p[0]]));
+            det.appendChild(paragrafoOuPassos(d.explica[p[0]]));
           });
           det.appendChild(el("p", "nota-card", "Informação geral, revisada em " + (typeof REVISADO_EM !== "undefined" ? REVISADO_EM : "") + ". Regras mudam: confira na fonte oficial antes de fazer o pedido."));
           card.appendChild(det);
@@ -186,9 +297,9 @@
           bo.onclick = function () { ouvir(d, bo); };
           acoes.appendChild(bo);
         }
-        var wa = el("a", "acao", "📲 WhatsApp");
+        var wa = el("a", "acao acao-wa", "📲 WhatsApp");
         wa.href = linkWhatsApp(d); wa.target = "_blank"; wa.rel = "noopener";
-        wa.setAttribute("aria-label", "Enviar pelo WhatsApp: " + d.titulo);
+        wa.setAttribute("aria-label", "Enviar pelo WhatsApp: " + d.titulo + " (abre outro aplicativo)");
         acoes.appendChild(wa);
         card.appendChild(acoes);
 
@@ -196,18 +307,19 @@
         rodape.appendChild(el("span", "formato", d.formato));
         var principal = d.drive || d.link;
         if (principal) {
-          var a = el("a", "baixar", d.formato === "Pasta" ? "Abrir pasta" : (d.formato === "Site" ? "Abrir site" : "Baixar"));
+          var rotulo = d.formato === "Pasta" ? "Abrir pasta ↗" : (d.formato === "Site" ? "Ir ao site oficial ↗" : "Baixar formulário ⬇");
+          var a = el("a", "baixar", rotulo);
           a.href = principal; a.target = "_blank"; a.rel = "noopener";
-          a.setAttribute("aria-label", (d.formato === "Site" ? "Abrir site: " : "Baixar ") + d.titulo);
+          a.setAttribute("aria-label", rotulo.replace(/[↗⬇]/g, "") + ": " + d.titulo + " (abre em nova aba)");
           rodape.appendChild(a);
         } else if (d.formato !== "Orientação") {
           rodape.appendChild(el("span", "embreve", "Em breve"));
         }
         card.appendChild(rodape);
         if (d.drive && d.link) {
-          var f = el("a", "fonte", "Fonte oficial ↗");
+          var f = el("a", "fonte", "Ver no site do órgão ↗");
           f.href = d.link; f.target = "_blank"; f.rel = "noopener";
-          f.setAttribute("aria-label", "Abrir " + d.titulo + " no site do órgão");
+          f.setAttribute("aria-label", "Abrir " + d.titulo + " no site do órgão (abre em nova aba)");
           card.appendChild(f);
         }
         grade.appendChild(card);
@@ -215,7 +327,9 @@
       sec.appendChild(grade);
       lista.appendChild(sec);
     });
+    montarOndeEstou(total, termo);
     vazio.hidden = total > 0;
+    if (!total) montarVazio(termo);
   }
 
   // Abre o card quando a pessoa chega por um link compartilhado (#c-...)
@@ -231,6 +345,20 @@
     card.scrollIntoView({ block: "start" });
   }
 
+  // Botões grandes "O que você precisa?"
+  document.querySelectorAll("#atalhos .atalho").forEach(function (b) {
+    b.onclick = function () {
+      var ir = b.getAttribute("data-ir"), filtro = b.getAttribute("data-filtro");
+      if (filtro) { busca.value = ""; escolherFiltro(filtro, true); return; }
+      var alvo = document.getElementById(ir);
+      if (ir === "roteiro") { var comecar = alvo.querySelector(".botao-roteiro"); if (comecar && comecar.textContent === "Começar") comecar.click(); }
+      alvo.scrollIntoView({ behavior: rolar, block: "start" });
+      var foco = alvo.querySelector("h2, button, summary");
+      if (foco) { if (!foco.hasAttribute("tabindex") && foco.tagName === "H2") foco.setAttribute("tabindex", "-1"); foco.focus({ preventScroll: true }); }
+    };
+  });
+
+  // Tamanho da letra e modo simples (as duas escolhas ficam só neste aparelho)
   var tamanho = 100;
   try { tamanho = parseInt(localStorage.getItem("tamanhoLetra"), 10) || 100; } catch (e) {}
   function aplicarTamanho() {
@@ -240,8 +368,30 @@
   document.getElementById("aumentar").onclick = function () { tamanho = Math.min(tamanho + 10, 160); aplicarTamanho(); };
   document.getElementById("diminuir").onclick = function () { tamanho = Math.max(tamanho - 10, 80); aplicarTamanho(); };
 
+  var botaoSimples = document.getElementById("modoSimples");
+  function mostrarModo() {
+    var ligado = document.documentElement.classList.contains("simples");
+    botaoSimples.setAttribute("aria-pressed", ligado);
+    botaoSimples.textContent = ligado ? "👁️ Modo simples: ligado" : "👁️ Modo simples";
+  }
+  botaoSimples.onclick = function () {
+    var ligado = document.documentElement.classList.toggle("simples");
+    try { if (ligado) localStorage.setItem("modoSimples", "1"); else localStorage.removeItem("modoSimples"); } catch (e) {}
+    mostrarModo();
+  };
+  mostrarModo();
+
+  // Botão "Início" que aparece depois de descer a página
+  var voltar = document.getElementById("voltarTopo");
+  window.addEventListener("scroll", function () { voltar.hidden = window.scrollY < 900; }, { passive: true });
+  voltar.onclick = function () {
+    document.getElementById("inicio").scrollIntoView({ behavior: rolar, block: "start" });
+    document.getElementById("titulo-inicio").setAttribute("tabindex", "-1");
+    document.getElementById("titulo-inicio").focus({ preventScroll: true });
+  };
+
   if (typeof PASTA_DRIVE !== "undefined") document.getElementById("pastaDrive").href = PASTA_DRIVE;
-  busca.addEventListener("input", montarLista);
+  busca.addEventListener("input", function () { if (busca.value.trim() && filtroAtual !== "todos") { filtroAtual = "todos"; montarFiltros(); } montarLista(); });
   window.addEventListener("hashchange", abrirCardDoEndereco);
   if (temVoz) window.speechSynthesis.getVoices();
   aplicarTamanho();
@@ -251,7 +401,7 @@
   window.addEventListener("load", abrirCardDoEndereco);
 })();
 </script>
-<script src="roteiro.js?v=13"></script>
-<script src="extras.js?v=13"></script>
+<script src="roteiro.js?v=14"></script>
+<script src="extras.js?v=14"></script>
 </body>
 </html>

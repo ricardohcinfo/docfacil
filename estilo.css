@@ -159,3 +159,76 @@ body {
 /* Avisos legais */
 .independente { margin: .5rem 0 0; font-size: .95rem; opacity: .95; }
 .explica .nota-card { margin-top: .8rem; font-size: .85rem; color: var(--cinza); font-style: italic; }
+
+/* ===================== Mais intuitivo (v14) ===================== */
+/* "O que você precisa?" - botões grandes */
+.inicio { margin: 1.6rem 0 1.2rem; }
+.inicio h2 { margin: 0; color: var(--azul); font-size: 1.6rem; }
+.inicio h2:focus { outline: none; }
+.dica-inicio { margin: .2rem 0 .9rem; color: var(--cinza); }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .8rem; }
+.atalho {
+  display: flex; align-items: center; gap: .8rem; text-align: left; width: 100%;
+  min-height: 4.4rem; padding: .8rem 1rem; font: inherit; font-size: 1.1rem; font-weight: 700;
+  color: var(--azul); background: #fff; border: 2px solid var(--azul); border-radius: 12px; cursor: pointer;
+}
+.atalho:hover, .atalho:focus-visible { background: var(--azul-claro); }
+.atalho .ic { font-size: 2rem; line-height: 1; flex: none; }
+.atalho.destaque-atalho { background: var(--amarelo); border-color: var(--amarelo); color: var(--texto); }
+.atalho.destaque-atalho:hover, .atalho.destaque-atalho:focus-visible { background: #f0b81f; }
+
+/* Como usar em 3 passos */
+.passos-uso { margin: .4rem 0 .6rem; padding-left: 1.4rem; }
+.passos-uso li { margin-bottom: .2rem; }
+.aviso-legal { margin: 0; font-size: .95rem; color: var(--cinza); }
+.aviso a, .aviso-legal a { color: var(--azul); }
+
+/* Onde estou + busca sem resultado */
+.onde-estou:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; background: var(--azul-claro); border-radius: 8px; padding: .6rem 1rem; margin: 1rem 0 0; }
+.onde-estou p { margin: 0; }
+.onde-estou a.link-botao { color: var(--azul); }
+.vazio p { margin: .3rem 0; }
+.sugestoes { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .6rem; }
+
+/* Passos numerados dentro da explicação */
+.passos-card { margin: .2rem 0 .4rem; padding-left: 1.4rem; }
+.passos-card li { margin-bottom: .45rem; }
+
+/* Botão "Início" flutuante */
+.voltar-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; background: var(--azul); color: #fff; border: 3px solid #fff; border-radius: 999px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.voltar-topo[hidden] { display: none; }
+
+/* Botão do modo simples */
+.acessibilidade .botao-simples { font-size: .95rem; }
+.acessibilidade .botao-simples[aria-pressed="true"] { background: var(--amarelo); color: var(--texto); }
+@media (max-width: 640px) { .acessibilidade { flex-wrap: wrap; } }
+
+/* MODO SIMPLES: menos coisas na tela, letras e espaços maiores, uma coluna */
+.simples body { font-size: 1.22rem; line-height: 1.8; letter-spacing: .01em; }
+.simples .container { max-width: 760px; }
+.simples .grade { grid-template-columns: 1fr; gap: 1.4rem; }
+.simples .selo-oficial, .simples .formato, .simples .desc-cat, .simples .fonte, .simples .acao-wa,
+.simples .menu-topo, .simples .filtros, .simples .subtitulo { display: none !important; }
+.simples .card { padding: 1.4rem; border-width: 2px; }
+.simples .card h3 { font-size: 1.3rem; }
+.simples .baixar { display: block; text-align: center; width: 100%; padding: .9rem; font-size: 1.15rem; }
+.simples .card-rodape { display: block; }
+.simples .atalhos { grid-template-columns: 1fr; }
+.simples .atalho { min-height: 4.8rem; font-size: 1.2rem; }
+.simples .explica summary { font-size: 1.15rem; padding: .5rem 0; }
+.simples .acao { font-size: 1.05rem; padding: .5rem 1rem; }
+
+/* Quem pede menos movimento no sistema: sem rolagem animada nem transições */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media (max-width: 640px) {
+  .atalhos { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .atalho { flex-direction: column; justify-content: center; text-align: center; gap: .4rem; min-height: 7rem; font-size: 1rem; padding: .7rem .5rem; }
+  .atalho.destaque-atalho { grid-column: 1 / -1; flex-direction: row; min-height: 4.4rem; font-size: 1.1rem; }
+  .simples .atalhos { grid-template-columns: 1fr; }
+  .simples .atalho { flex-direction: row; text-align: left; justify-content: flex-start; min-height: 4.6rem; font-size: 1.15rem; padding: .8rem 1rem; }
+}
+@media (max-width: 640px) {
+  .atalho:last-child:nth-child(even) { grid-column: 1 / -1; flex-direction: row; min-height: 4.4rem; }
+}

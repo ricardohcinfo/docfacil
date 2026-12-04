@@ -175,7 +175,7 @@ const GLOSSARIO = [
   // ------------------------------------------------------------ Glossário
   const caixaGlos = document.getElementById("glossario");
   if (caixaGlos) {
-    const h = el("h2", null, "📚 Glossário: o que quer dizer cada sigla");
+    const h = el("h2", null, "📚 Palavras difíceis: o que quer dizer cada uma");
     h.id = "titulo-glossario";
     caixaGlos.appendChild(h);
     const dl = el("dl");
