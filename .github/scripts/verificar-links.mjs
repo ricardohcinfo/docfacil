@@ -25,6 +25,8 @@ for (const d of DOCUMENTOS) {
   if (d.drive) alvos.push({ titulo: d.titulo, tipo: "Drive (Baixar)", url: d.drive });
 }
 for (const c of ctx.CRAS_CIDADES) alvos.push({ titulo: "Onde fica o CRAS - " + c.cidade, tipo: "Lista de CRAS", url: c.link });
+// Links oficiais da página Remédios de alto custo (cartilha, declaração, lista de remédios)
+for (const m of ler("farmacias.html").matchAll(/href="(https:\/\/saude\.sp\.gov\.br[^"]+)"/g)) if (!alvos.some((a) => a.url === m[1])) alvos.push({ titulo: "Remédios de alto custo (farmacias.html)", tipo: "Página farmacias.html", url: m[1] });
 
 const NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36";
 

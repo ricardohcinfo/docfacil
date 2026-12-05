@@ -60,6 +60,18 @@ const LISTAS = [
       "Se for por causa do BPC: laudos e relatórios médicos da pessoa com deficiência",
       "Anotar o nome de quem atendeu, a data e o que foi combinado"
     ] },
+  { titulo: "Remédio de alto custo (Farmácia de Medicamentos Especializados)", card: "Remédios de alto custo pelo SUS (Farmácia de Medicamentos Especializados)",
+    itens: [
+      "Cartilha do remédio, impressa ou no celular (ela diz os exames pedidos)",
+      "LME original, preenchido pelo médico há menos de 90 dias",
+      "Receita do médico (para remédio controlado, a receita especial em 2 vias)",
+      "Cópia do documento com CPF (a CIN serve)",
+      "Cópia do comprovante de endereço com CEP",
+      "Cópia do Cartão SUS",
+      "Cópias dos exames e do relatório médico pedidos na cartilha",
+      "Se outra pessoa for retirar: Declaração autorizadora e cópia do documento dela",
+      "Uma cópia de tudo para guardar em casa"
+    ] },
   { titulo: "Curatela na Defensoria Pública", card: "Documentos para pedir a curatela na Defensoria",
     itens: [
       "De quem pede: RG, CPF, comprovante de residência atualizado e comprovantes de renda da família",

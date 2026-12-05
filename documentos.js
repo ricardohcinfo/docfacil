@@ -630,9 +630,10 @@ const DOCUMENTOS = [
     explica: {
       serve: "Permite receber de graça, pelo SUS, remédios caros usados em tratamentos contínuos, desde que estejam na lista e a pessoa se encaixe no protocolo clínico.",
       quem: "Pessoas que precisem de um remédio da lista do Componente Especializado e se encaixem no protocolo clínico daquela doença.",
-      como: "Consulte no site da Secretaria se o remédio está na lista e quais documentos são pedidos. Em geral: o formulário LME preenchido pelo médico, a receita, exames exigidos, documentos pessoais, Cartão SUS e comprovante de endereço. Entregue na Farmácia de Medicamentos Especializados ou no ponto indicado da sua cidade. Outra pessoa pode retirar, se for cadastrada como representante."
+      como: "Consulte no site da Secretaria se o remédio está na lista e veja a cartilha dele, que diz os documentos e exames. Em geral: o LME original preenchido pelo médico (vale 90 dias), a receita, os exames exigidos, documento com CPF, Cartão SUS e comprovante de endereço com CEP. Entregue na Farmácia de Medicamentos Especializados ou no ponto de entrega da sua cidade. Depois, é preciso renovar (na risperidona para autismo: receita todo mês e LME a cada 6 meses). Outra pessoa pode retirar, se for cadastrada como representante."
     },
-    formato: "Site", link: "https://saude.sp.gov.br/ses/perfil/gestor/assistencia-farmaceutica/medicamentos-dos-componentes-da-assistencia-farmaceutica/medicamentos-do-componente-especializado-da-assistencia-farmaceutica/onde-encontrar" },
+    formato: "Site", link: "https://saude.sp.gov.br/ses/perfil/gestor/assistencia-farmaceutica/medicamentos-dos-componentes-da-assistencia-farmaceutica/medicamentos-do-componente-especializado-da-assistencia-farmaceutica/onde-encontrar",
+    pagina: { texto: "💊 Como pedir e onde retirar na sua cidade", href: "farmacias.html" } },
   { categoria: "saude",
     titulo: "Terapias pelo SUS: reabilitação (CER) e CAPS infantojuvenil",
     descricao: "Quem não tem plano pode conseguir terapias pelo SUS. O caminho começa na UBS (posto de saúde) perto de casa, que encaminha para os serviços especializados da região.",
