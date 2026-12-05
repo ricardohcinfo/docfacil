@@ -15,7 +15,7 @@ const ler = (arq) => fs.readFileSync(new URL(arq, RAIZ), "utf8");
 // Carrega CATEGORIAS/DOCUMENTOS sem executar nada da página
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(ler("documentos.js") + "\n;this.DOCUMENTOS = DOCUMENTOS;", ctx);
+vm.runInContext(ler("documentos.js") + "\n;this.DOCUMENTOS = DOCUMENTOS; this.CRAS_CIDADES = typeof CRAS_CIDADES !== \"undefined\" ? CRAS_CIDADES : [];", ctx);
 const DOCUMENTOS = ctx.DOCUMENTOS;
 
 // ---------------------------------------------------------------- links
@@ -24,6 +24,7 @@ for (const d of DOCUMENTOS) {
   if (d.link) alvos.push({ titulo: d.titulo, tipo: "Fonte oficial", url: d.link });
   if (d.drive) alvos.push({ titulo: d.titulo, tipo: "Drive (Baixar)", url: d.drive });
 }
+for (const c of ctx.CRAS_CIDADES) alvos.push({ titulo: "Onde fica o CRAS - " + c.cidade, tipo: "Lista de CRAS", url: c.link });
 
 const NAVEGADOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36";
 

@@ -50,6 +50,16 @@ const LISTAS = [
       "Termo de curatela, tutela ou guarda, ou procuração, se outra pessoa for pedir",
       "Anotar o número do protocolo no fim do pedido"
     ] },
+  { titulo: "Atendimento no CRAS (CadÚnico)", card: "CadÚnico - inscrever a família (CRAS)",
+    itens: [
+      "Saber qual CRAS atende o seu endereço (página \"Onde fica o CRAS\" ou Disque Social 121)",
+      "Ver se a cidade pede agendamento",
+      "CPF e documento com foto do responsável pela família (16 anos ou mais)",
+      "Documentos de todas as pessoas da casa (CPF, certidão de nascimento ou identidade)",
+      "Comprovante de endereço",
+      "Se for por causa do BPC: laudos e relatórios médicos da pessoa com deficiência",
+      "Anotar o nome de quem atendeu, a data e o que foi combinado"
+    ] },
   { titulo: "Curatela na Defensoria Pública", card: "Documentos para pedir a curatela na Defensoria",
     itens: [
       "De quem pede: RG, CPF, comprovante de residência atualizado e comprovantes de renda da família",

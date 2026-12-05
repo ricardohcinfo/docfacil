@@ -295,3 +295,10 @@ a.atalho { text-decoration: none; }
   body.imprimindo-parte .cartao { border: 3px solid #000; max-width: 10cm; font-size: 11pt; }
   body.imprimindo-parte .passos-historia li::before { border: 1px solid #000; }
 }
+
+/* v17: botão para página interna no card (ex.: Onde fica o CRAS) */
+.acao-pagina { display: block; text-align: center; margin-top: .7rem; font-weight: 700; text-decoration: none; padding: .55rem .8rem; }
+.caixa-dicas li .baixar { display: inline-block; margin: .4rem 0 0; }
+@media (max-width: 640px) {
+  .atalhos-extra .atalho:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; min-height: 4.4rem; }
+}

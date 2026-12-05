@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde fica o CRAS - DocFácil</title>
+<meta name="description" content="Lista oficial de CRAS de cada cidade da Grande São Paulo, o que o CRAS faz e o que levar no atendimento.">
+<link rel="icon" href="favicon.svg?v=17" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=17" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=17">
+<link rel="manifest" href="site.webmanifest?v=17">
+<meta name="theme-color" content="#1f4e79">
+<script src="app.js?v=17"></script>
+<link rel="stylesheet" href="estilo.css?v=17">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <h1>DocFácil <span class="secao">Onde fica o CRAS</span></h1>
+    <p class="subtitulo">O posto da Prefeitura que faz o CadÚnico e orienta sobre benefícios.</p>
+  </div>
+</header>
+<nav class="menu-topo" aria-label="Atalhos">
+  <div class="container">
+    <a href="./">← Voltar para o início</a>
+    <a href="./#listas">🧾 O que levar</a>
+    <a href="telefones.html">📞 Telefones úteis</a>
+  </div>
+</nav>
+
+<main id="conteudo" class="container texto-corrido">
+  <p class="aviso-privado">📌 <strong>O CRAS que atende você depende do seu endereço.</strong> Não é qualquer um: na lista da sua cidade, procure o CRAS do seu bairro. Se não souber qual é, ligue para o CRAS mais perto e pergunte, ou ligue no <a href="tel:121">Disque Social 121</a> (grátis).</p>
+
+  <h2>1. Escolha a sua cidade</h2>
+  <p>Cada botão abre a lista oficial de CRAS da Prefeitura, com endereços e telefones.</p>
+  <div id="cidades" class="lista-tel"></div>
+
+  <div class="caixa-dicas">
+    <h2>Mora em outra cidade?</h2>
+    <ul>
+      <li>Ligue no <strong>Disque Social 121</strong>, do Governo Federal: a ligação é grátis, de celular e de fixo. <a class="baixar" href="tel:121">📞 Ligar 121</a></li>
+      <li>Ou ligue para a Prefeitura da sua cidade e pergunte: "qual CRAS atende o meu endereço?".</li>
+      <li>No site da Prefeitura, procure por "CRAS" ou "Assistência Social".</li>
+    </ul>
+  </div>
+
+  <h2>2. O que o CRAS faz</h2>
+  <ul>
+    <li>Faz e atualiza o <strong>CadÚnico</strong>, que é exigido para o BPC e para muitos outros benefícios.</li>
+    <li>Orienta sobre <strong>benefícios</strong>, como o BPC, e sobre os seus direitos.</li>
+    <li>Pede os <strong>benefícios da Prefeitura</strong>.</li>
+    <li>Dá <strong>apoio à família</strong> nas dificuldades de convivência e de cuidado com os filhos.</li>
+    <li><strong>Encaminha</strong> para outros serviços públicos.</li>
+  </ul>
+  <p>O atendimento é <strong>gratuito</strong>. Não pague ninguém para fazer o CadÚnico ou pedir benefícios.</p>
+
+  <h2>3. Antes de ir</h2>
+  <ul>
+    <li>Veja na página da sua cidade se é preciso <strong>agendar</strong>.</li>
+    <li>Leve o <strong>CPF e um documento com foto</strong>. Para o CadÚnico, leve também os documentos de todos da casa e o comprovante de endereço. Veja a lista completa em <a href="./#listas">O que levar: "Atendimento no CRAS (CadÚnico)"</a>.</li>
+    <li>Pode haver fila ou lista de espera no primeiro atendimento. Leve o que acalma a pessoa, se ela for junto, e peça o <strong>atendimento prioritário</strong>.</li>
+  </ul>
+  <p class="nota">Fontes: Governo Federal, página <a href="https://www.gov.br/pt-br/servicos/acessar-o-cras-centro-de-referencia-da-assistencia-social" target="_blank" rel="noopener">"Acessar o CRAS" no gov.br</a>, e as páginas oficiais de cada Prefeitura (conferidas em 04/12/2026). Endereços e horários mudam: confira na página da sua cidade antes de ir.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>DocFácil</strong> - projeto independente, voluntário e gratuito.</p>
+    <p>Site independente e sem fins lucrativos. Não é um site do governo. Este site não coleta dados pessoais. <a href="termos.html">Termos de uso e privacidade</a></p>
+  </div>
+</footer>
+
+<script src="documentos.js?v=17"></script>
+<script>
+(function () {
+  var caixa = document.getElementById("cidades");
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  CRAS_CIDADES.forEach(function (c) {
+    var bloco = el("div", "tel");
+    bloco.appendChild(el("h3", null, c.cidade));
+    if (c.dica) bloco.appendChild(el("p", "tel-horario", c.dica));
+    var acoes = el("div", "card-acoes");
+    var a = el("a", "baixar", "📍 Ver os CRAS de " + c.cidade.replace(" (capital)", "") + " ↗");
+    a.href = c.link; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Lista oficial de CRAS de " + c.cidade + " (abre o site da Prefeitura em nova aba)");
+    acoes.appendChild(a);
+    bloco.appendChild(acoes);
+    caixa.appendChild(bloco);
+  });
+})();
+</script>
+</body>
+</html>

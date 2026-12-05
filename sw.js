@@ -2,13 +2,13 @@
 // Com internet, busca sempre a versão nova (e atualiza a cópia guardada).
 // Sem internet, mostra a última cópia guardada.
 // A cada publicação que mude arquivos, aumente VERSAO junto com o ?v=N das páginas.
-const VERSAO = "docfacil-v16";
+const VERSAO = "docfacil-v17";
 const ARQUIVOS = [
   "./", "index.html", "sobre.html", "termos.html", "cartaz.html",
-  "historias.html", "cartao.html", "prazos.html", "telefones.html",
-  "estilo.css?v=16", "app.js?v=16", "documentos.js?v=16", "roteiro.js?v=16", "extras.js?v=16",
-  "favicon.svg?v=16", "favicon-32.png?v=16", "apple-touch-icon.png?v=16", "icone-192.png", "icone-512.png",
-  "qrcode.svg?v=16", "site.webmanifest?v=16"
+  "historias.html", "cartao.html", "prazos.html", "telefones.html", "cras.html",
+  "estilo.css?v=17", "app.js?v=17", "documentos.js?v=17", "roteiro.js?v=17", "extras.js?v=17",
+  "favicon.svg?v=17", "favicon-32.png?v=17", "apple-touch-icon.png?v=17", "icone-192.png", "icone-512.png",
+  "qrcode.svg?v=17", "site.webmanifest?v=17"
 ];
 
 self.addEventListener("install", (ev) => {

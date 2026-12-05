@@ -84,6 +84,7 @@ function montarRoteiro(r) {
   // 2. Renda
   etapa("Benefícios e renda", [
     rendaTalvez && r.diag !== "sem" && { doc: "CadÚnico - inscrever a família (CRAS)" },
+    rendaTalvez && r.diag !== "sem" && { doc: "CRAS: o que é, quando procurar e onde fica" },
     rendaTalvez && r.diag !== "sem" && { doc: "Cartilha do BPC (INSS)" },
     rendaTalvez && r.diag !== "sem" && { doc: "BPC/LOAS - passo a passo no Meu INSS" },
     r.renda === "naosei" && { texto: "Descobrir se a família pode ter o BPC",

@@ -329,6 +329,16 @@ const DOCUMENTOS = [
     formato: "Site", link: "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia" },
 
   { categoria: "direitos", oficial: true,
+    titulo: "CRAS: o que é, quando procurar e onde fica",
+    descricao: "O CRAS é o posto da Prefeitura que faz o CadÚnico, orienta sobre o BPC e os benefícios da cidade e acompanha famílias. É gratuito. O CRAS que atende você depende do seu endereço.",
+    explica: {
+      serve: "No CRAS a família pode: fazer ou atualizar o CadÚnico; receber orientação sobre benefícios (como o BPC) e sobre seus direitos; pedir os benefícios da Prefeitura; ter apoio nas dificuldades de convivência e de cuidado com os filhos; e ser encaminhada a outros serviços públicos.",
+      quem: "Qualquer família ou pessoa pode procurar o CRAS. A prioridade é para quem está no CadÚnico, recebe Bolsa Família ou BPC, ou tem renda baixa ou dificuldade para chegar aos serviços públicos.",
+      como: "1) Descubra qual CRAS atende o seu endereço: toque em \"Onde fica o CRAS da sua cidade\" (lista oficial de cada cidade da Grande SP) ou ligue no Disque Social 121 (grátis, de celular e de fixo). 2) Veja se a cidade pede agendamento. 3) Leve CPF e documento com foto. Para o CadÚnico, leve também os documentos de todos da casa e o comprovante de endereço. 4) Pode haver fila ou lista de espera no primeiro atendimento: pergunte como funciona o agendamento."
+    },
+    pagina: { texto: "📍 Onde fica o CRAS da sua cidade", href: "cras.html" },
+    formato: "Site", link: "https://www.gov.br/pt-br/servicos/acessar-o-cras-centro-de-referencia-da-assistencia-social" },
+  { categoria: "direitos", oficial: true,
     titulo: "CadÚnico - inscrever a família (CRAS)",
     descricao: "Cadastro gratuito do Governo Federal usado no BPC e em vários programas sociais. É feito pessoalmente no CRAS ou no posto do Cadastro Único da cidade. Atualize a cada 2 anos ou quando algo mudar na família.",
     explica: {
@@ -668,6 +678,24 @@ const DOCUMENTOS = [
       como: "Abra a pasta e baixe o que precisar. Dúvidas sobre os materiais devem ser tiradas com a equipe do Instituto."
     },
     formato: "Pasta", link: "https://drive.google.com/drive/folders/1E8gZS7fLU-Qlmt7JNsfNgsGKOLCEXiJN" }
+];
+
+// ---------------------------------------------------------------------
+//  ONDE FICA O CRAS: página oficial com a lista de CRAS de cada cidade.
+//  Usado em cras.html. O verificador de links também testa estes endereços.
+//  Conferidos em 04/12/2026.
+// ---------------------------------------------------------------------
+const CRAS_CIDADES = [
+  { cidade: "São Paulo (capital)", link: "https://prefeitura.sp.gov.br/web/assistencia_social/w/protecao_social_basica/1906",
+    dica: "Escolha a região (Centro, Leste, Norte, Oeste ou Sul) para ver os endereços. Dúvidas: SP156 (telefone 156)." },
+  { cidade: "Guarulhos", link: "https://www.guarulhos.sp.gov.br/centro-de-referencia-da-assistencia-social-cras" },
+  { cidade: "Osasco", link: "https://osasco.sp.gov.br/unidades-dos-cras/" },
+  { cidade: "Santo André", link: "https://web.santoandre.sp.gov.br/portal/secretarias-paginas/61/centros-de-referencia-de-assistencia-social/" },
+  { cidade: "São Bernardo do Campo", link: "https://www.saobernardo.sp.gov.br/cras-creas" },
+  { cidade: "Barueri", link: "https://portal.barueri.sp.gov.br/secretarias/secretaria-assistencia-desenvolvimento-social/cras" },
+  { cidade: "Mogi das Cruzes", link: "https://www.mogidascruzes.sp.gov.br/pagina/secretaria-de-assistencia-social/unidades" },
+  { cidade: "Suzano", link: "https://suzano.sp.gov.br/assistencia-e-desenvolvimento-social/unidades-de-atendimento-da-assistencia-social/" },
+  { cidade: "Ferraz de Vasconcelos", link: "https://ferrazdevasconcelos.sp.gov.br/web/unidades-assistencia-social/" }
 ];
 
 // ---------------------------------------------------------------------
